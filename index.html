@@ -109,7 +109,9 @@ tr.big4 td{background:#fff6dc} :root[data-theme="dark"] tr.big4 td{background:#3
 tr.shT td{background:var(--surface-2);font-weight:650} tr.shD td,tr.shN td{color:var(--text-2);font-size:11.5px}
 td.nt{white-space:normal;text-align:left;min-width:280px;max-width:320px;font-size:11px;color:var(--text-2)}
 td.nt .c,td.ms .c{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+tbody td{background:var(--surface)}
 tbody tr:hover td{background:var(--surface-2)}
+tr.ghdr .gl{position:sticky;left:8px;display:inline-block}
 tr.tot td{font-weight:700;background:var(--surface-2)}
 tr.ghdr td{background:var(--info-bg);color:var(--info);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.04em;text-align:left}
 tr.sub td{color:var(--text-3)}
@@ -400,8 +402,15 @@ function table(id,cols,rows,opt){ opt=opt||{};
   TABLES.push({id,title:opt.title||id,cols,rows:body.filter(r=>!r._ghdr)});
   if(!rows.length) return '<div class="empty">Nothing matches the current filters.</div>';
   const grp=opt.groups? `<tr class="grp">${opt.groups.map(g=>`<th colspan="${g.n}" class="${g.sep?'sep':''}">${g.l}</th>`).join('')}</tr>`:'';
-  const tr=r=>{ if(r._ghdr) return `<tr class="ghdr"><td colspan="${cols.length}">${esc(r._ghdr)}</td></tr>`; return `<tr class="${r._cls||''}">${cols.map(c=>`<td class="${(c.cls||'num')+(c.sep?' sep':'')}">${c.f?c.f(r):esc(r[c.k])}</td>`).join('')}</tr>`; };
-  return `<div class="tbl" style="${opt.maxh?'max-height:'+opt.maxh+'px':''}"><table data-id="${id}"><thead>${grp}<tr>${cols.map(c=>`<th class="${(['l','wrap','nm','ms','sk','nt'].includes(c.cls)?'l':'')+(c.sep?' sep':'')}" data-k="${c.k}" title="Sort">${c.l}${sk&&sk.k===c.k?(sk.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${(sk?body.filter(r=>!r._ghdr):body).map(tr).join('')}</tbody></table></div>`; }
+  const tr=r=>{ if(r._ghdr) return `<tr class="ghdr"><td colspan="${cols.length}"><span class="gl">${esc(r._ghdr)}</span></td></tr>`; return `<tr class="${r._cls||''}">${cols.map(c=>`<td class="${(c.cls||'num')+(c.sep?' sep':'')}">${c.f?c.f(r):esc(r[c.k])}</td>`).join('')}</tr>`; };
+  let fz=opt.freeze; if(fz==null){ const i=cols.findIndex(c=>c.cls==='sk'||c.cls==='nm'); fz=(i>=0&&i<3)?i+1:1; }
+  return `<div class="tbl" style="${opt.maxh?'max-height:'+opt.maxh+'px':''}"><table data-id="${id}" data-frz="${fz}"><thead>${grp}<tr>${cols.map(c=>`<th class="${(['l','wrap','nm','ms','sk','nt'].includes(c.cls)?'l':'')+(c.sep?' sep':'')}" data-k="${c.k}" title="Sort">${c.l}${sk&&sk.k===c.k?(sk.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${(sk?body.filter(r=>!r._ghdr):body).map(tr).join('')}</tbody></table></div>`; }
+// ---- frozen identity columns (Brand / SKU / Store / Account …) stay visible while scrolling right ----
+function applyFreeze(){ let css=''; main.querySelectorAll('table[data-frz]').forEach((t,ti)=>{ let n=+t.dataset.frz||0; if(!n) return; if(window.innerWidth<700) n=1; const hr=t.querySelector('thead tr:not(.grp)'); if(!hr) return;
+    t.setAttribute('data-ft',ti); const ths=[...hr.children]; let left=0; const sel=k=>`table[data-ft="${ti}"] thead tr:not(.grp)>th:nth-child(${k}),table[data-ft="${ti}"] tbody tr:not(.ghdr)>td:nth-child(${k})`;
+    for(let i=0;i<n&&i<ths.length;i++){ css+=`${sel(i+1)}{position:sticky;left:${left}px;z-index:1}table[data-ft="${ti}"] thead tr:not(.grp)>th:nth-child(${i+1}){z-index:4}`; if(i===n-1) css+=`${sel(i+1)}{box-shadow:inset -1px 0 0 var(--line-strong),6px 0 8px -6px rgba(16,32,48,.18)}`; left+=ths[i].getBoundingClientRect().width; }
+    const g=t.querySelector('thead tr.grp>th:first-child'); if(g&&(+g.getAttribute('colspan')||1)<=n) css+=`table[data-ft="${ti}"] thead tr.grp>th:first-child{position:sticky;left:0;z-index:4}`; });
+  let el=document.getElementById('frzStyle'); if(!el){ el=document.createElement('style'); el.id='frzStyle'; document.head.appendChild(el); } el.textContent=css; }
 function bindSort(){ main.querySelectorAll('table[data-id] thead tr:not(.grp) th').forEach(th=>th.onclick=()=>{ const id=th.closest('table').dataset.id, k=th.dataset.k, cur=st.sort[id]; st.sort[id]=!cur||cur.k!==k?{k,d:-1}:(cur.d===-1?{k,d:1}:null); render(); }); }
 // value cells helpers
 const cN=(k,l,sep)=>({k,l,sep,f:r=>fmt(r[k])});
@@ -637,7 +646,7 @@ function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca=
     cN('cP','Plan',true),cN('cO','Order'),{k:'gap',l:'Gap (O−P)',f:r=>`<span class="${r.gap<0?'pct lo':(r.gap>0?'pct hi':'')}">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.cO/r.cP),cN('cD','Deli',true),cP('pd','%Deli',r=>r.cD/r.cO),cP('ht','%Hit',r=>hit(r.cP,r.cD)),
     cN('cC','Cancel',true),{k:'pc',l:'%Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Waiting',true),
     cN('sP','Plan cả kỳ',true),cN('aD','Deli lũy kế'),PB_COL(),
-    {k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov==null?-1:r.cov},{k:'note',l:'Note (SKU ordered vs planned)',cls:'nt',f:r=>r.note?`<span class="c" title="${esc(r.note)}">${esc(r.note)}</span>`:''}],[tot,...out],{groups:[{l:'',n:3},{l:`Weeks: ${weekLbl()}`,n:6,sep:1},{l:'PTD · Plan → %Order',n:4,sep:1},{l:'PTD · Deli → %Hit',n:3,sep:1},{l:'Cancel',n:2,sep:1},{l:'Waiting',n:1,sep:1},{l:'Tiến độ mùa Tết',n:3,sep:1},{l:'',n:2,sep:1}],title:'Accounts'})}
+    {k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov==null?-1:r.cov},{k:'note',l:'Note (SKU ordered vs planned)',cls:'nt',f:r=>r.note?`<span class="c" title="${esc(r.note)}">${esc(r.note)}</span>`:''}],[tot,...out],{groups:[{l:'',n:3},{l:`Weeks: ${weekLbl()}`,n:6,sep:1},{l:'PTD · Plan → %Order',n:4,sep:1},{l:'PTD · Deli → %Hit',n:3,sep:1},{l:'Cancel',n:2,sep:1},{l:'Waiting',n:1,sep:1},{l:'Tiến độ mùa Tết',n:3,sep:1},{l:'',n:2,sep:1}],title:'Accounts',freeze:3})}
   ${PLEG()}<div class="foot">Note compares Tết SKUs planned for the account (season) with SKUs that already have an Order. %Coverage is store-level (see Store Tracking). Sub-total = tổng theo channel; thanh tiến độ của Sub-total là % hoàn thành của cả channel. Waiting = Order của dòng Invoice Status = Waiting hoặc Remain; Cancel = Loss của file nguồn (Cancel toàn dòng, Waiting/Remain quá hạn, giao thiếu). SAP Cancelled không tính vào Order và Cancel; đơn trả hàng (Return) tính Order âm.</div></div>`;
 }
 function vYag(){ const area = st.sg==='MT North Center'?'North':(st.sg==='MT South Center'?'South':(['YP','DN North'].includes(st.wh)?'North':(['MP','DN South'].includes(st.wh)?'South':null)));
@@ -811,9 +820,9 @@ function vStock(){ const sv=r=>st.unit==='Box'?r.q:r.a/1e6;
      cN('need','Nhu cầu PTD còn thiếu',true),{k:'sp',l:'Supply %',f:r=>r.sp==null?'<span class="muted">–</span>':`<span class="pct ${r.sp>=1?'ok':(r.sp>=0.8?'hi':'lo')}">${pct(r.sp)}</span>`,sort:r=>r.sp==null?9e9:r.sp},{k:'stt',l:'Fulfillment / Coverage Status',cls:'l',f:r=>sttPill2(r.stt),sort:r=>r.sp==null?9e9:r.sp}],
      srows,{groups:[{l:'',n:2},{l:'Current Stock',n:4,sep:1},{l:`Rem. This Week Prod. (${dmy(TODAY)}→${dmy(TW_END)})`,n:3,sep:1},{l:`Next Week Prod. ${NW?'('+NW.w+')':''}`,n:3,sep:1},{l:'Fulfillment',n:3,sep:1}],title:'Stock by SKU',maxh:720})}</div>
    <div class="card mt"><h2><span class="ico">🗓️</span>Production Schedule by SKU by Day<span class="hint">kế hoạch sản xuất (cột Plan) ${dmy(TODAY)} → ${dmy(days[days.length-1])} · ${uLbl()}</span> <button class="tbtn" id="shBtn" style="padding:3px 10px;font-size:12px">${open?'▾ Ẩn ca Day / Night':'▸ Hiện ca Day / Night'}</button></h2>
-   ${table('prs',[...fixC,...dayCols(false)],t3.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Production schedule',maxh:720})}</div>
+   ${table('prs',[...fixC,...dayCols(false)],t3.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Production schedule',maxh:720,freeze:5})}</div>
    <div class="card mt"><h2><span class="ico">📈</span>Actual Production Tracking by Day<span class="hint">dòng Total · Plan / Actual (cột Result) / Gap = Actual − Plan · ngày tương lai chỉ có Plan</span></h2>
-   ${table('pra',[...fixC,...dayCols(true)],t4.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Actual production',maxh:720})}</div>`;
+   ${table('pra',[...fixC,...dayCols(true)],t4.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Actual production',maxh:720,freeze:5})}</div>`;
   const b=document.getElementById('shBtn'); if(b) b.onclick=()=>{ st.open.shift=!st.open.shift; render(); };
 }
 // ================= CONTROLS =================
@@ -844,7 +853,7 @@ function render(){ TABLES.length=0; binders.length=0; INB_CACHE=null; prepQ(); s
   try{ ({overview:vOverview,sku:vSku,store:vStore,acc:vAcc,yag:vYag,inb:vInb,warn:vWarn,stock:vStock}[st.tab]||vOverview)();
     if(geoActive()&&!['store','stock'].includes(st.tab)) main.insertAdjacentHTML('afterbegin',`<div class="geo-note">📍 Đang lọc ${geoTxt()}: Plan không có theo Account 2/Tỉnh/Office nên các cột Plan, %, thanh tiến độ hiển thị “–”; Order/Deli/Cancel/Waiting đã được lọc.</div>`);
   }catch(e){ main.innerHTML=`<div class="err"><h2>Something went wrong</h2><pre>${esc(e.stack||e)}</pre></div>`; console.error(e); }
-  binders.forEach(f=>f()); bindSort(); placeFilters(); if(st.tab==='inb') fitInb(); }
+  binders.forEach(f=>f()); bindSort(); placeFilters(); if(st.tab==='inb') fitInb(); applyFreeze(); }
 const on=(id,ev,fn)=>$(id).addEventListener(ev,fn);
 [['#fKam','kam'],['#fCh','ch'],['#fAcc','acc'],['#fA2','a2'],['#fSg','sg'],['#fOff','office'],['#fProv','prov'],['#fWh','wh'],['#fBrand','brand'],['#fStatus','status']].forEach(([id,k])=>on(id,'change',e=>{ st[k]=e.target.value; st.dz=null; render(); }));
 let qt; on('#fQ','input',e=>{ clearTimeout(qt); qt=setTimeout(()=>{st.q=e.target.value;render();},250); });
