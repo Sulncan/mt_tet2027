@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Tết 2027 MT Portal</title>
+<title>Tết 2027 · MT Tracking</title>
 <style>
 :root{
   color-scheme:light;
@@ -179,18 +179,140 @@ td.comc{background:#eef7f1} :root[data-theme="dark"] td.comc{background:#16271d}
 .ach{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:2px 9px;font-size:12px}
 .ach b{font-variant-numeric:tabular-nums}
 .stat-big{font-size:34px;font-weight:750;letter-spacing:-.02em}
+/* ===== v6: Tet header, compact layout ===== */
+:root{--fest:#b83227;--fest-ink:#8f2a1e;--fest-bg:#fff;--hd1:#fffaf4;--hd2:#fdeee6;--hd3:#fbdfd8;--hdline:#eec3b4}
+:root[data-theme="dark"]{--fest:#f08d7c;--fest-ink:#f6b9ab;--fest-bg:#3a2320;--hd1:#1d1a1b;--hd2:#2a1e1d;--hd3:#3a2320;--hdline:#5a352f}
+.topbar{background:linear-gradient(100deg,var(--hd1) 0%,var(--hd2) 52%,var(--hd3) 100%);border-bottom:2px solid var(--hdline)}
+.topbar .wrap{position:relative;overflow:clip}
+.tb{position:relative;z-index:3;padding:13px 0 9px}
+nav.tabs{position:relative;z-index:3;padding:3px 0 0;gap:3px;overflow-y:hidden}
+nav.tabs button{border-radius:11px 11px 0 0;border:1px solid transparent;border-bottom:0;padding:8px 11px 9px;color:var(--fest-ink)}
+nav.tabs button:hover{background:rgba(255,255,255,.55);color:var(--fest)}
+:root[data-theme="dark"] nav.tabs button:hover{background:rgba(255,255,255,.07)}
+nav.tabs button.on{background:var(--surface);color:var(--fest);border-color:var(--hdline);box-shadow:inset 0 3px 0 var(--fest)}
+.brandtxt > b{color:var(--fest-ink)}
+.artS,.artB{position:absolute;pointer-events:none;bottom:-2px}
+.artS{left:908px;height:106px;width:auto;z-index:1}
+.artM{position:absolute;left:762px;top:0;height:64px;width:auto;z-index:1;pointer-events:none}
+.artB{right:0;height:124px;width:auto;z-index:1;opacity:.95}
+:root[data-theme="dark"] .artS,:root[data-theme="dark"] .artM,:root[data-theme="dark"] .artB{opacity:.6}
+@media (max-width:1490px){.artS,.artM{display:none}}
+@media (max-width:1150px){.artB{display:none}}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+.sbox{position:relative}
+.sbox input{min-width:200px;width:200px;padding-left:29px;background:var(--surface);border-color:var(--hdline);border-radius:9px;min-height:34px}
+.sbox::before{content:"";position:absolute;left:10px;top:10px;width:10px;height:10px;border:1.8px solid var(--text-3);border-radius:50%}
+.sbox::after{content:"";position:absolute;left:20px;top:21px;width:6px;height:1.8px;background:var(--text-3);transform:rotate(45deg);border-radius:1px}
+.sbox.on input{background:var(--fon);border-color:var(--fon-line);font-weight:600}
+.tools .seg{border-color:var(--hdline);border-radius:9px;background:var(--surface)} .tools .seg button{background:var(--surface);min-height:32px} .tools .seg button.on{background:var(--fest);color:#fff}
+:root[data-theme="dark"] .tools .seg button.on,:root[data-theme="dark"] .tbtn.primary{color:#2a1512}
+.tbtn{border-color:var(--hdline)} .tbtn.primary{background:var(--fest);border-color:var(--fest)}
+@media (max-width:760px){.tb{flex-wrap:wrap}.tools{width:100%;flex-wrap:wrap}.sbox{flex:1}.sbox input{width:100%;min-width:0}.sp{display:none}}
+.filters{background:var(--surface);border-bottom:1px solid var(--line)}
+.fr{padding:9px 20px 11px}
+.inf{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line-strong);color:var(--text-3);font:600 10px/1 Georgia,serif;font-style:italic;cursor:help;background:var(--surface-2);flex:none}
+.inf:hover,.inf:focus{color:var(--accent-ink);border-color:var(--accent);outline:0}
+.tip{max-width:340px} .tip.txt{white-space:normal;line-height:1.5}
+.card h2{align-items:center}
+.stamp{font-weight:400;font-size:11.5px;color:var(--text-3);margin-left:auto}
+.ow{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+.ow .kpis{gap:10px}
+.ow .kpi{padding:11px 13px;justify-content:flex-start!important}
+.ow .kpi .val{font-size:21px;margin-top:3px}
+.ow .kpi .sub{font-size:11.5px;line-height:1.35}
+.kpi .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb{position:relative;height:7px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);margin-top:7px}
+.mb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--good-bar)} .mb i.o{background:var(--warn-bar)} .mb i.r{background:var(--bad-bar)} .mb i.b{background:var(--accent)}
+.mb u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);border-radius:1px}
+.cdrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cd .clock{font-size:24px} .cd .big b{font-size:52px}
+.exec li{font-size:13px;line-height:1.45}
+.exec li .k{flex:none;width:118px;color:var(--text-3);font-weight:600}
+.arw{font-size:10.5px;margin-left:5px} .arw.u{color:var(--good-bar)} .arw.d{color:var(--bad-bar)}
+tr.gsub td{background:var(--info-bg);color:var(--info);font-weight:700;border-top:1px solid var(--line-strong)}
+tr.gsub:hover td{background:var(--info-bg)}
+tr.cur td{background:var(--fon);font-weight:650}
+td.ht{padding:0}
+td.ht span{display:block;padding:5px 7px;font-weight:600}
+.pager{display:flex;gap:5px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px;color:var(--text-2);flex-wrap:wrap}
+.pager button{font:inherit;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);border-radius:7px;padding:4px 10px;min-width:32px;cursor:pointer}
+.pager button.on{background:var(--fest);border-color:var(--fest);color:#fff} .pager button:disabled{opacity:.4;cursor:default}
+.pager .n{margin-right:auto}
+.lnk{font:inherit;font-size:12px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-2);border-radius:7px;padding:3px 9px;cursor:pointer}
+.acc3{grid-template-columns:minmax(0,.86fr) minmax(0,.95fr) minmax(0,1.35fr)}
+@media (max-width:1100px){.acc3{grid-template-columns:1fr}}
+.acc3 .dleg{min-width:140px} .acc3 .donutwrap{flex-wrap:nowrap}
+/* Daily Stock colour groups */
+thead tr.grp th.g-st{background:#1f3a5f;color:#fff} thead tr.grp th.g-nr{background:#b4485a;color:#fff} thead tr.grp th.g-pd{background:#c9731c;color:#fff} thead tr.grp th.g-rs{background:#0f766e;color:#fff} thead tr.grp th.g-ot{background:#64748b;color:#fff}
+th.h-st{background:#e6ecf5!important} th.h-nr{background:#fae7ea!important} th.h-pd{background:#fdeedd!important} th.h-rs{background:#dcf1ee!important} th.h-ot{background:#edf0f4!important}
+:root[data-theme="dark"] th.h-st{background:#1d2a3d!important} :root[data-theme="dark"] th.h-nr{background:#3a2027!important} :root[data-theme="dark"] th.h-pd{background:#3b2912!important} :root[data-theme="dark"] th.h-rs{background:#12322f!important} :root[data-theme="dark"] th.h-ot{background:#262d37!important}
+td.av{font-weight:700;color:#0f766e;background:#f0faf8} tbody tr:hover td.av{background:#e3f5f2} :root[data-theme="dark"] td.av{color:#6fd3c6;background:#13302d}
+td .neg{display:inline-block;margin:-2px -5px;padding:2px 7px;border-radius:6px;background:var(--bad-bg);color:var(--bad);font-weight:700}
+.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} @media (max-width:900px){.wf{grid-template-columns:1fr}}
+.wf h3{margin:0 0 2px;font-size:12.5px} .wf .one{border:1px solid var(--line);border-radius:10px;padding:10px 10px 4px}
+.f{min-width:84px} .f select{max-width:146px} .wkbtn{min-width:118px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .reset{color:var(--fest)}
+main.wrap{padding-top:16px;padding-bottom:48px}
+@media (max-width:1480px){.f select{max-width:122px}.f{min-width:70px}.fr{gap:7px}.wkbtn{min-width:96px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gP" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#e8597c"/><stop offset=".45" stop-color="#f59ab0"/><stop offset="1" stop-color="#fdd9e0"/></radialGradient>
+<radialGradient id="gM" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#f0a012"/><stop offset=".5" stop-color="#fbc93b"/><stop offset="1" stop-color="#ffe88f"/></radialGradient>
+<linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fae55"/><stop offset="1" stop-color="#4c7a33"/></linearGradient>
+<linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dbb62"/><stop offset=".5" stop-color="#5f9040"/><stop offset="1" stop-color="#456f2e"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a33"/><stop offset="1" stop-color="#a8745a"/></linearGradient>
+<path id="pt" d="M0,0 C-6,-3 -6.6,-10.5 -1.4,-13.2 L0,-12 L1.4,-13.2 C6.6,-10.5 6,-3 0,0Z"/>
+<path id="pm" d="M0,0 C-6.8,-3.5 -6.4,-12 0,-13 C6.4,-12 6.8,-3.5 0,0Z"/>
+<g id="dao"><g fill="url(#gP)" stroke="#ee8ba3" stroke-width=".3"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><g stroke="#c23a5c" stroke-width=".55" stroke-linecap="round"><path d="M0,0V-5M0,0L4.7,-1.6M0,0L3,4M0,0L-3,4M0,0L-4.7,-1.6"/></g><g fill="#ffd45e"><circle cy="-5.4" r=".95"/><circle cx="5" cy="-1.7" r=".95"/><circle cx="3.2" cy="4.3" r=".95"/><circle cx="-3.2" cy="4.3" r=".95"/><circle cx="-5" cy="-1.7" r=".95"/></g></g>
+<g id="mai"><g fill="url(#gM)" stroke="#e5a21c" stroke-width=".3"><use href="#pm"/><use href="#pm" transform="rotate(72)"/><use href="#pm" transform="rotate(144)"/><use href="#pm" transform="rotate(216)"/><use href="#pm" transform="rotate(288)"/></g><g stroke="#b5521c" stroke-width=".6" stroke-linecap="round"><path d="M0,0V-4.6M0,0L4.3,-1.5M0,0L2.7,3.7M0,0L-2.7,3.7M0,0L-4.3,-1.5"/></g><circle r="1.5" fill="#c4562a"/></g>
+<g id="nuP"><path d="M0,0C-3,-2 -3,-7 0,-9C3,-7 3,-2 0,0Z" fill="url(#gP)"/><path d="M-2,-1Q0,-4 2,-1L0,1Z" fill="#8a4b3a"/></g>
+<g id="nuM"><path d="M0,0C-3,-2 -3,-7 0,-9C3,-7 3,-2 0,0Z" fill="url(#gM)"/><path d="M-2,-1Q0,-4 2,-1L0,1Z" fill="#6f8a3a"/></g>
+<path id="la" d="M0,0C3,-3 9,-3.5 13,0C9,3 3,3 0,0Z" fill="#7fae55"/>
+</defs></svg>
 <header class="topbar">
   <div class="wrap">
     <div class="tb">
       <div class="mark" aria-hidden="true">🧧</div>
-      <div class="brandtxt"><b>Tết 2027 · MT Tracking Portal</b><div class="subl" id="subl"></div></div>
+      <div class="brandtxt"><b>Tết 2027 · MT Tracking</b><div class="subl" id="subl"></div></div>
       <div class="sp"></div>
-      <button class="tbtn primary" id="csvBtn" title="Xuất các bảng của trang này theo bộ lọc hiện tại">⬇ CSV</button>
-      <button class="tbtn" id="themeBtn" title="Light / dark">◐</button>
+      <div class="tools">
+        <div class="sbox" data-f="q"><input type="search" id="fQ" placeholder="Search SKU / Store" aria-label="Search SKU / Store"></div>
+        <div class="seg" id="fUnit" role="group" aria-label="Unit"><button data-u="Box">Box</button><button data-u="Amount">M VND</button></div>
+        <button class="tbtn primary" id="csvBtn" title="Export tables">⬇ CSV</button>
+        <button class="tbtn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button>
+      </div>
     </div>
+<svg class="artM" viewBox="0 0 190 70" aria-hidden="true">
+ <path d="M-2,-4C30,10 58,8 92,20C120,30 140,26 172,42M58,9C66,22 70,30 66,44M118,29C124,40 134,48 146,54M30,5C34,14 34,20 28,28" fill="none" stroke="url(#gB)" stroke-width="2.4" stroke-linecap="round"/>
+ <use href="#mai" transform="translate(66,46) scale(.95)"/><use href="#mai" transform="translate(92,20) scale(.9) rotate(20)"/><use href="#mai" transform="translate(147,55) scale(.82) rotate(40)"/><use href="#mai" transform="translate(28,29) scale(.72) rotate(12)"/><use href="#mai" transform="translate(120,31) scale(.7) rotate(50)"/><use href="#mai" transform="translate(50,10) scale(.68) rotate(30)"/>
+ <use href="#nuM" transform="translate(172,42) rotate(110) scale(.9)"/><use href="#nuM" transform="translate(158,35) rotate(30) scale(.75)"/><use href="#nuM" transform="translate(78,14) rotate(-10) scale(.7)"/><use href="#la" transform="translate(104,24) rotate(60) scale(.7)"/><use href="#la" transform="translate(134,48) rotate(150) scale(.6)"/>
+</svg>
+<svg class="artS" viewBox="50 0 246 118" aria-hidden="true">
+ <ellipse cx="178" cy="113.5" rx="116" ry="4" fill="#d9a48f" opacity=".35"/>
+ <!-- cay neu -->
+ <g fill="none" stroke-linecap="round"><path d="M70,114C69,78 70,44 78,20C82,9 93,5 103,11" stroke="#6b9440" stroke-width="3.2"/><path d="M70,114C69,78 70,44 78,20C82,9 93,5 103,11" stroke="#a9c96e" stroke-width="1"/><g stroke="#4f7630" stroke-width="1.1"><path d="M68.2,94h3.8M68,74h4M69,54h4.2M72,36h4.4"/></g></g>
+ <use href="#la" transform="translate(77,22) rotate(-150) scale(1.15)"/><use href="#la" transform="translate(79,17) rotate(-115) scale(1.2)"/><use href="#la" transform="translate(86,10) rotate(-75) scale(1.1)"/><use href="#la" transform="translate(73,34) rotate(-170) scale(1)"/><use href="#la" transform="translate(94,8) rotate(-40) scale(1)"/><use href="#la" transform="translate(76,27) rotate(25) scale(.9)"/>
+ <path d="M103,11V20" stroke="#c98a12" stroke-width="1"/>
+ <g transform="translate(103,20)"><rect x="-4.5" y="0" width="9" height="2.4" rx="1" fill="#d99a1e"/><ellipse cx="0" cy="9" rx="9.5" ry="7.4" fill="#d43c2c"/><path d="M0,1.6V16.4M-5,2.8Q-8.6,9 -5,15.2M5,2.8Q8.6,9 5,15.2" stroke="#f0785f" stroke-width=".8" fill="none"/><rect x="-4.5" y="15.4" width="9" height="2.4" rx="1" fill="#d99a1e"/><path d="M-2,18v7M0,18v9M2,18v7" stroke="#d43c2c" stroke-width="1"/></g>
+ <g transform="translate(72,52)"><path d="M0,0H-20L-15,8L-20,16H0Z" fill="#d43c2c"/><path d="M-3,8 L-6.2,9.1 -6.1,12.4 -8.1,9.8 -11.3,10.8 -9.4,8 -11.3,5.2 -8.1,6.2 -6.1,3.6 -6.2,6.9Z" fill="#ffd45e"/></g>
+ <!-- banh chung -->
+ <g transform="translate(116,58)"><path d="M0,10L34,0L70,9L36,20Z" fill="#8dbb62"/><path d="M0,10L36,20V55L0,44Z" fill="url(#gL)"/><path d="M36,20L70,9V43L36,55Z" fill="#4c7a33"/>
+  <g stroke="#3d6628" stroke-width=".5" opacity=".55" fill="none"><path d="M5,11.5V45.500M14,14V48.300M23,16.500V51M44,17.500V52M53,14.600V49M62,11.600V46"/></g>
+  <g stroke="#f4e3b0" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M12,13.300V47.700M12,13.300L46,3M24,16.700V51.300M24,16.700L58,6M0,21L36,31.500L70,20.500M0,33L36,43.500L70,32M47.500,16.300V51M59,12.600V47M47.500,16.300L11.500,6.600M59,12.600L23,3.300"/></g>
+  <g transform="translate(35,10.500)"><path d="M0,0C-9,-9 -15,-3 -1,1ZM0,0C9,-9 15,-3 1,1Z" fill="#d43c2c"/><circle r="2.200" fill="#b32c1e"/></g></g>
+ <!-- banh tet -->
+ <g transform="translate(196,74)"><rect x="0" y="16" width="74" height="22" rx="10.500" fill="url(#gT)"/><g stroke="#f4e3b0" stroke-width="1.600"><path d="M13,16.500V37.500M25,16V38M37,16V38M49,16V38M61,16.500V37.500"/><path d="M2,27H72" stroke-width="1"/></g>
+  <g transform="rotate(-4 34 6)"><rect x="6" y="-6" width="64" height="21" rx="10" fill="url(#gT)"/><g stroke="#f4e3b0" stroke-width="1.500"><path d="M17,-5.600V14.600M28,-6V15M39,-6V15M50,-6V15M60,-5.600V14.600"/><path d="M8,4.500H68" stroke-width=".9"/></g></g>
+  <g transform="translate(84,28)"><circle r="11.500" fill="#4c7a33"/><circle r="10" fill="#eaf0d2"/><circle r="6" fill="#f6cf57"/><circle r="2.700" fill="#ee9d8c"/></g></g>
+</svg>
+<svg class="artB" viewBox="0 0 560 124" aria-hidden="true">
+ <path d="M566,104C520,98 486,104 440,92C398,81 372,88 322,96M500,100C492,88 478,80 462,76M440,92C424,100 408,108 384,110M548,103C540,86 536,72 540,58M398,83C388,76 380,74 366,74" fill="none" stroke="url(#gB)" stroke-width="3" stroke-linecap="round"/>
+ <use href="#dao" transform="translate(540,58) scale(1.05) rotate(10)"/><use href="#dao" transform="translate(516,96) scale(1.1) rotate(30)"/><use href="#dao" transform="translate(462,75) scale(.95)"/><use href="#dao" transform="translate(486,101) scale(.85) rotate(48)"/><use href="#dao" transform="translate(436,93) scale(1.05) rotate(20)"/><use href="#dao" transform="translate(384,109) scale(.8) rotate(12)"/><use href="#dao" transform="translate(366,74) scale(.78) rotate(36)"/><use href="#dao" transform="translate(402,84) scale(.7) rotate(5)"/>
+ <use href="#nuP" transform="translate(322,96) rotate(-70) scale(1)"/><use href="#nuP" transform="translate(345,92) rotate(-20) scale(.85)"/><use href="#nuP" transform="translate(478,82) rotate(20) scale(.85)"/><use href="#nuP" transform="translate(551,80) rotate(50) scale(.9)"/><use href="#nuP" transform="translate(412,104) rotate(170) scale(.8)"/>
+ <g fill="#f59ab0" opacity=".75"><path d="M300,60q4,-5 8,-1q-3,5 -8,1ZM262,96q4,-4 7,0q-3,4 -7,0ZM336,40q4,-4 7,0q-3,4 -7,0ZM232,72q3,-4 6,0q-3,3 -6,0Z"/></g>
+</svg>
+
     <nav class="tabs" id="tabs">
       <button data-t="overview">📊 Overview</button>
       <button data-t="sku">📦 SKU Tracking</button>
@@ -215,10 +337,7 @@ td.comc{background:#eef7f1} :root[data-theme="dark"] td.comc{background:#16271d}
     <div class="f" data-f="wh"><label for="fWh">Warehouse</label><select id="fWh"></select></div>
     <div class="f" data-f="brand"><label for="fBrand">Brand</label><select id="fBrand"></select></div>
     <div class="f" data-f="weeks" style="position:relative"><label>Weeks</label><button class="wkbtn" id="wkBtn"></button><div class="pop" id="wkPop"></div></div>
-    <div class="f" data-f="status"><label for="fStatus">Status</label><select id="fStatus"></select></div>
-    <div class="f" data-f="q"><label for="fQ">Search SKU / Store</label><input type="search" id="fQ" placeholder="Mã, tên SKU hoặc tên store…"></div>
-    <div class="f"><label>Unit</label><div class="seg" id="fUnit"><button data-u="Box">Box</button><button data-u="Amount">M VND</button></div></div>
-    <button class="reset" id="resetBtn">↺ Reset filters</button>
+    <button class="reset" id="resetBtn">↺ Reset</button>
   </div>
 </section>
 <main class="wrap" id="main"></main>
@@ -244,18 +363,26 @@ const CHANNELS = [...new Set(ACC.map(a=>a.ch).filter(Boolean))];
 const chOf = acc => CH_OF[acc] || 'Other';
 const accIdx = acc => (acc in ACC_IDX)? ACC_IDX[acc] : 999;
 const P = D.plan.map(r=>{ const o={wh:r[0],whs:r[1],area:r[2],acc:r[3],kam:r[4],sku:r[5],wi:r[6],mi:r[7],box:r[8],amt:r[9]}; o.sg = o.acc==='ECOM'?'KAM Part':(o.area==='North'?'MT North Center':(o.area==='South'?'MT South Center':'')); return o; });
+// Deli week = invoice date week (returns without invoice date keep the PO week)
+const billWeek=(d,wi)=>{ if(!d) return wi; for(let i=W.length-1;i>=0;i--) if(d>=W[i].start) return W[i].i; return wi; };
 const EXCL_OFF=new Set(['','MT North Center','MT South Center']);
 const STORES = (D.stores||[]).map(r=>{ const o={code:r[0],name:r[1],acc:r[2],sg:r[3]||'',office:r[4]||'',dc:r[5]===1,parent:r[6]||'',prov:r[7]||'',ch1:r[8]||'',a2:r[9]||''};
   o.ex = o.ch1.toLowerCase()==='hyper' && EXCL_OFF.has(o.office); return o; });
 const STORE_BY = {}; STORES.forEach(s=>STORE_BY[s.code]=s);
-const A = D.act.map(r=>{ const o={wh:r[0],whs:r[1],area:r[2],acc:r[3],kam:r[4],sku:r[5],wi:r[6],mi:r[7],date:r[8],ob:r[9],oa:r[10],db:r[11],da:r[12],store:r[13]||'',sg:r[14]||'',bill:r[15]||'',office:r[16]||'',cb:r[17]||0,ca:r[18]||0,xc:r[19]===1,a2:r[20]==null?'':String(r[20]),wb:r[21]||0,wa:r[22]||0,po:r[23]||''};
+const A = D.act.map(r=>{ const o={wh:r[0],whs:r[1],area:r[2],acc:r[3],kam:r[4],sku:r[5],wi:r[6],mi:r[7],date:r[8],ob:r[9],oa:r[10],db:r[11],da:r[12],store:r[13]||'',sg:r[14]||'',bill:r[15]||'',office:r[16]||'',cb:r[17]||0,ca:r[18]||0,xc:r[19]===1,a2:r[20]==null?'':String(r[20]),wb:r[21]||0,wa:r[22]||0,po:r[23]||'',rb:r[24]||0,ra:r[25]||0};
+  o.bw=o.wi>=1?billWeek(o.bill,o.wi):o.wi;
   const sm=STORE_BY[o.store]; o.prov=sm?sm.prov:''; if(sm&&sm.office) o.office=sm.office; return o; });
 const S = D.stock.map(r=>({wh:r[0],sku:r[1],q:r[2],a:r[3]}));
 const SW = (D.stockW&&D.stockW.length)? D.stockW.map(r=>({wh:r[0],code:r[1],sku:r[2],q:r[3],a:r[4]})) : S.map(r=>({wh:r.wh,code:r.wh,sku:r.sku,q:r.q,a:r.a}));
+// ---- stock detail (macro v9): Available = Total - Aging - Hold - Reserved - Waiting, same as Daily Stock Report ----
+const SDW=(D.stockD||[]).map(r=>({code:r[0],wh:r[1],sku:r[2],t:r[3],ag:r[4],ho:r[5],rs:r[6],wt:r[7],pk:r[8],rm:r[9],it:r[10]}));
+const HAS_SD=SDW.length>0, HAS_SPLIT=D.act.length>0&&D.act[0].length>24;
+const SDK=['t','ag','ho','rs','wt','pk','rm','it'];
+const SD={}; SDW.forEach(r=>{ const k=r.wh+'|'+r.sku, o=SD[k]=SD[k]||{wh:r.wh,sku:r.sku,t:0,ag:0,ho:0,rs:0,wt:0,pk:0,rm:0,it:0}; SDK.forEach(x=>o[x]+=r[x]); });
+Object.values(SD).forEach(o=>{ o.av=o.t-o.ag-o.ho-o.rs-o.wt; });
+const MOVE=(D.moving||[]).map(r=>({from:r[0],to:r[1],wh:r[2],sku:r[3],box:r[4],out:r[5],eta:r[6],mode:r[7]}));
 const HAS_CANCEL = D.act.length>0 && D.act[0].length>17;
 const Y = D.y26.map(r=>({area:r[0],acc:r[1],kam:r[2],sku:r[3],wi:r[4],box:r[5],amt:r[6]}));
-const PROD=(D.prod||[]).map(r=>({d:r[0],wh:r[1],sku:r[2],sh:r[3],p:r[4],a:r[5],g:r[6]}));
-const HAS_PROD=Array.isArray(D.prod);
 const A2S=[...new Set(A.map(r=>r.a2).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
 const PROVS=[...new Set(STORES.map(s=>s.prov).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
 const OFFICES=[...new Set(STORES.map(s=>s.office).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
@@ -265,8 +392,8 @@ const SGS = ['MT North Center','MT South Center','KAM Part'];
 const WHS = ['MT Total','YP','MP','DN','DN North','DN South'];
 const DATA_DATE = D.dataDate;
 // ================= STATE =================
-const DEF = {kam:'All',ch:'All',acc:'All',a2:'All',sg:'All',office:'All',prov:'All',wh:'MT Total',brand:'All',status:'All',q:''};
-const st = {...DEF,unit:'Box',weeks:[D.curWeek||1],tab:'overview',sort:{},open:{},dz:null};
+const DEF = {kam:'All',ch:'All',acc:'All',a2:'All',sg:'All',office:'All',prov:'All',wh:'MT Total',brand:'All',q:''};
+const st = {...DEF,unit:'Box',weeks:[D.curWeek||1],tab:'overview',sort:{},open:{},page:{},dz:null};
 try{ const s=JSON.parse(localStorage.getItem('tetPortal5')||'{}'); ['kam','tab','unit'].forEach(k=>{ if(s[k]) st[k]=s[k]; }); }catch(e){}
 const save=()=>{ try{ localStorage.setItem('tetPortal5',JSON.stringify({kam:st.kam,tab:st.tab,unit:st.unit})); }catch(e){} };
 const CUR = D.curWeek||1;
@@ -288,6 +415,11 @@ const dmy=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
 const prog=(v,lbl)=>{ if(v==null||!isFinite(v)) return '<span class="muted">–</span>'; const c=v>=0.8?'':(v>=0.5?'mid':'low'); return `<span class="prog"><span class="tr"><i class="${c}" style="width:${Math.min(100,v*100)}%"></i></span><span class="pct ${ccls(v)}">${lbl||pct(v)}</span></span>`; };
 const skuCell=(c,nm)=>{ nm=nm!=null?nm:((SKU[c]||{}).name||''); return `<div class="skc"><b>${esc(nm||c)}</b><span>${esc(c)}</span></div>`; };
 const SKC=(k,l,sort)=>({k:k||'code',l:l||'Item name / code',cls:'sk',f:r=>r._ghdr?'':(r._cls&&!r.code?'<b>'+esc(r[k||'code']||'G.Total')+'</b>':(r._tot?`<b>${esc(r.code)}</b>`:skuCell(r[k||'code'],r.name))),sort:sort||(r=>SKU_ORDER.indexOf(r[k||'code']))});
+const info=t=>`<span class="inf" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</span>`;
+const h2=(ico,title,tip,extra)=>`<h2><span class="ico">${ico}</span>${title}${tip?info(tip):''}${extra||''}</h2>`;
+const miniBar=(v,cls,mark)=>v==null||!isFinite(v)?'':`<div class="mb"><i class="${cls||''}" style="width:${Math.max(0,Math.min(100,v*100))}%"></i>${mark!=null&&isFinite(mark)?`<u style="left:calc(${Math.min(100,mark*100)}% - 1px)"></u>`:''}</div>`;
+const bcls=v=>v>=0.9?'':(v>=0.7?'o':'r');
+const negCell=v=>v==null?'<span class="muted">–</span>':(v<-0.05?`<span class="neg">${fmt(v)}</span>`:fmt(v));
 // ---- pacing: Deli to date / season plan vs plan-weighted pace (plan W44 -> current week / season plan) ----
 const paceOf=o=>o&&o.sP>0? o.pcP/o.sP : null;
 const doneOf=o=>o&&o.sP>0? o.aD/o.sP : null;
@@ -298,8 +430,8 @@ function pbar(o){ const d=doneOf(o), p=paceOf(o); if(d==null) return '<span clas
   return `<span class="pb" title="${t}"><span class="tr"><i class="${c}" style="width:${Math.min(100,d*100)}%"></i><u style="left:calc(${Math.min(100,p*100)}% - 1px)"></u></span><span class="v">${pct1(d)}</span><span class="gp ${c}">${gap>=0?'+':''}${gap.toFixed(1)}pt</span></span>`; }
 const pbSort=o=>{ const d=doneOf(o), p=paceOf(o); return d==null?-9:(p>0?d/p:9); };
 const pct1=v=>(v==null||!isFinite(v))?'–':(Math.abs(v)<0.1?(v*100).toFixed(1):Math.round(v*100))+'%';
-const PB_COL=(sep)=>({k:'pace',l:'Tiến độ vs Plan cả kỳ · Gap vs Pacing',sep,f:r=>r._ghdr?'':pbar(r),sort:pbSort});
-const PLEG=()=>`<div class="pleg"><span>Thanh = Deli lũy kế / Plan cả kỳ · vạch đen = Pacing</span><span><i style="background:var(--good-bar)"></i>≥ 90% pacing</span><span><i style="background:var(--warn-bar)"></i>70–90%</span><span><i style="background:var(--bad-bar)"></i>&lt; 70%</span><span>Gap = điểm % so với Pacing</span></div>`;
+const PB_COL=(sep)=>({k:'pace',l:'Deli / Season Plan · vs. Pacing',sep,f:r=>r._ghdr?'':pbar(r),sort:pbSort});
+const PLEG=()=>`<div class="pleg"><span>Black line = Pacing</span><span><i style="background:var(--good-bar)"></i>≥ 90% pacing</span><span><i style="background:var(--warn-bar)"></i>70–90%</span><span><i style="background:var(--bad-bar)"></i>&lt; 70%</span></div>`;
 // ================= FILTERS =================
 const qx = () => st.q.trim().toLowerCase();
 let QSKU=null, QSTORE=null;
@@ -315,7 +447,7 @@ const skuQ=sku=>!QSKU||QSKU.has(sku);
 const sgActive=()=>st.sg!=='All';
 const geoActive=()=>st.prov!=='All'||st.office!=='All'||st.a2!=='All';
 const geoOk=r=>(st.prov==='All'||r.prov===st.prov)&&(st.office==='All'||r.office===st.office)&&(st.a2==='All'||r.a2===st.a2);
-const geoTxt=()=>[st.a2!=='All'?'Account 2 <b>'+esc(st.a2)+'</b>':'',st.prov!=='All'?'Tỉnh <b>'+esc(st.prov)+'</b>':'',st.office!=='All'?'Office <b>'+esc(st.office)+'</b>':''].filter(Boolean).join(' · ');
+const geoTxt=()=>[st.a2!=='All'?'Account 2 <b>'+esc(st.a2)+'</b>':'',st.prov!=='All'?'Province <b>'+esc(st.prov)+'</b>':'',st.office!=='All'?'Office <b>'+esc(st.office)+'</b>':''].filter(Boolean).join(' · ');
 function pBlocks(r){ const b=[]; const sga=sgActive();
   if(r.wh){ if(r.wh==='DN'){ if(!sga){b.push('DN','MT Total');} } else b.push(r.wh,'MT Total'); }
   if(r.whs){ b.push(r.whs); if(sga) b.push('DN','MT Total'); }
@@ -326,12 +458,20 @@ const aBase=r=>geoOk(r)&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&(!sgActive()|
 const inWh=(blocks,wh)=>blocks.includes(wh||st.wh);
 function fP(wh){ return P.filter(r=>pBase(r)&&inWh(pBlocks(r),wh)); }
 function fA(wh){ return A.filter(r=>aBase(r)&&inWh(aBlocks(r),wh)); }
-function stockOf(sku,wh){ wh=wh||st.wh; const whs=wh==='MT Total'?['YP','MP','DN']:(wh.startsWith('DN')?['DN']:[wh]); let s=0; S.forEach(r=>{ if(r.sku===sku&&whs.includes(r.wh)) s+=st.unit==='Box'?r.q:r.a/1e6; }); return s; }
+const whList=wh=>{ wh=wh||st.wh; return wh==='MT Total'?['YP','DN','MP']:(wh.startsWith('DN')?['DN']:[wh]); };
+const sU=(box,sku)=>st.unit==='Box'?box:box*((SKU[sku]||{}).price||0)/1e6;
+// one SKU: net of the selected warehouses; totals: only SKU x WH > 0 (Available) and < 0 (Short), as in Daily Stock Report
+function availOf(sku,wh){ if(!HAS_SD) return null; let s=0; whList(wh).forEach(w=>{ const o=SD[w+'|'+sku]; if(o) s+=o.av; }); return sU(s,sku); }
+function availSum(skus,wh){ if(!HAS_SD) return {pos:null,neg:null}; let pos=0,neg=0; skus.forEach(c=>whList(wh).forEach(w=>{ const o=SD[w+'|'+c]; if(o){ if(o.av>0) pos+=sU(o.av,c); else neg+=sU(o.av,c); } })); return {pos,neg}; }
+function stockOf(sku,wh){ const whs=whList(wh); let s=0; if(HAS_SD){ whs.forEach(w=>{ const o=SD[w+'|'+sku]; if(o) s+=o.t; }); return sU(s,sku); } S.forEach(r=>{ if(r.sku===sku&&whs.includes(r.wh)) s+=st.unit==='Box'?r.q:r.a/1e6; }); return s; }
 // ---- core aggregation: by key fn ----
 function agg(keyP,keyA,wh){ const ws=wkSet(), mx=wkMax(), m={};
-  const g=k=>m[k]=m[k]||{wP:0,wO:0,wD:0,cP:0,cO:0,cD:0,sP:0,pcP:0,aD:0,aO:0,cC:0,cX:0,cWt:0,wC:0,wX:0,wWt:0,accm:{}};
+  const g=k=>m[k]=m[k]||{...ZERO,accm:{}};
   fP(wh).forEach(r=>{ const k=keyP(r); if(k==null) return; const o=g(k), v=V(r.box,r.amt); o.sP+=v; if(r.wi>=1&&r.wi<=CUR) o.pcP+=v; if(ws.has(r.wi)) o.wP+=v; if(r.wi>=1&&r.wi<=mx){ o.cP+=v; (o.accm[r.acc]=o.accm[r.acc]||[0,0])[0]+=v; } });
-  fA(wh).forEach(r=>{ const k=keyA(r); if(k==null) return; const o=g(k), ov=V(r.ob,r.oa), dv=V(r.db,r.da); const cv=V(r.cb,r.ca), wv=V(r.wb,r.wa); if(r.wi>=1&&r.wi<=CUR){o.aD+=dv;o.aO+=ov;} if(ws.has(r.wi)){o.wO+=ov;o.wD+=dv;o.wC+=cv;o.wWt+=wv;if(r.xc)o.wX+=cv;} if(r.wi>=1&&r.wi<=mx){ o.cO+=ov;o.cD+=dv;o.cC+=cv;o.cWt+=wv;if(r.xc)o.cX+=cv; (o.accm[r.acc]=o.accm[r.acc]||[0,0])[1]+=ov; } });
+  fA(wh).forEach(r=>{ const k=keyA(r); if(k==null) return; const o=g(k), ov=V(r.ob,r.oa), dv=V(r.db,r.da), cv=V(r.cb,r.ca), wv=V(r.wb,r.wa), rv=V(r.rb,r.ra);
+    if(r.bw>=1&&r.bw<=CUR) o.aD+=dv; if(ws.has(r.bw)) o.wD+=dv; if(r.bw>=1&&r.bw<=mx) o.cD+=dv;
+    if(r.wi>=1&&r.wi<=CUR) o.aO+=ov; if(ws.has(r.wi)){ o.wO+=ov;o.wC+=cv;o.wWt+=wv;if(r.xc)o.wX+=cv; }
+    if(r.wi>=1&&r.wi<=mx){ o.cO+=ov;o.cC+=cv;o.cWt+=wv;o.cRm+=rv;if(r.xc)o.cX+=cv; (o.accm[r.acc]=o.accm[r.acc]||[0,0])[1]+=ov; } });
   return m; }
 const NOTE_TOL=0.10; // ±10%
 const shortNote=(p,o,d,s)=>{ if(Math.abs(p)<1e-9&&Math.abs(o)<1e-9) return []; const n=[]; const over=o>p*(1+NOTE_TOL);
@@ -382,6 +522,24 @@ function barChart(rows,series,opts){ // rows:[{lbl,sub,hl,...}] series:[{k,c,nam
   const id='c'+Math.random().toString(36).slice(2);
   binders.push(()=>{ const el=document.getElementById(id); if(!el) return; el.querySelectorAll('.hit').forEach(n=>{ n.onmousemove=e=>{ const r=rows[+n.dataset.i]; showTip(e,`<b>${esc(r.lbl)}${r.sub?' · '+esc(r.sub):''}</b>`+series.map(s=>`<div class="row"><span>${s.name}</span><span>${fmt(r[s.k])}</span></div>`).join('')); }; n.onmouseleave=hideTip; }); });
   return `<div class="legend">${series.map(s=>s.line?`<span><i class="line"></i>${s.name}</span>`:`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${g}</svg></div>`; }
+function lineChart(rows,series,opts){ // season curve: null = not yet
+  const w=opts.w||760,h=opts.h||270,m={l:54,r:14,t:12,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b; const mx=Math.max(1,...rows.flatMap(r=>series.map(s=>r[s.k]||0))),step=niceStep(mx/4),top=Math.ceil(mx/step)*step;
+  const xx=i=>m.l+iw*(i+.5)/rows.length, yy=v=>m.t+ih-(v/top)*ih; let g='';
+  for(let v=0;v<=top+1e-9;v+=step) g+=`<line x1="${m.l}" x2="${w-m.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${yy(v)+4}" text-anchor="end">${fmtAxis(v)}</text>`;
+  rows.forEach((r,i)=>{ if(r.hl) g+=`<line x1="${xx(i)}" x2="${xx(i)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--text-3)" stroke-dasharray="3 3"/>`; g+=`<text x="${xx(i)}" y="${h-m.b+15}" text-anchor="middle" ${r.hl?'style="fill:var(--text);font-weight:700"':''}>${esc(r.lbl)}</text><text x="${xx(i)}" y="${h-m.b+29}" text-anchor="middle" style="font-size:10px">${esc(r.sub||'')}</text>`; });
+  series.forEach(s=>{ const pts=rows.map((r,i)=>r[s.k]==null?null:[xx(i),yy(r[s.k])]).filter(Boolean); if(!pts.length) return; if(s.area) g+=`<path d="M${pts[0][0]},${m.t+ih} L${pts.map(p=>p.join(',')).join(' L')} L${pts[pts.length-1][0]},${m.t+ih} Z" fill="${s.c}" opacity=".13"/>`;
+    g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.4" ${s.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`; const e=pts[pts.length-1]; g+=`<circle cx="${e[0]}" cy="${e[1]}" r="3.6" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`; });
+  rows.forEach((r,i)=>g+=`<rect class="hit" data-i="${i}" x="${m.l+iw*i/rows.length}" y="${m.t}" width="${iw/rows.length}" height="${ih}" fill="transparent"/>`);
+  const id='l'+Math.random().toString(36).slice(2);
+  binders.push(()=>{ const el=document.getElementById(id); if(!el) return; el.querySelectorAll('.hit').forEach(n=>{ n.onmousemove=e=>{ const r=rows[+n.dataset.i]; showTip(e,`<b>${esc(r.lbl)} · ${esc(r.sub||'')}</b>`+series.map(s=>`<div class="row"><span>${s.name}</span><span>${fmt(r[s.k])}</span></div>`).join('')); }; n.onmouseleave=hideTip; }); });
+  return `<div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Season curve">${g}</svg></div>`; }
+function bridge(steps,label){ // steps:[{l,v,c,total?}] running total, may go below zero
+  const w=420,h=212,m={l:8,r:8,t:18,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b; let run=0; const B=steps.map(x=>{ let a,b; if(x.total){ a=0;b=x.v;run=x.v; } else { a=run;b=run+x.v;run=b; } return {...x,a,b}; });
+  const hi=Math.max(1,...B.flatMap(x=>[x.a,x.b])),lo=Math.min(0,...B.flatMap(x=>[x.a,x.b])),yy=v=>m.t+(hi-v)/(hi-lo)*ih,bw=iw/B.length; let g='';
+  B.forEach((x,i)=>{ const X=m.l+bw*i+5,y0=yy(Math.max(x.a,x.b)),y1=yy(Math.min(x.a,x.b)); if(i<B.length-1&&!B[i+1].total) g+=`<line x1="${X}" x2="${X+bw}" y1="${yy(x.b)}" y2="${yy(x.b)}" stroke="var(--line-strong)" stroke-dasharray="2 2"/>`;
+    g+=`<rect x="${X}" y="${y0}" width="${bw-10}" height="${Math.max(1.5,y1-y0)}" rx="2" fill="${x.c}"/><text x="${X+(bw-10)/2}" y="${y0-5}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--text)">${x.total||!x.v?fmt(x.v):(x.v>0?'+':'−')+fmt(Math.abs(x.v))}</text><text x="${X+(bw-10)/2}" y="${h-14}" text-anchor="middle" style="font-size:10.5px">${esc(x.l)}</text>`; });
+  g+=`<line x1="${m.l}" x2="${w-m.r}" y1="${yy(0)}" y2="${yy(0)}" stroke="var(--text-3)"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">${g}</svg>`; }
 const PAL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--c9)','var(--c10)'];
 function donut(items,title,fmtV,sz,maxN){ // items [{l,v}] already ordered; > maxN folded into Other
   sz=sz||144; maxN=maxN||8; let it=items.filter(x=>x.v>0); if(it.length>maxN){ const rest=it.slice(maxN-1).reduce((s,x)=>s+x.v,0); it=it.slice(0,maxN-1).concat([{l:'Other',v:rest}]); }
@@ -398,20 +556,30 @@ function donut(items,title,fmtV,sz,maxN){ // items [{l,v}] already ordered; > ma
 const TABLES=[];
 function table(id,cols,rows,opt){ opt=opt||{};
   const sk=st.sort[id]; let body=rows;
-  if(sk){ const c=cols.find(c=>c.k===sk.k); if(c){ const val=c.sort||(r=>r[c.k]); const data=rows.filter(r=>!r._fixed); body=[...rows.filter(r=>r._fixed&&r._top)].concat([...data].sort((x,y)=>{ const a=val(x),b=val(y); return (a>b?1:a<b?-1:0)*sk.d; })); } }
+  if(sk){ const c=cols.find(c=>c.k===sk.k); if(c){ const val=c.sort||(r=>r[c.k]); const data=rows.filter(r=>!r._fixed&&!r._ghdr); body=[...rows.filter(r=>r._fixed&&r._top)].concat([...data].sort((x,y)=>{ const a=val(x),b=val(y); return (a>b?1:a<b?-1:0)*sk.d; })); } }
   TABLES.push({id,title:opt.title||id,cols,rows:body.filter(r=>!r._ghdr)});
-  if(!rows.length) return '<div class="empty">Nothing matches the current filters.</div>';
-  const grp=opt.groups? `<tr class="grp">${opt.groups.map(g=>`<th colspan="${g.n}" class="${g.sep?'sep':''}">${g.l}</th>`).join('')}</tr>`:'';
+  if(!rows.length) return '<div class="empty">No data for the current filters.</div>';
+  const grp=opt.groups? `<tr class="grp">${opt.groups.map(g=>`<th colspan="${g.n}" class="${(g.sep?'sep ':'')+(g.c?'g-'+g.c:'')}">${g.l}</th>`).join('')}</tr>`:'';
+  const hc=[]; if(opt.groups) opt.groups.forEach(g=>{ for(let i=0;i<g.n;i++) hc.push(g.c?' h-'+g.c:''); });
   const tr=r=>{ if(r._ghdr) return `<tr class="ghdr"><td colspan="${cols.length}"><span class="gl">${esc(r._ghdr)}</span></td></tr>`; return `<tr class="${r._cls||''}">${cols.map(c=>`<td class="${(c.cls||'num')+(c.sep?' sep':'')}">${c.f?c.f(r):esc(r[c.k])}</td>`).join('')}</tr>`; };
   let fz=opt.freeze; if(fz==null){ const i=cols.findIndex(c=>c.cls==='sk'||c.cls==='nm'); fz=(i>=0&&i<3)?i+1:1; }
-  return `<div class="tbl" style="${opt.maxh?'max-height:'+opt.maxh+'px':''}"><table data-id="${id}" data-frz="${fz}"><thead>${grp}<tr>${cols.map(c=>`<th class="${(['l','wrap','nm','ms','sk','nt'].includes(c.cls)?'l':'')+(c.sep?' sep':'')}" data-k="${c.k}" title="Sort">${c.l}${sk&&sk.k===c.k?(sk.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${(sk?body.filter(r=>!r._ghdr):body).map(tr).join('')}</tbody></table></div>`; }
+  const head=`<thead>${grp}<tr>${cols.map((c,i)=>`<th class="${(['l','wrap','nm','ms','sk','nt'].includes(c.cls)?'l':'')+(c.sep?' sep':'')+(hc[i]||'')}" data-k="${c.k}" title="${c.t?esc(c.t):'Sort'}">${c.l}${sk&&sk.k===c.k?(sk.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>`;
+  const mh=opt.full?'max-height:none':(opt.maxh?'max-height:'+opt.maxh+'px':'');
+  const html=list=>`<div class="tbl" style="${mh}"><table data-id="${id}" data-frz="${fz}">${head}<tbody>${list.map(tr).join('')}</tbody></table></div>`;
+  if(!opt.page) return html(body);
+  const N=opt.page, pages=Math.max(1,Math.ceil(body.length/N)); PAGERS[id]=()=>{ const p=Math.min(Math.max(0,st.page[id]||0),pages-1); st.page[id]=p; const set=[...new Set([0,p-2,p-1,p,p+1,p+2,pages-1])].filter(x=>x>=0&&x<pages).sort((a,b)=>a-b);
+    let b='',last=-1; set.forEach(x=>{ if(x-last>1) b+='<span>…</span>'; b+=`<button data-p="${x}" class="${x===p?'on':''}" ${x===p?'aria-current="page"':''}>${x+1}</button>`; last=x; });
+    return html(body.slice(p*N,p*N+N))+`<div class="pager"><span class="n">${nf0.format(p*N+1)}–${nf0.format(Math.min(body.length,p*N+N))} of ${nf0.format(body.length)}</span><button data-p="${p-1}" ${p?'':'disabled'} aria-label="Previous page">‹</button>${b}<button data-p="${p+1}" ${p<pages-1?'':'disabled'} aria-label="Next page">›</button></div>`; };
+  return `<div data-pg="${id}">${PAGERS[id]()}</div>`; }
+const PAGERS={};
+function bindPagers(){ main.querySelectorAll('[data-pg]').forEach(box=>box.onclick=e=>{ const b=e.target.closest('button[data-p]'); if(!b||b.disabled) return; const id=box.dataset.pg; st.page[id]=+b.dataset.p; box.innerHTML=PAGERS[id](); bindSort(); applyFreeze(); }); }
 // ---- frozen identity columns (Brand / SKU / Store / Account …) stay visible while scrolling right ----
 function applyFreeze(){ let css=''; main.querySelectorAll('table[data-frz]').forEach((t,ti)=>{ let n=+t.dataset.frz||0; if(!n) return; if(window.innerWidth<700) n=1; const hr=t.querySelector('thead tr:not(.grp)'); if(!hr) return;
     t.setAttribute('data-ft',ti); const ths=[...hr.children]; let left=0; const sel=k=>`table[data-ft="${ti}"] thead tr:not(.grp)>th:nth-child(${k}),table[data-ft="${ti}"] tbody tr:not(.ghdr)>td:nth-child(${k})`;
     for(let i=0;i<n&&i<ths.length;i++){ css+=`${sel(i+1)}{position:sticky;left:${left}px;z-index:1}table[data-ft="${ti}"] thead tr:not(.grp)>th:nth-child(${i+1}){z-index:4}`; if(i===n-1) css+=`${sel(i+1)}{box-shadow:inset -1px 0 0 var(--line-strong),6px 0 8px -6px rgba(16,32,48,.18)}`; left+=ths[i].getBoundingClientRect().width; }
     const g=t.querySelector('thead tr.grp>th:first-child'); if(g&&(+g.getAttribute('colspan')||1)<=n) css+=`table[data-ft="${ti}"] thead tr.grp>th:first-child{position:sticky;left:0;z-index:4}`; });
   let el=document.getElementById('frzStyle'); if(!el){ el=document.createElement('style'); el.id='frzStyle'; document.head.appendChild(el); } el.textContent=css; }
-function bindSort(){ main.querySelectorAll('table[data-id] thead tr:not(.grp) th').forEach(th=>th.onclick=()=>{ const id=th.closest('table').dataset.id, k=th.dataset.k, cur=st.sort[id]; st.sort[id]=!cur||cur.k!==k?{k,d:-1}:(cur.d===-1?{k,d:1}:null); render(); }); }
+function bindSort(){ main.querySelectorAll('table[data-id] thead tr:not(.grp) th').forEach(th=>th.onclick=()=>{ const id=th.closest('table').dataset.id, k=th.dataset.k, cur=st.sort[id]; st.sort[id]=!cur||cur.k!==k?{k,d:-1}:(cur.d===-1?{k,d:1}:null); st.page[id]=0; render(); }); }
 // value cells helpers
 const cN=(k,l,sep)=>({k,l,sep,f:r=>fmt(r[k])});
 const cP=(k,l,f,sep)=>({k,l,sep,f:r=>`<span class="pct ${pcls(f(r))}">${pct(f(r))}</span>`,sort:f});
@@ -419,7 +587,7 @@ const cP=(k,l,f,sep)=>({k,l,sep,f:r=>`<span class="pct ${pcls(f(r))}">${pct(f(r)
 function weekLbl(){ const s=[...st.weeks].sort((a,b)=>a-b); if(s.length===1) return W[s[0]-1].w; if(s.length===W.length) return 'all weeks'; return s.map(i=>W[i-1].w).join(', '); }
 function totals(wh){ const m=agg(()=>'t',()=>'t',wh).t||{...ZERO}; return m; }
 function y26Sum(maxWi,area){ return Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)&&(!area||r.area===area)&&(sgActive()?((st.sg==='MT North Center'&&r.area==='North')||(st.sg==='MT South Center'&&r.area==='South')):true)&&r.wi>=1&&r.wi<=maxWi).reduce((s,r)=>s+V(r.box,r.amt),0); }
-const ZERO={wP:0,wO:0,wD:0,cP:0,cO:0,cD:0,sP:0,pcP:0,aD:0,aO:0,cC:0,cX:0,cWt:0,wC:0,wX:0,wWt:0,accm:{}};
+const ZERO={wP:0,wO:0,wD:0,cP:0,cO:0,cD:0,sP:0,pcP:0,aD:0,aO:0,cC:0,cX:0,cWt:0,cRm:0,wC:0,wX:0,wWt:0,accm:{}};
 const cRate=o=>(o.cO+o.cX)>0?o.cC/(o.cO+o.cX):null;
 function cancelStats(rows){ let ob=0,cb=0,xb=0,sb=0; rows.forEach(r=>{ const o=V(r.ob,r.oa), c=V(r.cb,r.ca); ob+=o; if(r.xc){ xb+=c; } else sb+=c; cb+=c; }); const base=ob+xb; return {ob,cb,xb,sb,base,rate:base>0?cb/base:null}; }
 let CLOCK=null;
@@ -428,63 +596,68 @@ function tickClock(){ const el=document.getElementById('cdClock'); if(!el){ clea
   const now=new Date(), tet=new Date(TET_DAY), ms=tet-now; const vn=new Date(now.getTime()+(now.getTimezoneOffset()+420)*6e4);
   const p2=n=>String(n).padStart(2,'0');
   el.textContent=`${p2(vn.getHours())}:${p2(vn.getMinutes())}:${p2(vn.getSeconds())}`;
-  document.getElementById('cdDate').textContent=`${VN_DAYS[vn.getDay()]}, ${p2(vn.getDate())}/${p2(vn.getMonth()+1)}/${vn.getFullYear()} · giờ Việt Nam`;
+  document.getElementById('cdDate').textContent=`${VN_DAYS[vn.getDay()]}, ${p2(vn.getDate())}/${p2(vn.getMonth()+1)}/${vn.getFullYear()}`;
   const dd=Math.max(0,Math.floor(ms/864e5)), hh=Math.max(0,Math.floor(ms%864e5/36e5)), mm=Math.max(0,Math.floor(ms%36e5/6e4)), ss=Math.max(0,Math.floor(ms%6e4/1e3));
-  document.getElementById('cdDays').textContent=dd; document.getElementById('cdHms').textContent=`ngày ${p2(hh)} giờ ${p2(mm)} phút ${p2(ss)} giây nữa đến Mùng 1 Tết Đinh Mùi (06/02/2027)`;
+  document.getElementById('cdDays').textContent=dd; document.getElementById('cdHms').textContent=`ngày ${p2(hh)}:${p2(mm)}:${p2(ss)} đến Mùng 1 Tết Đinh Mùi · 06/02/2027`;
   const s0=Date.parse(SEASON_START+'T00:00:00+07:00'), s1=Date.parse(SEASON_END+'T23:59:59+07:00'), f=Math.min(1,Math.max(0,(now-s0)/(s1-s0)));
-  document.getElementById('cdBar').style.width=(f*100)+'%'; document.getElementById('cdPct').textContent=`${Math.round(f*100)}% thời gian mùa Tết đã qua`; }
-function execNotes(){ const out=[]; const t=totals(); const d=doneOf(t), p=paceOf(t);
-  if(geoActive()) out.push(['📍',`Đang lọc ${geoTxt()}: chỉ có Order/Deli, không có Plan để so pacing.`]);
-  else if(d!=null){ const c=paceCls(d,p); out.push([c==='g'?'🟢':(c==='o'?'🟠':'🔴'),`Deli lũy kế <b>${pct1(d)}</b> Plan cả kỳ, pacing <b>${pct1(p)}</b> → ${d>=p?'vượt':'chậm'} <b>${Math.abs((d-p)*100).toFixed(1)} điểm</b>.`]);
+  document.getElementById('cdBar').style.width=(f*100)+'%'; document.getElementById('cdPct').textContent=`${Math.round(f*100)}% of season`; }
+function execNotes(){ const out=[]; const t=totals(); const d=doneOf(t), p=paceOf(t); const nm=c=>`<b>${esc((SKU[c]||{}).name||c)}</b>`;
+  if(geoActive()) out.push(['📍','Filter',`${geoTxt()} · Order / Deli only`]);
+  else if(d!=null){ const c=paceCls(d,p); out.push([c==='g'?'🟢':(c==='o'?'🟠':'🔴'),'Season',`Deli <b>${pct1(d)}</b> vs. pacing <b>${pct1(p)}</b> (${d>=p?'+':'−'}${Math.abs((d-p)*100).toFixed(1)} pt)`]);
     const wr=['YP','MP','DN'].map(w=>({w,o:totals(w)})).filter(x=>x.o.sP>0).map(x=>({w:x.w,r:pbSort(x.o),d:doneOf(x.o),p:paceOf(x.o)})).sort((a,b)=>a.r-b.r);
-    if(wr.length&&wr[0].r<0.9) out.push(['🏭',`Kho chậm nhất: <b>${wr[0].w}</b> ${pct1(wr[0].d)} vs pacing ${pct1(wr[0].p)}.`]);
+    if(wr.length&&wr[0].r<0.9) out.push(['🏭','Slowest WH',`<b>${wr[0].w}</b> ${pct1(wr[0].d)} vs. pacing ${pct1(wr[0].p)}`]);
     const short=(m,n)=>Object.entries(m).map(([k,o])=>({k,sh:o.pcP-o.aD,r:pbSort(o)})).filter(x=>x.k&&!x.k.startsWith('(')&&x.sh>0&&x.r<0.9).sort((a,b)=>b.sh-a.sh).slice(0,n);
-    const ss=short(agg(r=>r.sku,r=>r.sku),3); if(ss.length) out.push(['📦',`SKU thiếu nhiều nhất so với plan đến ${W[CUR-1].w}: ${ss.map(x=>`<b>${esc((SKU[x.k]||{}).name||x.k)}</b> <span class="muted">${esc(x.k)}</span> (−${fmt(x.sh)})`).join(', ')}.`]);
-    const sa=short(agg(r=>r.acc,r=>r.acc),3); if(sa.length) out.push(['🤝',`Account cần chú ý: ${sa.map(x=>`<b>${esc(x.k)}</b> (−${fmt(x.sh)})`).join(', ')}.`]); }
-  const inb=inboundRows().filter(r=>r.late>0); if(inb.length){ const no=inb.filter(r=>r.noOrd).length; out.push(['🚚',`<b>${inb.length}</b> dòng account × SKU trễ lịch nhập (${no} chưa có order, ${inb.length-no} đã order chưa giao).`]); }
-  let wl=0; const ms=agg(r=>r.sku,r=>r.sku); Object.entries(ms).forEach(([c,o])=>{ if(o.cO>o.cP&&o.cD+stockOf(c)<o.cO) wl++; }); if(wl) out.push(['⚠️',`<b>${wl}</b> SKU Warning Loss (Order &gt; Plan, Deli + Stock &lt; Order).`]);
-  if(HAS_CANCEL){ const cs=cancelStats(fA()); if(cs.cb>0) out.push(['✂️',`Cancel/Loss ${fmt(cs.cb)} ${uLbl()} = <b>${pct1(cs.rate)}</b> Order (xem trang Warning).`]); }
+    const ss=short(agg(r=>r.sku,r=>r.sku),3); if(ss.length) out.push(['📦','SKU behind plan',ss.map(x=>`${nm(x.k)} −${fmt(x.sh)}`).join(' · ')]);
+    const sa=short(agg(r=>r.acc,r=>r.acc),3); if(sa.length) out.push(['🤝','Account behind',sa.map(x=>`<b>${esc(x.k)}</b> −${fmt(x.sh)}`).join(' · ')]); }
+  if(HAS_SD){ const L=[]; SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)).forEach(c=>whList().forEach(w=>{ const o=SD[w+'|'+c]; if(o&&o.av<0) L.push([c,w,sU(o.av,c)]); })); L.sort((a,b)=>a[2]-b[2]); if(L.length) out.push(['📉','Stock short',`<b>${L.length}</b> SKU × WH · ${L.slice(0,2).map(x=>`${nm(x[0])} ${x[1]} −${fmt(-x[2])}`).join(' · ')}`]); }
+  const inb=inboundRows().filter(r=>r.late>0); if(inb.length){ const no=inb.filter(r=>r.noOrd).length; out.push(['🚚','Inbound late',`<b>${inb.length}</b> lines · ${no} no order · ${inb.length-no} ordered, not delivered`]); }
+  if(HAS_CANCEL){ const cs=cancelStats(fA()); if(cs.cb>0) out.push(['✂️','Cancel / Loss',`${fmt(cs.cb)} ${uLbl()} = <b>${pct1(cs.rate)}</b> of Order`]); }
   return out; }
 function vOverview(){
   const t=totals(), mx=wkMax(); const cov=coverage(); const covP=cov.reduce((s,r)=>s+r.nPlan,0), covD=cov.reduce((s,r)=>s+r.nDeli,0);
-  const y=y26Sum(mx), inb=inboundRows(); const late=inb.filter(r=>r.late>0).length;
-  const kp=[['🎯','Season plan',fmt(t.sP),`Pacing đến ${W[CUR-1].w}: ${pct1(paceOf(t))}`],
-    ['🗓️',`Weeks: ${weekLbl()}`,fmt(t.wD),`Deli · Plan ${fmt(t.wP)} · Order ${fmt(t.wO)}`],
-    ['🧾','PTD order',fmt(t.cO),`<span class="pct ${pcls(t.cO/t.cP)}">${pct(t.cO/t.cP)}</span> of PTD plan`],
-    ['🚛','PTD deli',fmt(t.cD),`Deli/Order ${pct(t.cD/t.cO)} · Hit ${pct(hit(t.cP,t.cD))}`],
-    ['📈','YAG (Deli vs Y26)',pct(t.cD/y),`Y26 same Tết weeks ${fmt(y)}`],
-    ['🏬','Store coverage',pct(covD/covP),`${nf0.format(cov.filter(r=>r.cov>=1).length)} / ${nf0.format(cov.length)} stores full`],
-    ['⏰','Inbound late',nf0.format(late),'account × SKU lines overdue'],
-    ['⏱','Deli / Plan cả kỳ',pct1(doneOf(t)),doneOf(t)==null?'–':`Pacing ${pct1(paceOf(t))} · ${((doneOf(t)-paceOf(t))*100).toFixed(1)}pt`],
-    ['⏳','Waiting · Cancel PTD',fmt(t.cWt),`Cancel ${fmt(t.cC)} = ${pct1(cRate(t))} Order`]];
-  const ws=wkSet(); let cp=0,co=0,cd=0; const p=fP(), a=fA(); const yA=Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)&&!geoActive());
-  const sP=t.sP;
-  const wrows=W.map(w=>{ const pl=p.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.box,r.amt),0), or=a.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.ob,r.oa),0), de=a.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.db,r.da),0); cp+=pl;co+=or;cd+=de;
-    const fut=w.i>CUR; return {lbl:w.w,sub:w.tet,hl:ws.has(w.i),w:w.w,tet:w.tet,start:dmy(w.start),pl,or:fut?null:or,de:fut?null:de,y26:yA.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.box,r.amt),0),cp,co:fut?null:co,cd:fut?null:cd,
-      pace:sP?cp/sP:null,done:fut||!sP?null:cd/sP,_cls:ws.has(w.i)?'tot':''}; });
-  const chart=barChart(wrows,[{k:'pl',c:'var(--s-plan)',name:'Plan'},{k:'or',c:'var(--s-order)',name:'Order'},{k:'de',c:'var(--s-deli)',name:'Deli'},{k:'y26',c:'var(--s-y26)',name:'Y26',line:true}],{w:1500,h:270,sub:true});
-  const wt=table('weekly',[{k:'w',l:'Week',cls:'l'},{k:'tet',l:'Tết',cls:'l'},{k:'start',l:'From',cls:'l'},cN('pl','Plan',true),cN('or','Order'),cN('de','Deli'),cP('pd','%Deli',r=>r.de/r.or),cP('ht','%Hit',r=>r.de==null?null:hit(r.pl,r.de)),cN('y26','Y26'),
-    cN('cp','Plan',true),cN('co','Order'),cN('cd','Deli'),cP('cpo','%Order',r=>r.co==null?null:r.co/r.cp),cP('cpd','%Deli',r=>r.cd/r.co),{k:'pace',l:'Pacing (Plan lũy kế)',sep:true,f:r=>pct1(r.pace)},{k:'done',l:'Deli lũy kế / Plan cả kỳ',f:r=>r.done==null?'<span class="muted">–</span>':`<span class="pct ${paceCls(r.done,r.pace)==='g'?'ok':(paceCls(r.done,r.pace)==='o'?'hi':'lo')}">${pct1(r.done)}</span>`}],
-    wrows,{groups:[{l:'',n:3},{l:'Week',n:6,sep:1},{l:'PTD (cumulative)',n:5,sep:1},{l:'Pacing',n:2,sep:1}],title:'Weekly',maxh:600});
-  const whRows=[]; WHS.forEach(w=>{ if(w.startsWith('DN ')&&!st.open.dn) return; const tt=totals(w); const s=SKU_ORDER.reduce((x,c)=>x+(brOk(c)&&skuQ(c)?stockOf(c,w):0),0); whRows.push({w:w==='DN'?`DN <button class="xbtn" data-x="dn">${st.open.dn?'▾':'▸'} North / South</button>`:w,wn:w,s,...tt,_cls:w.startsWith('DN ')?'sub':(w==='MT Total'?'tot':''),_fixed:true,_top:w==='MT Total'}); });
-  const progCols=[cN('sP','Plan cả kỳ'),cN('pcP',`Plan → ${W[CUR-1].w}`),cN('aD','Deli lũy kế'),PB_COL(true)];
-  const wht=table('wh',[{k:'wn',l:'Warehouse',cls:'l',f:r=>r.w},cN('s','Stock'),...progCols,cN('cO','Order PTD',true),cP('po','%Order',r=>r.cO/r.cP),cP('ht','%Hit',r=>hit(r.cP,r.cD))],whRows,{groups:[{l:'',n:2},{l:'Tiến độ mùa Tết',n:4},{l:'PTD (tuần chọn)',n:3,sep:1}],title:'By WH'});
+  const y=y26Sum(mx), av=availSum(SKU_ORDER.filter(c=>brOk(c)&&skuQ(c))); const d=doneOf(t), p0=paceOf(t); const wtd=t.wP>0?t.wD/t.wP:null, ord=t.cP>0?t.cO/t.cP:null, del=t.cP>0?t.cD/t.cP:null;
+  const isCur=st.weeks.length===1&&st.weeks[0]===CUR;
+  const kp=[['🎯','Season Plan',fmt(t.sP),`Deli ${pct1(d)} · Pacing ${pct1(p0)}`,miniBar(d,paceCls(d,p0),p0)],
+    ['🗓️','PTD Plan',fmt(t.cP),`${pct1(t.sP?t.cP/t.sP:null)} of Season Plan`,miniBar(t.sP?t.cP/t.sP:null,'b')],
+    ['⏱',isCur?`WTD vs. Plan · ${W[CUR-1].w}`:`Weeks vs. Plan`,pct(wtd),`Deli ${fmt(t.wD)} / Plan ${fmt(t.wP)}${isCur?'':' · '+weekLbl()}`,miniBar(wtd,bcls(wtd))],
+    ['🧾','PTD Order',fmt(t.cO),`${pct(ord)} of PTD Plan`,miniBar(ord,bcls(ord))],
+    ['🚛','PTD Deli',fmt(t.cD),`${pct(del)} of PTD Plan · ${pct(t.cO?t.cD/t.cO:null)} of Order`,miniBar(del,bcls(del))],
+    ['⏳','Pending',fmt(t.cWt),HAS_SPLIT?`Waiting ${fmt(t.cWt-t.cRm)} · Remain ${fmt(t.cRm)}`:'Waiting + Remain',''],
+    ['✅','Available Stock',HAS_SD?fmt(av.pos):'n/a',HAS_SD?`Short <span class="pct lo">${fmt(av.neg)}</span>`:'Run Update Data (macro v9)',''],
+    ['🏬','Store Coverage',pct(covP?covD/covP:null),`${nf0.format(cov.filter(r=>r.cov>=1).length)} / ${nf0.format(cov.length)} stores full`,''],
+    ['📈','YAG · Deli',pct(t.cD/y),`Y26 ${fmt(y)}`,'']];
+  const ws=wkSet(); const p=fP(), a=fA(); const yA=Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)); const sP=t.sP;
+  const wz=W.map(()=>({pl:0,or:0,de:0,pn:0,cn:0,y26:0})); p.forEach(r=>{ if(r.wi>=1) wz[r.wi-1].pl+=V(r.box,r.amt); });
+  a.forEach(r=>{ if(r.wi>=1){ const o=wz[r.wi-1]; o.or+=V(r.ob,r.oa); o.pn+=V(r.wb,r.wa); o.cn+=V(r.cb,r.ca); } if(r.bw>=1) wz[r.bw-1].de+=V(r.db,r.da); });
+  yA.forEach(r=>{ if(r.wi>=1&&r.wi<=W.length) wz[r.wi-1].y26+=V(r.box,r.amt); });
+  let cp=0,co=0,cd=0,cy=0;
+  const wrows=W.map((w,i)=>{ const o=wz[i], fut=w.i>CUR; cp+=o.pl;co+=o.or;cd+=o.de;cy+=o.y26; return {lbl:w.w,sub:w.tet,hl:ws.has(w.i),i:w.i,w:w.w,tet:w.tet,fut,pl:o.pl,or:fut?null:o.or,de:fut?null:o.de,pn:fut?null:o.pn,cn:fut?null:o.cn,y26:o.y26,cp,co:fut?null:co,cd:fut?null:cd,cy,pace:sP?cp/sP:null,done:fut||!sP?null:cd/sP,_cls:w.i===CUR?'cur':''}; });
+  const chart=barChart(wrows,[{k:'pl',c:'var(--s-plan)',name:'Plan'},{k:'or',c:'var(--s-order)',name:'Order'},{k:'de',c:'var(--s-deli)',name:'Deli'},{k:'y26',c:'var(--s-y26)',name:'Y26',line:true}],{w:760,h:270,sub:true});
+  const curve=lineChart(wrows.map(r=>({...r,hl:r.i===CUR})),[{k:'cp',c:'var(--s-plan)',name:'Plan',area:true},{k:'co',c:'var(--s-order)',name:'Order'},{k:'cd',c:'var(--s-deli)',name:'Deli'},{k:'cy',c:'var(--s-y26)',name:'Y26',dash:true}],{w:760,h:270});
+  const list=wrows.filter(r=>!r.fut||st.open.fut).reverse(), nF=wrows.filter(r=>r.fut).length;
+  const pc=(v,g)=>v==null||!isFinite(v)?'<span class="muted">–</span>':`<span class="pct ${g}">${pct(v)}</span>`; const dc=v=>v>=0.9?'ok':(v>=0.7?'hi':'lo');
+  const wt=table('weekly',[{k:'w',l:'Week',cls:'l',f:r=>`<b>${r.w}</b>`,sort:r=>r.i},{k:'tet',l:'Tết',cls:'l',sort:r=>-r.i},cN('pl','Plan',true),cN('or','Order'),{k:'wo',l:'% Order',f:r=>r.fut?pc(null):pc(r.pl?r.or/r.pl:null,pcls(r.or/r.pl)),sort:r=>r.or/r.pl},cN('de','Deli'),{k:'wd',l:'% Deli',f:r=>r.fut?pc(null):pc(r.pl?r.de/r.pl:null,dc(r.de/r.pl)),sort:r=>r.de/r.pl},cN('pn','Pending'),cN('cn','Cancel'),cN('y26','Y26'),
+    cN('cp','Plan',true),cN('co','Order'),{k:'cpo',l:'% Order',f:r=>pc(r.co==null?null:r.co/r.cp,pcls(r.co/r.cp)),sort:r=>r.co/r.cp},cN('cd','Deli'),{k:'cpd',l:'% Deli',f:r=>pc(r.cd==null?null:r.cd/r.cp,dc(r.cd/r.cp)),sort:r=>r.cd/r.cp},{k:'pace',l:'Pacing',sep:true,f:r=>pct1(r.pace)},{k:'done',l:'Deli',f:r=>r.done==null?'<span class="muted">–</span>':`<span class="pct ${paceCls(r.done,r.pace)==='g'?'ok':(paceCls(r.done,r.pace)==='o'?'hi':'lo')}">${pct1(r.done)}</span>`}],
+    list,{groups:[{l:'',n:2},{l:'Week',n:8,sep:1},{l:'PTD (cumulative)',n:5,sep:1},{l:'% of Season Plan',n:2,sep:1}],title:'Weekly Table',full:true});
+  const whRows=[]; WHS.forEach(w=>{ if(w.startsWith('DN ')&&!st.open.dn) return; const tt=totals(w); const sk=SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)); const s=sk.reduce((x,c)=>x+stockOf(c,w),0), q=availSum(sk,w); const sub=w.startsWith('DN '); whRows.push({w:w==='DN'?`DN <button class="xbtn" data-x="dn">${st.open.dn?'▾':'▸'} North / South</button>`:w,wn:w,s:sub?null:s,av:sub?null:q.pos,...tt,_cls:sub?'sub':(w==='MT Total'?'tot':''),_fixed:true,_top:w==='MT Total'}); });
+  const progCols=[cN('sP','Season Plan',true),cN('pcP',`Plan → ${W[CUR-1].w}`),cN('aD','Deli'),PB_COL()];
+  const ptdC=[cN('cO','Order',true),cP('po','% Order',r=>r.cO/r.cP),cP('ht','% Hit',r=>hit(r.cP,r.cD))];
+  const wht=table('wh',[{k:'wn',l:'Warehouse',cls:'l',f:r=>r.w},cN('s','Current Stock',true),{...cN('av','Available'),cls:'av'},...progCols,...ptdC],whRows,{groups:[{l:'',n:1},{l:'Stock',n:2,sep:1},{l:'Season',n:4,sep:1},{l:'PTD',n:3,sep:1}],title:'Progress by Warehouse'});
   const sgm=agg(r=>r.sg||null,r=>r.sg||null,'MT Total'); const sgr=SGS.map(g=>({g,...(sgm[g]||ZERO)}));
-  const sgt=table('sg',[{k:'g',l:'Sales Group',cls:'l'},...progCols,cN('cO','Order PTD',true),cP('po','%Order',r=>r.cO/r.cP),cP('ht','%Hit',r=>hit(r.cP,r.cD))],sgr,{groups:[{l:'',n:1},{l:'Tiến độ mùa Tết',n:4},{l:'PTD (tuần chọn)',n:3,sep:1}],title:'By Sales Group'});
-  const dm={}; a.forEach(r=>{ if(!r.date) return; (dm[r.date]=dm[r.date]||{lbl:dmy(r.date),or:0,de:0,d:r.date}); dm[r.date].or+=V(r.ob,r.oa); dm[r.date].de+=V(r.db,r.da); });
+  const sgt=table('sg',[{k:'g',l:'Sales Group',cls:'l'},...progCols,...ptdC],sgr,{groups:[{l:'',n:1},{l:'Season',n:4,sep:1},{l:'PTD',n:3,sep:1}],title:'Progress by Sales Group'});
+  const dm={}; const dg=x=>dm[x]=dm[x]||{lbl:dmy(x),or:0,de:0,d:x}; a.forEach(r=>{ if(r.date) dg(r.date).or+=V(r.ob,r.oa); if(r.bill&&r.db) dg(r.bill).de+=V(r.db,r.da); });
   DAYS=Object.values(dm).sort((x,y)=>x.d<y.d?-1:1);
   const notes=execNotes();
   main.innerHTML=`<div class="grid ow" style="align-items:stretch"><div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-      <div class="card cd"><div class="now" id="cdDate"></div><div class="clock" id="cdClock">--:--:--</div>
-      <div class="big"><b id="cdDays">–</b><span id="cdHms"></span></div>
-      <div class="tl"><div class="tr"><i id="cdBar" style="width:0"></i></div><div class="lb"><span>26/10/2026 · W44</span><span id="cdPct"></span><span>07/02/2027 · W5</span></div></div></div>
-      <div class="card" style="flex:1"><div class="exec" style="margin:0;border:0;padding:0"><h3>📝 Executive summary</h3><ul>${notes.length?notes.map(n=>`<li><span class="e">${n[0]}</span><span>${n[1]}</span></li>`).join(''):'<li>Không có điểm nóng nào.</li>'}</ul></div></div></div>
-    <div class="grid kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr)">${kp.map(k=>`<div class="card kpi" style="display:flex;flex-direction:column;justify-content:center"><div class="lab"><span class="ico">${k[0]}</span>${k[1]}</div><div class="val">${k[2]}</div><div class="sub">${k[3]}</div></div>`).join('')}</div></div>
-   <div class="card mt"><h2><span class="ico">📅</span>Weekly table<span class="hint">PTD = cumulative from W44 · Pacing = Plan lũy kế / Plan cả kỳ</span></h2>${wt}</div>
-   <div class="card mt"><h2><span class="ico">📊</span>Weekly Plan · Order · Deli<span class="hint">${uLbl()} · highlighted = selected weeks · Y26 = same Tết week</span></h2>${chart}</div>
-   <div class="card mt"><h2><span class="ico">🏭</span>Tiến độ theo kho<span class="hint">DN North / South là phần của DN</span></h2>${wht}${PLEG()}</div><div class="card mt"><h2><span class="ico">🧭</span>Tiến độ theo Sales Group<span class="hint">plan theo vùng; ECOM = KAM Part</span></h2>${sgt}${PLEG()}</div>
-   <div class="card mt"><h2><span class="ico">📆</span>Daily Order · Deli<span class="hint">theo document date · ${uLbl()} · mặc định 15 ngày gần nhất, kéo thanh trượt để xem ngày cũ hơn</span></h2><div id="dailyBox"></div></div>`;
-  main.querySelectorAll('[data-x="dn"]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); st.open.dn=!st.open.dn; render(); });
+      <div class="card cd"><div class="cdrow"><div class="big"><b id="cdDays">–</b><span id="cdHms"></span></div><div style="text-align:right"><div class="clock" id="cdClock">--:--:--</div><div class="now" id="cdDate"></div></div></div>
+      <div class="tl"><div class="tr"><i id="cdBar" style="width:0"></i></div><div class="lb"><span>W44 · 26/10</span><span id="cdPct"></span><span>W5 · 07/02</span></div></div></div>
+      <div class="card" style="flex:1"><div class="exec" style="margin:0;border:0;padding:0"><h3>Executive Summary</h3><ul>${notes.length?notes.map(n=>`<li><span class="e">${n[0]}</span><span class="k">${n[1]}</span><span>${n[2]}</span></li>`).join(''):'<li>No alerts.</li>'}</ul></div></div></div>
+    <div class="grid kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr)">${kp.map(k=>`<div class="card kpi"><div class="lab"><span class="ico">${k[0]}</span>${k[1]}</div><div class="val">${k[2]}</div><div class="sub">${k[3]}</div>${k[4]}</div>`).join('')}</div></div>
+   <div class="card mt">${h2('📅','Weekly Table','Plan, Order, Pending, Cancel: tuần đặt PO. Deli: tuần ngày hóa đơn. % Deli = Deli / Plan.',nF?`<button class="lnk" data-x="fut" style="margin-left:auto">${st.open.fut?'Hide':'Show'} ${nF} upcoming weeks</button>`:'')}${wt}</div>
+   <div class="grid two mt"><div class="card">${h2('📈','Season Curve','Lũy kế từ W44. Y26 = cùng tuần Tết năm trước.')}${curve}</div><div class="card">${h2('📊','Weekly Plan · Order · Deli')}${chart}</div></div>
+   <div class="card mt">${h2('🏭','Progress by Warehouse','Pacing = Plan lũy kế đến tuần hiện tại / Season Plan. DN North, DN South là phần của DN.')}${wht}${PLEG()}</div><div class="card mt">${h2('🧭','Progress by Sales Group')}${sgt}${PLEG()}</div>
+   <div class="card mt">${h2('📆','Daily Order · Deli','Order theo ngày PO, Deli theo ngày hóa đơn.')}<div id="dailyBox"></div></div>`;
+  main.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); st.open[b.dataset.x]=!st.open[b.dataset.x]; render(); });
   drawDaily(); clearInterval(CLOCK); tickClock(); CLOCK=setInterval(tickClock,1000);
 }
 let DAYS=[];
@@ -492,81 +665,65 @@ function drawDaily(){ const box=document.getElementById('dailyBox'); if(!box) re
   if(!n){ box.innerHTML='<div class="empty">No orders.</div>'; return; }
   const maxStart=Math.max(0,n-N); let s=st.dz==null?maxStart:Math.min(st.dz,maxStart); const view=DAYS.slice(s,s+N);
   const before=binders.length; const html=barChart(view,[{k:'or',c:'var(--s-order)',name:'Order'},{k:'de',c:'var(--s-deli)',name:'Deli'}],{w:1500,h:250,maxLbl:20});
-  box.innerHTML=html+(maxStart>0?`<div class="slider"><span>${esc(DAYS[0].lbl)}</span><input type="range" id="dz" min="0" max="${maxStart}" value="${s}" aria-label="Chọn khoảng ngày"><span>${esc(DAYS[n-1].lbl)}</span><b>${esc(view[0].lbl)} → ${esc(view[view.length-1].lbl)}</b></div>`:'');
+  box.innerHTML=html+(maxStart>0?`<div class="slider"><span>${esc(DAYS[0].lbl)}</span><input type="range" id="dz" min="0" max="${maxStart}" value="${s}" aria-label="Date range"><span>${esc(DAYS[n-1].lbl)}</span><b>${esc(view[0].lbl)} → ${esc(view[view.length-1].lbl)}</b></div>`:'');
   binders.slice(before).forEach(f=>f());
   const r=document.getElementById('dz'); if(r) r.oninput=e=>{ st.dz=+e.target.value; drawDaily(); }; }
-// ================= PRODUCTION / SUPPLY =================
-const p2=n=>String(n).padStart(2,'0');
-function vnToday(){ const n=new Date(); const v=new Date(n.getTime()+(n.getTimezoneOffset()+420)*6e4); return `${v.getFullYear()}-${p2(v.getMonth()+1)}-${p2(v.getDate())}`; }
-const TODAY=vnToday();
-const weekOfDate=d=>W.find(w=>d>=w.start&&d<=addDay(w.start,6))||null;
-const TW=weekOfDate(TODAY), NW=TW?W.find(w=>w.i===TW.i+1)||null:null;
-const TW_END=TW?addDay(TW.start,6):TODAY;
-const PMAP={}; PROD.forEach(r=>{ const k=r.sku+'|'+r.wh+'|'+r.d; const o=PMAP[k]=PMAP[k]||{}; o[r.sh]={p:r.p,a:r.a,g:r.g}; });
-const priceOf=c=>(SKU[c]||{}).price||0;
-const VB=(box,c)=>st.unit==='Box'?box:box*priceOf(c)/1e6;
-function prodWh(wh){ wh=wh||st.wh; return wh==='MT Total'?['MP','YP']:((wh==='MP'||wh==='YP')?[wh]:[]); }
-function prodSum(c,whs,from,to,sh){ sh=sh||'T'; let s=0; PROD.forEach(r=>{ if(r.sh===sh&&r.sku===c&&whs.includes(r.wh)&&r.d>=from&&r.d<=to) s+=r.p; }); return s; }
-function supplyOf(c,o,stk,wh){ const whs=prodWh(wh); const has=whs.length>0;
-  const rem=has?VB(prodSum(c,whs,TODAY,TW_END),c):null, nxt=has&&NW?VB(prodSum(c,whs,NW.start,addDay(NW.start,6)),c):(has?0:null);
-  const need=(o.cP||0)-(o.cD||0), sup=stk+(rem||0)+(nxt||0); const sp=need>0?sup/need:null;
-  let stt=''; if(!(o.cP>0)) stt=''; else if(need<=0) stt='ok|Đã giao đủ PTD'; else if(sp>=1) stt='ok|Đủ hàng'; else if(sp>=0.8) stt='warn|Sát · thiếu '+fmt(need-sup); else stt='bad|Thiếu '+fmt(need-sup);
-  return {rem,nxt,need,sup,sp,stt}; }
-const sttPill=s=>{ if(!s) return ''; const [c,t]=s.split('|'); return `<span class="pill ${c}">${t}</span>`; };
-const SUP_COLS=()=>[cN('stk','Current Stock',true),{k:'rem',l:'Rem. This Week Prod.',f:r=>r.rem==null?'<span class="muted">–</span>':fmt(r.rem)},{k:'nxt',l:'Next Week Prod.',f:r=>r.nxt==null?'<span class="muted">–</span>':fmt(r.nxt)},
-  {k:'sp',l:'Total Supply vs. PTD Plan (%)',f:r=>r.sp==null?'<span class="muted">–</span>':`<span class="pct ${r.sp>=1?'ok':(r.sp>=0.8?'hi':'lo')}">${pct(r.sp)}</span>`,sort:r=>r.sp==null?9e9:r.sp},{k:'stt',l:'Supply Status Note',cls:'l',f:r=>sttPill(r.stt),sort:r=>r.sp==null?9e9:r.sp}];
-const PTD_COLS=()=>[cN('cP','Plan',true),cN('cO','Order'),cP('po','%Order',r=>r.cO/r.cP),cN('cD','Deli',true),cP('pd','%Deli',r=>r.cD/r.cO),cP('ht','%Hit',r=>hit(r.cP,r.cD)),
-  cN('cC','Cancel',true),{k:'pc',l:'%Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Waiting',true)];
-const PTD_GRP=()=>[{l:'PTD · Plan → %Order',n:3,sep:1},{l:'PTD · Deli → %Hit',n:3,sep:1},{l:'Cancel',n:2,sep:1},{l:'Waiting',n:1,sep:1}];
 // ================= SKU TRACKING =================
+const PTD_COLS=()=>[cN('cP','Plan',true),cN('cO','Order'),cP('po','% Order',r=>r.cO/r.cP),cN('cD','Deli',true),cP('pd','Deli/Order',r=>r.cD/r.cO),cP('ht','% Hit',r=>hit(r.cP,r.cD)),
+  cN('cC','Cancel',true),{k:'pc',l:'% Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Pending',true)];
+const PTD_GRP=()=>[{l:'PTD Order',n:3,sep:1},{l:'PTD Deli',n:3,sep:1},{l:'PTD Cancel',n:2,sep:1},{l:'PTD',n:1,sep:1}];
 function planScope(wh){ const m={}; P.forEach(r=>{ if(kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&(!sgActive()||r.sg===st.sg)&&inWh(pBlocks(r),wh)) m[r.sku]=(m[r.sku]||0)+r.box; }); return new Set(Object.keys(m).filter(k=>m[k]>0)); }
-function skuRows(cov){ const m=agg(r=>r.sku,r=>r.sku); const cs=covSku(cov); const late=lateBySku(); const scope=planScope();
-  return SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)&&scope.has(c)).map(c=>{ const o=m[c]||{...ZERO}; const s=stockOf(c); const k=cs[c]; const sp=supplyOf(c,o,s);
-    return {brand:brandOf(c),code:c,name:SKU[c].name,stk:s,...o,...sp,nW:shortNote(o.wP,o.wO,o.wD,s),nC:shortNote(o.cP,o.cO,o.cD,s),cov:k?k[1]/k[0]:null,covN:k?`${k[1]}/${k[0]}`:'',over:top3(o.accm,1),under:top3(o.accm,-1),late:late[c]||0}; })
-   .filter(statusOk); }
-function statusOk(r){ if(st.status==='All') return true; if(st.status==='Late Inbound') return r.late>0; return (r.nC||[]).includes(st.status)||(r.nW||[]).includes(st.status); }
-function skuCols(first,withNotes){ const c=[first,cN('wP','Plan',true),cN('wO','Order'),cN('wD','Deli'),cN('wC','Cancel'),cN('wWt','Waiting'),
-  ...PTD_COLS(),...SUP_COLS(),cN('sP','Plan cả kỳ',true),cN('aD','Deli lũy kế'),PB_COL(),
-  {k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov,r.cov==null?'':pct(r.cov)),sort:r=>r.cov==null?-1:r.cov}];
-  if(withNotes) c.push({k:'over',l:'Top 3 over plan (PTD)',cls:'wrap',sep:true},{k:'under',l:'Top 3 under plan (PTD)',cls:'wrap'});
-  c.push({k:'nW',l:'Note (Week)',cls:'l',sep:true,f:r=>notePills(r.nW||[]),sort:r=>(r.nW||[]).join()},{k:'nC',l:'Note (PTD)',cls:'l',f:r=>notePills(r.nC||[]),sort:r=>(r.nC||[]).join()});
+function skuRows(cov){ const m=agg(r=>r.sku,r=>r.sku); const cs=covSku(cov); const scope=planScope();
+  return SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)&&scope.has(c)).sort((a,b)=>((BR_IDX[brandOf(a)]??99)-(BR_IDX[brandOf(b)]??99))||SKU_ORDER.indexOf(a)-SKU_ORDER.indexOf(b)).map(c=>{ const o=m[c]||{...ZERO}; const s=stockOf(c); const k=cs[c];
+    return {brand:brandOf(c),code:c,name:SKU[c].name,stk:s,av:availOf(c),...o,nW:shortNote(o.wP,o.wO,o.wD,s),nC:shortNote(o.cP,o.cO,o.cD,s),cov:k?k[1]/k[0]:null,over:top3(o.accm,1),under:top3(o.accm,-1)}; }); }
+const BR_COL={k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99};
+const AV_COL=(l,sep)=>({k:'av',l:l||'Available',cls:'av',sep,f:r=>negCell(r.av),sort:r=>r.av==null?-9e9:r.av});
+function skuCols(first,withNotes){ const c=[...first,cN('wP','Plan',true),cN('wO','Order'),cN('wD','Deli'),cN('wC','Cancel'),cN('wWt','Pending'),
+  ...PTD_COLS(),cN('stk','Current Stock',true),AV_COL('Available Stock'),cN('sP','Season Plan',true),cN('aD','Deli'),PB_COL(),
+  {k:'cov',l:'% Coverage',sep:true,f:r=>prog(r.cov,r.cov==null?'':pct(r.cov)),sort:r=>r.cov==null?-1:r.cov}];
+  if(withNotes) c.push({k:'over',l:'Top 3 Over Plan',cls:'wrap',sep:true},{k:'under',l:'Top 3 Under Plan',cls:'wrap'});
+  c.push({k:'nW',l:'Week',cls:'l',sep:true,f:r=>notePills(r.nW||[]),sort:r=>(r.nW||[]).join()},{k:'nC',l:'PTD',cls:'l',f:r=>notePills(r.nC||[]),sort:r=>(r.nC||[]).join()});
   return c; }
-const skuGroups=(withNotes)=>[{l:'',n:1},{l:`Weeks: ${weekLbl()}`,n:5,sep:1},...PTD_GRP(),{l:`Supply · ${TW?TW.w:''} còn lại từ ${dmy(TODAY)} · ${NW?NW.w:''}`,n:5,sep:1},{l:'Tiến độ mùa Tết',n:3,sep:1},{l:'',n:1,sep:1},...(withNotes?[{l:'Top accounts',n:2,sep:1}]:[]),{l:'Note (±10%)',n:2,sep:1}];
+const skuGroups=(n,withNotes)=>[{l:'',n},{l:weekLbl(),n:5,sep:1},...PTD_GRP(),{l:'Supply',n:2,sep:1},{l:'Season',n:3,sep:1},{l:'Store',n:1,sep:1},...(withNotes?[{l:'Accounts (PTD)',n:2,sep:1}]:[]),{l:'Note',n:2,sep:1}];
 function kpiRow(list,cols){ return `<div class="grid kpis"${cols?` style="grid-template-columns:repeat(${cols},minmax(0,1fr))"`:''}>${list.map(k=>`<div class="card kpi"><div class="lab"><span class="ico">${k[0]}</span>${k[1]}</div><div class="val"${k[4]?` style="color:${k[4]}"`:''}>${k[2]}</div><div class="sub">${k[3]}</div></div>`).join('')}</div>`; }
+const heatPct=v=>{ if(v==null||!isFinite(v)) return '<span class="muted">–</span>'; const c=v<0.5?`rgba(224,72,61,${(.34-.3*v).toFixed(2)})`:(v<0.8?`rgba(240,160,32,${(.36-.25*(v-.5)).toFixed(2)})`:`rgba(34,163,90,${Math.min(.34,.14+.16*(v-.8)).toFixed(2)})`); return `<span style="background:${c}">${pct(v)}</span>`; };
+function skuByWeek(rows){ const wks=[]; for(let i=Math.min(CUR,wkMax());i>=1;i--) wks.push(i); const z={}; const g=(c,i)=>{ const k=c+'|'+i; return z[k]=z[k]||{p:0,o:0,d:0}; };
+  fP().forEach(r=>{ if(r.wi>=1) g(r.sku,r.wi).p+=V(r.box,r.amt); }); fA().forEach(r=>{ if(r.wi>=1) g(r.sku,r.wi).o+=V(r.ob,r.oa); if(r.bw>=1) g(r.sku,r.bw).d+=V(r.db,r.da); });
+  const K=['sP','cP','cO','cD','cWt']; const L=rows.map(r=>{ const x={brand:r.brand,code:r.code,name:r.name,av:r.av}; K.forEach(k=>x[k]=r[k]); wks.forEach(i=>{ const o=z[r.code+'|'+i]||{p:0,o:0,d:0}; x['p'+i]=o.p; x['o'+i]=o.o; x['d'+i]=o.d; }); return x; });
+  const tot={brand:'',code:'',name:'',_cls:'tot',_fixed:true,_top:true,av:availSum(rows.map(r=>r.code)).pos}; [...K,...wks.flatMap(i=>['p'+i,'o'+i,'d'+i])].forEach(k=>tot[k]=L.reduce((s,r)=>s+(r[k]||0),0));
+  const cols=[BR_COL,SKC(),cN('sP','Season Plan',true),cN('cP','PTD Plan'),cN('cO','Order'),cP('to','% Order',r=>r.cO/r.cP),cN('cD','Deli'),{k:'td',l:'% Deli',cls:'num ht',f:r=>heatPct(r.cP?r.cD/r.cP:null),sort:r=>r.cD/r.cP},cN('cWt','Pending'),AV_COL('Avail. Stock')];
+  wks.forEach(i=>cols.push(cN('p'+i,'Plan',true),cN('o'+i,'Order'),cP('po'+i,'% Order',r=>r['p'+i]?r['o'+i]/r['p'+i]:null),cN('d'+i,'Deli'),{k:'pd'+i,l:'% Deli',cls:'num ht',f:r=>heatPct(r['p'+i]?r['d'+i]/r['p'+i]:null),sort:r=>r['p'+i]?r['d'+i]/r['p'+i]:-1}));
+  return table('skuwk',cols,[tot,...L],{groups:[{l:'',n:2},{l:'Total',n:8,sep:1,c:'st'},...wks.map((i,j)=>({l:`${W[i-1].w} · ${dmy(W[i-1].start)}`,n:5,sep:1,c:j===0&&i===CUR?'rs':'ot'}))],title:'SKU by Week',maxh:720}); }
 function vSku(){ const cov=coverage(); const rows=skuRows(cov);
-  const KS=['stk','wP','wO','wD','wC','wWt','cP','cO','cD','cC','cX','cWt','sP','pcP','aD','aO','rem','nxt','need','sup'];
-  const bm={}; rows.forEach(r=>{ const o=bm[r.brand]=bm[r.brand]||{brand:r.brand,code:r.brand,_tot:true,cv:[0,0],n:0}; KS.forEach(k=>o[k]=(o[k]||0)+(r[k]||0)); o.n++; });
-  const csAll=covSku(cov); rows.forEach(r=>{ const k=csAll[r.code]; if(k){ bm[r.brand].cv[0]+=k[0]; bm[r.brand].cv[1]+=k[1]; } });
-  const hasP=prodWh().length>0;
-  const brows=Object.values(bm).map(o=>{ const sp=o.need>0?o.sup/o.need:null; let stt=''; if(o.cP>0){ if(o.need<=0) stt='ok|Đã giao đủ PTD'; else if(sp>=1) stt='ok|Đủ hàng'; else if(sp>=0.8) stt='warn|Sát · thiếu '+fmt(o.need-o.sup); else stt='bad|Thiếu '+fmt(o.need-o.sup); }
-    return {...o,rem:hasP?o.rem:null,nxt:hasP?o.nxt:null,sp,stt,nW:shortNote(o.wP,o.wO,o.wD,o.stk),nC:shortNote(o.cP,o.cO,o.cD,o.stk),cov:o.cv[0]?o.cv[1]/o.cv[0]:null}; }).sort((a,b)=>(BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99));
-  const T=brows.reduce((s,o)=>{ KS.forEach(k=>s[k]=(s[k]||0)+(o[k]||0)); return s; },{});
+  const KS=['stk','wP','wO','wD','wC','wWt','cP','cO','cD','cC','cX','cWt','cRm','sP','pcP','aD','aO'];
+  const bm={}; const csAll=covSku(cov); rows.forEach(r=>{ const o=bm[r.brand]=bm[r.brand]||{brand:r.brand,code:r.brand,_tot:true,cv:[0,0],n:0,sk:[]}; KS.forEach(k=>o[k]=(o[k]||0)+(r[k]||0)); o.n++; o.sk.push(r.code); const k=csAll[r.code]; if(k){ o.cv[0]+=k[0]; o.cv[1]+=k[1]; } });
+  const brows=Object.values(bm).map(o=>({...o,av:availSum(o.sk).pos,nW:shortNote(o.wP,o.wO,o.wD,o.stk),nC:shortNote(o.cP,o.cO,o.cD,o.stk),cov:o.cv[0]?o.cv[1]/o.cv[0]:null})).sort((a,b)=>(BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99));
+  const T=brows.reduce((s,o)=>{ KS.forEach(k=>s[k]=(s[k]||0)+(o[k]||0)); return s; },{...ZERO}); const AT=availSum(rows.map(r=>r.code));
   const grp={}; ['Over Plan','Under Plan','Warning Loss','Low Stock'].forEach(k=>grp[k]=rows.filter(r=>(r.nC||[]).includes(k)));
-  const gapOf=r=>r.cO-r.cP;
-  const behind=rows.filter(r=>r.sP>0&&pbSort(r)<0.7).length;
-  const kp=kpiRow([['📦','SKU theo dõi',nf0.format(rows.length),`Season Plan > 0 · ${brows.length} brand`],
-    ['🎯','Deli / Plan cả kỳ',pct1(doneOf(T)),`Pacing ${pct1(paceOf(T))} · ${fmt(T.aD)} / ${fmt(T.sP)}`],
-    ['🔴','SKU chậm pacing',nf0.format(behind),'Deli < 70% mức pacing',behind?'var(--bad)':''],
-    ['✂️','Cancel PTD',fmt(T.cC),`${pct1(cRate(T))} Order gốc`,T.cC?'var(--bad)':''],
-    ['⏳','Waiting PTD',fmt(T.cWt),'Invoice Status = Waiting + Remain'],
-    ['🏭','Supply vs nhu cầu PTD',pct(T.need>0?T.sup/T.need:null),`Stock + SX tuần này + tuần sau / (Plan − Deli PTD)`],
-    ['🏬','Coverage TB',pct(rows.filter(r=>r.cov!=null).reduce((s,r)=>s+r.cov,0)/Math.max(1,rows.filter(r=>r.cov!=null).length)),'mẫu số = SKU có Season Plan > 0']]);
+  const gapOf=r=>r.cO-r.cP, behind=rows.filter(r=>r.sP>0&&pbSort(r)<0.7).length;
+  const kp=kpiRow([['📦','Tracked SKUs',nf0.format(rows.length),`${brows.length} brands`],
+    ['🎯','Deli / Season Plan',pct1(doneOf(T)),`Pacing ${pct1(paceOf(T))}`],
+    ['🔴','SKUs Behind',nf0.format(behind),'Below 70% of pacing',behind?'var(--bad)':''],
+    ['✂️','PTD Cancel',fmt(T.cC),`${pct1(cRate(T))} of Order`,T.cC?'var(--bad)':''],
+    ['⏳','PTD Pending',fmt(T.cWt),HAS_SPLIT?`Waiting ${fmt(T.cWt-T.cRm)} · Remain ${fmt(T.cRm)}`:'Waiting + Remain'],
+    ['✅','Available Stock',HAS_SD?fmt(AT.pos):'n/a',HAS_SD?`Short ${fmt(AT.neg)}`:'Run Update Data (macro v9)'],
+    ['🏬','Avg. Coverage',pct(rows.filter(r=>r.cov!=null).reduce((s,r)=>s+r.cov,0)/Math.max(1,rows.filter(r=>r.cov!=null).length)),'Stores × planned SKU']],7);
   const mxA=Math.max(1,...brows.map(b=>Math.max(b.cP,b.cO,b.cD)));
-  const bars=brows.filter(b=>b.cP>0||b.cD>0||b.cO>0).map(b=>{ const h=hit(b.cP,b.cD), g=b.cD-b.cP, gp=b.cP?g/b.cP:null; const c=h==null?'':(h>=0.9?'ok':(h>=0.7?'hi':'lo'));
+  const bars=brows.filter(b=>b.cP>0||b.cD>0||b.cO>0).map(b=>{ const h=b.cP?b.cD/b.cP:null; const c=h==null?'':(h>=0.9?'ok':(h>=0.7?'hi':'lo'));
     return `<div class="hbar" style="grid-template-columns:110px 1fr 92px;margin:7px 0" title="Plan ${fmt(b.cP)} · Order ${fmt(b.cO)} · Deli ${fmt(b.cD)}"><div class="nm"><b>${esc(b.brand)}</b></div><div>
-      <div class="tr" style="height:6px;margin-bottom:2px"><i style="width:${b.cP/mxA*100}%;background:var(--s-plan)"></i></div><div class="tr" style="height:6px;margin-bottom:2px"><i style="width:${b.cO/mxA*100}%;background:var(--s-order)"></i></div><div class="tr" style="height:6px"><i style="width:${b.cD/mxA*100}%;background:var(--s-deli)"></i></div></div>
-      <div class="v"><span class="pct ${c}">Hit ${pct(h)}</span><div class="muted" style="font-size:10.5px">Deli ${gp==null?'':(gp>=0?'+':'')+Math.round(gp*100)+'%'} vs Plan</div></div></div>`; }).join('');
+      <div class="tr" style="height:6px;margin-bottom:2px"><i style="width:${b.cP/mxA*100}%;background:var(--s-plan)"></i></div><div class="tr" style="height:6px;margin-bottom:2px"><i style="width:${Math.max(0,b.cO)/mxA*100}%;background:var(--s-order)"></i></div><div class="tr" style="height:6px"><i style="width:${Math.max(0,b.cD)/mxA*100}%;background:var(--s-deli)"></i></div></div>
+      <div class="v"><span class="pct ${c}">Deli ${pct(h)}</span><div class="muted" style="font-size:10.5px">Order ${pct(b.cP?b.cO/b.cP:null)}</div></div></div>`; }).join('');
   const tile=(k,ico,cls,f)=>{ const L=grp[k]; return `<div class="card" style="padding:12px 14px;box-shadow:none;background:var(--surface-2)"><div class="lab" style="display:flex;justify-content:space-between;align-items:center"><span class="pill ${cls}">${ico} ${k}</span><b style="font-size:22px">${L.length}</b></div>
-    <div style="margin-top:6px;display:grid;gap:4px">${L.slice().sort((a,b)=>f(b)-f(a)).slice(0,6).map(r=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1" title="${esc(r.name)} · ${esc(r.code)}"><b>${esc(r.name)}</b></span><span class="muted" style="white-space:nowrap;flex:none">${sgn(f(r)*(k==='Under Plan'||k==='Low Stock'?-1:1))}</span></div>`).join('')||'<span class="muted" style="font-size:12px">Không có</span>'}</div></div>`; };
+    <div style="margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px">${L.slice().sort((a,b)=>f(b)-f(a)).slice(0,6).map(r=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1" title="${esc(r.name)} · ${esc(r.code)}"><b>${esc(r.name)}</b></span><span class="muted" style="white-space:nowrap;flex:none">${sgn(f(r)*(k==='Over Plan'?1:-1))}</span></div>`).join('')||'<span class="muted" style="font-size:12px">None</span>'}</div></div>`; };
   main.innerHTML=`${kp}
-   <div class="grid tw mt" style="align-items:stretch"><div class="card"><h2><span class="ico">🏷️</span>PTD Plan · Order · Deli by brand<span class="hint">${uLbl()} · W44 → ${W[wkMax()-1].w} · Hit = 1 − |Deli − Plan| / Plan</span></h2>
+   <div class="grid tw mt" style="align-items:stretch"><div class="card">${h2('🏷️','PTD Plan · Order · Deli by Brand')}
       <div class="legend"><span><i style="background:var(--s-plan)"></i>Plan</span><span><i style="background:var(--s-order)"></i>Order</span><span><i style="background:var(--s-deli)"></i>Deli</span></div>${bars||'<div class="empty">No data</div>'}</div>
-    <div class="card"><h2><span class="ico">🚨</span>Cảnh báo nhanh<span class="hint">PTD · ngưỡng ±10% · số bên phải = chênh lệch ${uLbl()}</span></h2>
+    <div class="card">${h2('🚨','Warning','PTD, ngưỡng ±10%. Low Stock: Deli + Stock < 90% Plan. Warning Loss: Over Plan và Deli + Stock < Order.')}
       <div class="grid two" style="gap:10px">${tile('Over Plan','⬆️','warn',r=>gapOf(r))}${tile('Under Plan','⬇️','info',r=>-gapOf(r))}${tile('Warning Loss','⚠️','bad',r=>r.cO-r.cD-r.stk)}${tile('Low Stock','📉','bad',r=>r.cP-r.cD-r.stk)}</div></div></div>
-   <div class="card mt"><h2><span class="ico">🏷️</span>By brand<span class="hint">${esc(st.wh)} · thứ tự mặc định theo danh sách brand</span></h2>${table('brand',skuCols({k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99}),brows,{groups:skuGroups(false),title:'By brand'})}${PLEG()}</div>
-   <div class="card mt"><h2><span class="ico">📦</span>By SKU<span class="hint">${esc(st.wh)} · chỉ SKU có Season Plan &gt; 0 · Note chỉ hiện khi lệch quá ±10% · Low Stock = Deli + Stock &lt; 90% Plan · Warning Loss = Over Plan và Deli + Stock &lt; Order</span></h2>
-   ${table('sku',skuCols(SKC(),true),rows,{groups:skuGroups(true),title:'By SKU'})}${PLEG()}
-   <div class="foot">Supply: Current Stock theo kho đang lọc; sản xuất lấy sheet Production (dòng Total, cột Plan) của MP + YP (DN không có nhà máy). Rem. This Week = từ hôm nay ${dmy(TODAY)} đến hết ${TW?TW.w:'tuần'}; Next Week = ${NW?NW.w+' ('+dmy(NW.start)+'–'+dmy(addDay(NW.start,6))+')':'–'}. Total Supply % = (Stock + Rem + Next) / (Plan PTD − Deli PTD). Trạng thái: ≥ 100% Đủ hàng · 80–100% Sát · &lt; 80% Thiếu.${PROD.some(r=>r.d>=TODAY&&r.p>0)?'':' <b>Hiện sheet Production chưa có kế hoạch từ hôm nay trở đi nên SX = 0.</b>'}</div></div>`;
+   <div class="card mt">${h2('🏷️','By Brand')}${table('brand',skuCols([BR_COL],false),brows,{groups:skuGroups(1,false),title:'By Brand',full:true})}</div>
+   <div class="card mt">${h2('📦','By SKU','Available Stock = Total − Aging − Hold − Reserved − Waiting (mọi kênh bán), theo Daily Stock Report. % Hit = 1 − |Deli − Plan| / Plan.')}
+   ${table('sku',skuCols([BR_COL,SKC()],true),rows,{groups:skuGroups(2,true),title:'By SKU'})}${PLEG()}</div>
+   <div class="card mt">${h2('🗓️','SKU by Week','Tuần mới nhất bên trái. Deli theo ngày hóa đơn. % Deli = Deli / Plan. Màu: đỏ < 50%, vàng 50–80%, xanh ≥ 80%.')}${skuByWeek(rows)}</div>`;
 }
 function deliBy(keyFn){ const m={}; A.forEach(r=>{ if(!(r.db>0)||!brOk(r.sku)||!skuQ(r.sku)) return; const a={acc:r.acc,kam:r.kam}; if(!kamOk(a)||!accOk(a)||!chOk(a)) return; if(sgActive()&&r.sg!==st.sg) return; if(!geoOk(r)) return;
   const k=keyFn(r); if(!k) return; const o=m[k]=m[k]||{b:0,a:0}; o.b+=r.db; o.a+=r.da; }); return m; }
@@ -588,35 +745,35 @@ function vStore(){ const cov=coverage(); const cnt=n=>nf0.format(n);
   const b1=[]; ['MT North Center','MT South Center'].filter(g=>sgT[g]).forEach(g=>{ const t=sgT[g]; b1.push({office:g,_cls:'tot',n:t.n,p:t.p,d:t.d,shP:t.p/(tot.p||1),shD:t.d/(tot.d||1),cov:t.p?t.d/t.p:null,_sg:true});
     orows0.filter(o=>o.sg===g).forEach(o=>b1.push({...o,_cls:''})); });
   const shBar=v=>v==null?'–':`<span class="prog"><span class="tr" style="width:56px"><i style="width:${Math.min(100,v*100)}%;background:var(--c1)"></i></span>${pct1(v)}</span>`;
-  const blk1=table('sgoff',[{k:'office',l:'Sales Group / Office',cls:'l',f:r=>r._sg?`<b>${esc(r.office)}</b>`:`<span style="padding-left:14px">${esc(r.office)}</span>`},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'shP',l:'% Planned',f:r=>shBar(r.shP),sort:r=>r.shP},{k:'d',l:'Delivered',sep:true,f:r=>cnt(r.d)},{k:'shD',l:'% Delivered',f:r=>shBar(r.shD),sort:r=>r.shD},{k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov}],
-    b1.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:2},{l:'Slot plan · tỷ trọng trong SG',n:2,sep:1},{l:'Slot đã giao · tỷ trọng trong SG',n:2,sep:1},{l:'',n:1,sep:1}],title:'Coverage by Sales Group / Office',maxh:420});
+  const blk1=table('sgoff',[{k:'office',l:'Sales Group / Office',cls:'l',f:r=>r._sg?`<b>${esc(r.office)}</b>`:`<span style="padding-left:14px">${esc(r.office)}</span>`},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'shP',l:'% Planned',f:r=>shBar(r.shP),sort:r=>r.shP},{k:'d',l:'Delivered',sep:true,f:r=>cnt(r.d)},{k:'shD',l:'% Delivered',f:r=>shBar(r.shD),sort:r=>r.shD},{k:'cov',l:'% Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov}],
+    b1.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:2},{l:'Planned Slots',n:2,sep:1},{l:'Delivered Slots',n:2,sep:1},{l:'',n:1,sep:1}],title:'Coverage by Sales Group / Office',maxh:420});
   const b4=BIG4.map(c=>{ const o=pm[c]||{prov:c,n:0,p:0,d:0}; return {...o,prov:c.replace('Thành phố ','TP. ')}; });
   const sum=l=>l.reduce((s,o)=>({n:s.n+o.n,p:s.p+o.p,d:s.d+o.d}),{n:0,p:0,d:0});
   const s4=sum(b4), oth=sum(Object.values(pm).filter(o=>!BIG4.includes(o.prov)));
-  const b2rows=[...b4.map(o=>({...o,_cls:'big4'})),{prov:'Tổng 4 thành phố lớn',...s4,_cls:'stot'},{prov:'Các tỉnh thành còn lại',...oth,_cls:''},{prov:'Tổng',n:tot.n,p:tot.p,d:tot.d,_cls:'tot'}].map(o=>({...o,shN:o.n/(tot.n||1),shP:o.p/(tot.p||1),shD:o.d/(tot.d||1),cov:o.p?o.d/o.p:null,_fixed:true}));
+  const b2rows=[...b4.map(o=>({...o,_cls:'big4'})),{prov:'Key City Total',...s4,_cls:'stot'},{prov:'Other Provinces',...oth,_cls:''},{prov:'Total',n:tot.n,p:tot.p,d:tot.d,_cls:'tot'}].map(o=>({...o,shN:o.n/(tot.n||1),shP:o.p/(tot.p||1),shD:o.d/(tot.d||1),cov:o.p?o.d/o.p:null,_fixed:true}));
   const seg=(lbl,a,b)=>{ const t=a+b||1; return `<div class="hbar" style="grid-template-columns:120px 1fr 120px"><div class="nm">${lbl}</div><div class="tr" style="height:16px"><i style="width:${a/t*100}%;background:#e9b949"></i><i style="width:${b/t*100}%;background:var(--c1)"></i></div><div class="v"><b>${pct1(a/t)}</b> · ${pct1(b/t)}</div></div>`; };
-  const big4Chart=`<div class="legend mt"><span><i style="background:#e9b949"></i>4 thành phố lớn</span><span><i style="background:var(--c1)"></i>Các tỉnh còn lại</span></div>${seg('Stores',s4.n,oth.n)}${seg('Planned slots',s4.p,oth.p)}${seg('Delivered slots',s4.d,oth.d)}
-    <div class="hbar" style="grid-template-columns:120px 1fr 120px"><div class="nm">%Coverage</div><div style="display:grid;gap:3px"><div class="tr" style="height:7px"><i style="width:${(s4.p?s4.d/s4.p:0)*100}%;background:#e9b949"></i></div><div class="tr" style="height:7px"><i style="width:${(oth.p?oth.d/oth.p:0)*100}%;background:var(--c1)"></i></div></div><div class="v"><b>${pct1(s4.p?s4.d/s4.p:null)}</b> · ${pct1(oth.p?oth.d/oth.p:null)}</div></div>`;
-  const blk2=table('big4',[{k:'prov',l:'Khu vực',cls:'l'},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'shN',l:'% Stores',f:r=>pct1(r.shN)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'shP',l:'% Planned',f:r=>shBar(r.shP)},{k:'d',l:'Delivered',sep:true,f:r=>cnt(r.d)},{k:'shD',l:'% Delivered',f:r=>shBar(r.shD)},{k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov)}],b2rows,{groups:[{l:'',n:3},{l:'Slot plan',n:2,sep:1},{l:'Slot đã giao',n:2,sep:1},{l:'',n:1,sep:1}],title:'Big 4 cities vs others'});
+  const big4Chart=`<div class="legend mt"><span><i style="background:#e9b949"></i>Key City</span><span><i style="background:var(--c1)"></i>Other Provinces</span></div>${seg('Stores',s4.n,oth.n)}${seg('Planned slots',s4.p,oth.p)}${seg('Delivered slots',s4.d,oth.d)}
+    <div class="hbar" style="grid-template-columns:120px 1fr 120px"><div class="nm">% Coverage</div><div style="display:grid;gap:3px"><div class="tr" style="height:7px"><i style="width:${(s4.p?s4.d/s4.p:0)*100}%;background:#e9b949"></i></div><div class="tr" style="height:7px"><i style="width:${(oth.p?oth.d/oth.p:0)*100}%;background:var(--c1)"></i></div></div><div class="v"><b>${pct1(s4.p?s4.d/s4.p:null)}</b> · ${pct1(oth.p?oth.d/oth.p:null)}</div></div>`;
+  const blk2=table('big4',[{k:'prov',l:'City / Province',cls:'l'},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'shN',l:'% Stores',f:r=>pct1(r.shN)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'shP',l:'% Planned',f:r=>shBar(r.shP)},{k:'d',l:'Delivered',sep:true,f:r=>cnt(r.d)},{k:'shD',l:'% Delivered',f:r=>shBar(r.shD)},{k:'cov',l:'% Coverage',sep:true,f:r=>prog(r.cov)}],b2rows,{groups:[{l:'',n:3},{l:'Planned Slots',n:2,sep:1},{l:'Delivered Slots',n:2,sep:1},{l:'',n:1,sep:1}],title:'Key City'});
   const srows=cov.map(r=>{ const x=SS[r.code]||{o:0,d:0,c:0,x:0,w:0,po:new Set()}; return {...r,missTxt:r.miss.join(', '),so:x.o,sd:x.d,sc:x.c,scr:(x.o+x.x)>0?x.c/(x.o+x.x):null,sw:x.w,spo:x.po.size}; })
-    .filter(r=>st.status==='All'||(st.status==='Late Inbound'?r.nDeli<r.nPlan:true)).sort((a,b)=>accIdx(a.acc)-accIdx(b.acc)||a.cov-b.cov||a.name.localeCompare(b.name));
+    .sort((a,b)=>accIdx(a.acc)-accIdx(b.acc)||a.cov-b.cov||a.name.localeCompare(b.name));
   const totDb=Object.values(dS).reduce((s,o)=>s+o.b,0), totDa=Object.values(dS).reduce((s,o)=>s+o.a,0);
   const nEx=STORES.filter(s=>!s.dc&&s.ex).length;
-  main.innerHTML=kpiRow([['🏬','Active stores',cnt(tot.n),`có plan Tết · đã loại ${cnt(nEx)} store Hyper thuộc MT North/South Center hoặc Office trống`],['🧩','Store coverage',pct(tot.d/tot.p),`${cnt(tot.d)} / ${cnt(tot.p)} slot store × SKU đã giao`],
-      ['✅','Fully covered',cnt(cov.filter(r=>r.cov>=1).length),'store đủ mọi SKU plan'],['⛔','Not started',cnt(cov.filter(r=>r.nDeli===0).length),'store chưa có SKU Tết nào'],
-      ['🚛','Deli đến store',nf0.format(totDb)+' box',`${nf1m(totDa)} M VND (giao trực tiếp, chưa gồm DC)`],['🏙️','4 thành phố lớn',pct(s4.p?s4.d/s4.p:null),`coverage · ${pct1(s4.p/(tot.p||1))} slot plan toàn quốc`]])+`
-   <div class="grid two mt" style="align-items:stretch"><div class="card" style="display:flex;flex-direction:column"><h2><span class="ico">🧭</span>Coverage by Sales Group → Office<span class="hint">tỷ trọng các Office trong mỗi Sales Group = 100%</span></h2>${blk1}${Object.keys(sgT).some(g=>!['MT North Center','MT South Center'].includes(g))?`<div class="foot">Ngoài 2 Sales Group trên còn ${Object.keys(sgT).filter(g=>!['MT North Center','MT South Center'].includes(g)).map(g=>esc(g)+' ('+nf0.format(sgT[g].n)+' store)').join(', ')} – xem bảng By office.</div>`:''}</div>
-    <div class="card" style="display:flex;flex-direction:column"><h2><span class="ico">🏙️</span>4 thành phố lớn vs các tỉnh còn lại<span class="hint">tỷ trọng trên tổng toàn quốc</span></h2>${blk2}
-      ${big4Chart}<div class="foot">4 thành phố: Hồ Chí Minh · Hà Nội · Hải Phòng · Đà Nẵng (theo cột Province của Storelist).</div></div></div>
-   <div class="card mt"><h2><span class="ico">🏢</span>By office<span class="hint">nhóm theo Sales Group</span></h2>${table('office',[{k:'sg',l:'Sales Group',cls:'l'},{k:'office',l:'Office',cls:'l'},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'full',l:'Full',f:r=>cnt(r.full)},{k:'zero',l:'Not started',f:r=>cnt(r.zero)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'o',l:'Ordered',f:r=>cnt(r.o)},{k:'d',l:'Delivered',f:r=>cnt(r.d)},{k:'cov',l:'%Coverage',f:r=>prog(r.cov),sort:r=>r.cov},{k:'db',l:'Deli Box',sep:true,f:r=>nf0.format(r.db)},{k:'da',l:'Deli M VND',f:r=>nf1m(r.da)}],orows,{groups:[{l:'',n:5},{l:'Slots store × SKU',n:4,sep:1},{l:'Actual (Deli)',n:2,sep:1}],title:'By office',maxh:520})}</div>
-   <div class="card mt"><h2><span class="ico">🗺️</span>By province<span class="hint">nền vàng = 4 thành phố lớn · Avg. SKU = Planned Slots / Stores</span></h2>${table('prov',[{k:'prov',l:'Province',cls:'l'},{k:'full',l:'Full',f:r=>cnt(r.full)},{k:'zero',l:'Not started',f:r=>cnt(r.zero)},{k:'n',l:'Stores',sep:true,f:r=>cnt(r.n)},{k:'avg',l:'Avg. SKU',f:r=>r.avg==null?'–':nf1.format(r.avg)},{k:'p',l:'Planned Slots',f:r=>cnt(r.p)},{k:'d',l:'Delivered Slots',f:r=>cnt(r.d)},{k:'cov',l:'%Coverage',f:r=>prog(r.cov),sort:r=>r.cov},{k:'db',l:'Deli Box',sep:true,f:r=>nf0.format(r.db)},{k:'da',l:'Deli M VND',f:r=>nf1m(r.da)}],prows,{groups:[{l:'',n:1},{l:'Trạng thái store',n:2,sep:1},{l:'Stores × Avg. SKU = Planned Slots → Delivered → %Coverage',n:5,sep:1},{l:'Actual (Deli)',n:2,sep:1}],title:'By province',maxh:520})}</div>
-   <div class="card mt"><h2><span class="ico">🏪</span>By store<span class="hint">đã loại store Hyper thuộc MT North/South Center hoặc Office trống · cụm Actual tính từ đầu mùa, ${uLbl()}</span></h2>
+  main.innerHTML=kpiRow([['🏬','Active Stores',cnt(tot.n),'With Tết plan'],['🧩','Store Coverage',pct(tot.d/tot.p),`${cnt(tot.d)} / ${cnt(tot.p)} store × SKU`],
+      ['✅','Fully Covered',cnt(cov.filter(r=>r.cov>=1).length),`${pct1(cov.length?cov.filter(r=>r.cov>=1).length/cov.length:null)} of stores`],['⛔','Not Started',cnt(cov.filter(r=>r.nDeli===0).length),`${pct1(cov.length?cov.filter(r=>r.nDeli===0).length/cov.length:null)} of stores`],
+      ['🚛','Deli to Stores',nf0.format(totDb)+' box',`${nf1m(totDa)} M VND · direct`],['🏙️','Key City',pct(s4.p?s4.d/s4.p:null),`${pct1(s4.p/(tot.p||1))} of planned slots`]],6)+`
+   <div class="grid two mt" style="align-items:stretch"><div class="card" style="display:flex;flex-direction:column">${h2('🧭','Coverage by Sales Group → Office','Slot = store × SKU có plan. Đã loại store Hyper thuộc MT North/South Center hoặc Office trống.')}${blk1}</div>
+    <div class="card" style="display:flex;flex-direction:column">${h2('🏙️','Key City','Hồ Chí Minh, Hà Nội, Hải Phòng, Đà Nẵng.')}${blk2}
+      ${big4Chart}</div></div>
+   <div class="card mt">${h2('🏢','By Office')}${table('office',[{k:'sg',l:'Sales Group',cls:'l'},{k:'office',l:'Office',cls:'l'},{k:'n',l:'Stores',f:r=>cnt(r.n)},{k:'full',l:'Full',f:r=>cnt(r.full)},{k:'zero',l:'Not started',f:r=>cnt(r.zero)},{k:'p',l:'Planned',sep:true,f:r=>cnt(r.p)},{k:'o',l:'Ordered',f:r=>cnt(r.o)},{k:'d',l:'Delivered',f:r=>cnt(r.d)},{k:'cov',l:'% Coverage',f:r=>prog(r.cov),sort:r=>r.cov},{k:'db',l:'Deli Box',sep:true,f:r=>nf0.format(r.db)},{k:'da',l:'Deli M VND',f:r=>nf1m(r.da)}],orows,{groups:[{l:'',n:5},{l:'Slots',n:4,sep:1},{l:'Deli',n:2,sep:1}],title:'By Office',maxh:520})}</div>
+   <div class="card mt">${h2('🗺️','By Province')}${table('prov',[{k:'prov',l:'Province',cls:'l'},{k:'full',l:'Full',f:r=>cnt(r.full)},{k:'zero',l:'Not started',f:r=>cnt(r.zero)},{k:'n',l:'Stores',sep:true,f:r=>cnt(r.n)},{k:'avg',l:'Avg. SKU',f:r=>r.avg==null?'–':nf1.format(r.avg)},{k:'p',l:'Planned Slots',f:r=>cnt(r.p)},{k:'d',l:'Delivered Slots',f:r=>cnt(r.d)},{k:'cov',l:'% Coverage',f:r=>prog(r.cov),sort:r=>r.cov},{k:'db',l:'Deli Box',sep:true,f:r=>nf0.format(r.db)},{k:'da',l:'Deli M VND',f:r=>nf1m(r.da)}],prows,{groups:[{l:'',n:1},{l:'Store Status',n:2,sep:1},{l:'Coverage',n:5,sep:1},{l:'Deli',n:2,sep:1}],title:'By Province',maxh:520})}</div>
+   <div class="card mt">${h2('🏪','By Store','Store nhận hàng qua DC được tính đã phủ khi DC cha đã nhận SKU đó. Order, Deli, Cancel, Pending là phần đặt và giao trực tiếp cho store, từ đầu mùa.')}
    ${table('store',[{k:'code',l:'Store',cls:'nm',f:r=>`<b class="t" title="${esc(r.name)}">${esc(r.name)}</b><span class="t muted" style="font-size:11px">${esc(r.code)} · ${esc(r.prov)}</span>`,sort:r=>r.name},{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc)},
-     {k:'missTxt',l:'Missing SKUs',cls:'ms',f:r=>r.miss.length?`<span class="c" title="${esc(r.miss.map(c=>(SKU[c]||{}).name||c).join(', '))}">${r.miss.length} · ${esc(r.miss.map(c=>(SKU[c]||{}).name||c).join(', '))}</span>`:'<span class="tick y">✓ đủ</span>',sort:r=>r.miss.length},
-     {k:'office',l:'Office',cls:'l'},{k:'parent',l:'DC',cls:'l',f:r=>r.parent?`<span class="pill info">${esc(r.parent)}</span>`:'<span class="muted">direct</span>'},{k:'nPlan',l:'Plan',sep:true},{k:'nOrd',l:'Ordered'},{k:'nDeli',l:'Deli',f:r=>r.nDeli+(r.viaDC?` <span class="muted">(${r.viaDC} DC)</span>`:'')},{k:'cov',l:'%Coverage',f:r=>prog(r.cov),sort:r=>r.cov},
-     cN('so','Order',true),cN('sd','Deli'),cN('sc','Cancel',true),{k:'scr',l:'%Cancel',f:r=>`<span class="pct ${r.scr>=0.1?'lo':(r.scr>=0.03?'hi':'')}">${pct1(r.scr)}</span>`,sort:r=>r.scr},cN('sw','Waiting',true),{k:'spo',l:'PO Count',sep:true,f:r=>r.spo?nf0.format(r.spo):'–'}],
-     srows,{groups:[{l:'',n:5},{l:'SKU count',n:4,sep:1},{l:'Actual từ đầu mùa',n:2,sep:1},{l:'Cancel',n:2,sep:1},{l:'Waiting',n:1,sep:1},{l:'PO',n:1,sep:1}],title:'By store',maxh:720})}
-   <div class="foot">* Store nhận hàng qua DC (Is DC / Parent DC trong Storelist) được tính là đã phủ SKU khi DC cha đã có Deli SKU đó; DC không tính là store. Order/Deli/Cancel/Waiting/PO của store là phần đặt/giao trực tiếp cho chính store. PO Count = số Customer Original PO khác nhau (Rawdata cột K).</div></div>`;
+     {k:'missTxt',l:'Missing SKUs',cls:'ms',f:r=>r.miss.length?`<span class="c" title="${esc(r.miss.map(c=>(SKU[c]||{}).name||c).join(', '))}">${r.miss.length} · ${esc(r.miss.map(c=>(SKU[c]||{}).name||c).join(', '))}</span>`:'<span class="tick y">✓</span>',sort:r=>r.miss.length},
+     {k:'office',l:'Office',cls:'l'},{k:'parent',l:'DC',cls:'l',f:r=>r.parent?`<span class="pill info">${esc(r.parent)}</span>`:'<span class="muted">direct</span>'},{k:'nPlan',l:'Plan',sep:true},{k:'nOrd',l:'Ordered'},{k:'nDeli',l:'Deli',f:r=>r.nDeli+(r.viaDC?` <span class="muted">(${r.viaDC} DC)</span>`:'')},{k:'cov',l:'% Coverage',f:r=>prog(r.cov),sort:r=>r.cov},
+     cN('so','Order',true),cN('sd','Deli'),cN('sc','Cancel',true),{k:'scr',l:'% Cancel',f:r=>`<span class="pct ${r.scr>=0.1?'lo':(r.scr>=0.03?'hi':'')}">${pct1(r.scr)}</span>`,sort:r=>r.scr},cN('sw','Pending',true),{k:'spo',l:'PO Count',sep:true,f:r=>r.spo?nf0.format(r.spo):'–'}],
+     srows,{groups:[{l:'',n:5},{l:'SKU count',n:4,sep:1},{l:'Season to Date',n:6,sep:1}],title:'By Store',page:30,full:true})}
+   </div>`;
 }
 function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca={}; cov.forEach(r=>{ const o=ca[r.acc]=ca[r.acc]||[0,0]; o[0]+=r.nPlan; o[1]+=r.nDeli; });
   // SKU sets for note: plan SKUs (season) vs ordered SKUs (season)
@@ -624,41 +781,46 @@ function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca=
   A.forEach(r=>{ if(r.ob>0&&brOk(r.sku)&&skuQ(r.sku)&&(!sgActive()||r.sg===st.sg)) (os[r.acc]=os[r.acc]||new Set()).add(r.sku); });
   let rows=Object.keys(m).filter(a=>a&&!a.startsWith('(')).map(a=>{ const o=m[a]; const pl=[...(ps[a]||[])], od=os[a]||new Set(); const miss=pl.filter(x=>!od.has(x)); const c=ca[a];
     return {...o,acc:a,ch:chOf(a),kam:(ACC.find(x=>x.acc===a)||{}).kam||'',gap:o.cO-o.cP,cov:c&&c[0]?c[1]/c[0]:null,nPl:pl.length,nOd:pl.length-miss.length,miss,
-      note:pl.length?`Plan ${pl.length} SKU · ordered ${pl.length-miss.length} · missing ${miss.length}${miss.length?': '+miss.join(', '):''}`:''}; });
-  rows=rows.filter(r=>st.status==='All'||(st.status==='Over Plan'&&r.gap>0)||(st.status==='Late Inbound'&&r.miss.length));
+      note:pl.length?`${pl.length} SKU · ${pl.length-miss.length} ordered${miss.length?` · ${miss.length} missing`:''}`:'',missTxt:miss.map(c=>(SKU[c]||{}).name||c).join(', ')}; });
   rows.sort((a,b)=>accIdx(a.acc)-accIdx(b.acc));
-  const AK=['wP','wO','wD','wC','wWt','cP','cO','cD','cC','cX','cWt','sP','pcP','aD','aO'];
+  const AK=['wP','wO','wD','wC','wWt','cP','cO','cD','cC','cX','cWt','cRm','sP','pcP','aD','aO'];
   const sumRows=(list,base)=>{ const t=list.reduce((s,r)=>{ AK.forEach(k=>s[k]=(s[k]||0)+(r[k]||0)); return s; },base); t.gap=t.cO-t.cP; return t; };
   const out=[]; if(st.sort.acc) out.push(...rows); else { const chs=[...new Set(rows.map(r=>r.ch||'Other'))];
-    chs.forEach(ch=>{ const L=rows.filter(r=>(r.ch||'Other')===ch); out.push({_ghdr:ch}); out.push(...L); out.push(sumRows(L,{acc:`Sub-total ${ch}`,ch,kam:`${L.length} account`,_cls:'stot',_fixed:true})); }); }
+    chs.forEach(ch=>{ const L=rows.filter(r=>(r.ch||'Other')===ch); out.push(sumRows(L,{acc:ch,ch:'Sub-total',kam:`${L.length} account${L.length>1?'s':''}`,_cls:'gsub',_fixed:true})); out.push(...L); }); }
   const tot=sumRows(rows,{acc:'G.Total',_cls:'tot',_fixed:true,_top:true});
   const chm={}; rows.forEach(r=>{ const o=chm[r.ch||'Other']=chm[r.ch||'Other']||{d:0,p:0}; o.d+=r.aD; o.p+=r.sP; });
-  const chItems=[...CHANNELS,'Other'].filter(c=>chm[c]).map(c=>({l:`${c} · ${pct1(chm[c].p?chm[c].d/chm[c].p:null)} plan`,v:chm[c].d}));
+  const chItems=[...CHANNELS,'Other'].filter(c=>chm[c]).map(c=>({l:c,v:chm[c].d}));
   const accItems=rows.slice().sort((a,b)=>b.aD-a.aD).map(r=>({l:r.acc,v:r.aD}));
   const behind=rows.filter(r=>r.sP>0&&pbSort(r)<0.7);
-  main.innerHTML=kpiRow([['🤝','Accounts',nf0.format(rows.length),`${Object.keys(chm).length} channel`],['🎯','Deli / Plan cả kỳ',pct1(doneOf(tot)),`Pacing ${pct1(paceOf(tot))}`],
-     ['🔴','Account chậm pacing',nf0.format(behind.length),behind.slice(0,4).map(r=>esc(r.acc)).join(', ')||'–',behind.length?'var(--bad)':''],
-     ['⬆️','Over plan (PTD)',nf0.format(rows.filter(r=>r.gap>0).length),'Order > Plan'],['🧾','Thiếu SKU order',nf0.format(rows.filter(r=>r.miss.length).length),'account còn SKU plan chưa order']])+`
-  <div class="grid two mt"><div class="card"><h2><span class="ico">🛒</span>Contribution by Channel<span class="hint">Deli lũy kế · ${uLbl()} · % sau tên = Deli / Plan cả kỳ</span></h2>${donut(chItems,'Deli',null,140)}</div>
-   <div class="card"><h2><span class="ico">🤝</span>Contribution by Account<span class="hint">Deli lũy kế · top 9 + Other</span></h2>${donut(accItems,'Deli',null,140,10)}</div></div>
-  <div class="card mt"><h2><span class="ico">🤝</span>By account<span class="hint">${esc(st.wh)} · ${uLbl()} · nhóm theo channel (bấm tiêu đề cột để sắp xếp)</span></h2>
-  ${table('acc',[{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc),f:r=>r._cls?`<b>${esc(r.acc)}</b>`:esc(r.acc)},{k:'ch',l:'Channel',cls:'l'},{k:'kam',l:'KAM',cls:'l'},cN('wP','Plan',true),cN('wO','Order'),cN('wD','Deli'),cP('wpd','%Deli',r=>r.wD/r.wO),cN('wC','Cancel'),cN('wWt','Waiting'),
-    cN('cP','Plan',true),cN('cO','Order'),{k:'gap',l:'Gap (O−P)',f:r=>`<span class="${r.gap<0?'pct lo':(r.gap>0?'pct hi':'')}">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.cO/r.cP),cN('cD','Deli',true),cP('pd','%Deli',r=>r.cD/r.cO),cP('ht','%Hit',r=>hit(r.cP,r.cD)),
-    cN('cC','Cancel',true),{k:'pc',l:'%Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Waiting',true),
-    cN('sP','Plan cả kỳ',true),cN('aD','Deli lũy kế'),PB_COL(),
-    {k:'cov',l:'%Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov==null?-1:r.cov},{k:'note',l:'Note (SKU ordered vs planned)',cls:'nt',f:r=>r.note?`<span class="c" title="${esc(r.note)}">${esc(r.note)}</span>`:''}],[tot,...out],{groups:[{l:'',n:3},{l:`Weeks: ${weekLbl()}`,n:6,sep:1},{l:'PTD · Plan → %Order',n:4,sep:1},{l:'PTD · Deli → %Hit',n:3,sep:1},{l:'Cancel',n:2,sep:1},{l:'Waiting',n:1,sep:1},{l:'Tiến độ mùa Tết',n:3,sep:1},{l:'',n:2,sep:1}],title:'Accounts',freeze:3})}
-  ${PLEG()}<div class="foot">Note compares Tết SKUs planned for the account (season) with SKUs that already have an Order. %Coverage is store-level (see Store Tracking). Sub-total = tổng theo channel; thanh tiến độ của Sub-total là % hoàn thành của cả channel. Waiting = Order của dòng Invoice Status = Waiting hoặc Remain; Cancel = Loss của file nguồn (Cancel toàn dòng, Waiting/Remain quá hạn, giao thiếu). SAP Cancelled không tính vào Order và Cancel; đơn trả hàng (Return) tính Order âm.</div></div>`;
+  const pend=rows.filter(r=>r.cWt>0).sort((x,y)=>y.cWt-x.cWt), pT=pend.reduce((s,r)=>s+r.cWt,0), top5=pend.slice(0,5).map(r=>({acc:r.acc,wt:r.cWt-r.cRm,rm:r.cRm,cWt:r.cWt,sh:pT?r.cWt/pT:null}));
+  if(pend.length>5){ const o=pend.slice(5); const x=k=>o.reduce((s,r)=>s+r[k],0); top5.push({acc:`Others (${o.length})`,wt:x('cWt')-x('cRm'),rm:x('cRm'),cWt:x('cWt'),sh:x('cWt')/pT,_cls:'sub',_fixed:true}); }
+  top5.push({acc:'Total',wt:tot.cWt-tot.cRm,rm:tot.cRm,cWt:tot.cWt,sh:pT?1:null,_cls:'tot',_fixed:true});
+  const pdT=table('pend',[{k:'acc',l:'Account',cls:'l',f:r=>`<b>${esc(r.acc)}</b>`},...(HAS_SPLIT?[cN('wt','Waiting',true),cN('rm','Remain')]:[]),cN('cWt','Pending',true),{k:'sh',l:'% Total',f:r=>r._cls==='tot'?pct(r.sh):`<span class="prog"><span class="tr"><i style="background:#e08a2e;width:${Math.min(100,(r.sh||0)*100)}%"></i></span><span class="pct">${pct(r.sh)}</span></span>`,sort:r=>r.sh}],top5,{title:'Top 5 Pending',full:true});
+  const arw=r=>r.pcP>0?(r.aD>=r.pcP?'<span class="arw u" title="Ahead of PTD Plan">▲</span>':'<span class="arw d" title="Behind PTD Plan">▼</span>'):'';
+  main.innerHTML=kpiRow([['🤝','Accounts',nf0.format(rows.length),`${Object.keys(chm).length} channels`],['🎯','Deli / Season Plan',pct1(doneOf(tot)),`Pacing ${pct1(paceOf(tot))}`],
+     ['🔴','Accounts Behind',nf0.format(behind.length),behind.slice(0,4).map(r=>esc(r.acc)).join(', ')||'–',behind.length?'var(--bad)':''],
+     ['⬆️','Over Plan (PTD)',nf0.format(rows.filter(r=>r.gap>0).length),'Order > Plan'],['🧾','Missing SKUs',nf0.format(rows.filter(r=>r.miss.length).length),'Accounts with planned SKU not ordered']],5)+`
+  <div class="grid acc3 mt"><div class="card">${h2('🛒','Contribution by Channel')}${donut(chItems,'Deli',null,128)}</div>
+   <div class="card">${h2('🤝','Contribution by Account')}${donut(accItems,'Deli',null,128,8)}</div>
+   <div class="card">${h2('⏳','Top 5 Pending','Waiting: đã có lịch giao. Remain: chưa có lịch giao.')}${pdT}</div></div>
+  <div class="card mt">${h2('🤝','By Account','▲ Deli lũy kế ≥ Plan đến tuần hiện tại, ▼ thấp hơn. Deli theo ngày hóa đơn. Cancel không gồm SAP Cancelled và Buyer Cancel.')}
+  ${table('acc',[{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc),f:r=>r._cls?`<b>${esc(r.acc)}</b>`:esc(r.acc)},{k:'kam',l:'KAM',cls:'l'},cN('wP','Plan',true),cN('wO','Order'),cN('wD','Deli'),{k:'wpd',l:'% Deli',f:r=>`<span class="pct ${pcls(r.wD/r.wP)}">${pct(r.wP?r.wD/r.wP:null)}</span>`,sort:r=>r.wD/r.wP},cN('wC','Cancel'),cN('wWt','Pending'),
+    cN('cP','Plan',true),cN('cO','Order'),{k:'gap',l:'Gap (O−P)',f:r=>`<span class="${r.gap<0?'pct lo':(r.gap>0?'pct hi':'')}">${sgn(r.gap)}</span>`},cP('po','% Order',r=>r.cO/r.cP),cN('cD','Deli',true),cP('pd','Deli/Order',r=>r.cD/r.cO),cP('ht','% Hit',r=>hit(r.cP,r.cD)),
+    cN('cC','Cancel',true),{k:'pc',l:'% Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Pending',true),
+    cN('sP','Season Plan',true),{k:'aD',l:'Deli',f:r=>fmt(r.aD)+arw(r)},PB_COL(),
+    {k:'cov',l:'% Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov==null?-1:r.cov},{k:'note',l:'SKU Ordered / Planned',cls:'l',f:r=>r.note?`<span title="${esc(r.missTxt)}">${esc(r.note)}</span>`:'',sort:r=>r.miss?r.miss.length:-1}],[tot,...out],{groups:[{l:'',n:2},{l:weekLbl(),n:6,sep:1},{l:'PTD Order',n:4,sep:1},{l:'PTD Deli',n:3,sep:1},{l:'PTD Cancel',n:2,sep:1},{l:'PTD',n:1,sep:1},{l:'Season',n:3,sep:1},{l:'Store & SKU',n:2,sep:1}],title:'By Account',freeze:2,full:true})}
+  ${PLEG()}</div>`;
 }
 function vYag(){ const area = st.sg==='MT North Center'?'North':(st.sg==='MT South Center'?'South':(['YP','DN North'].includes(st.wh)?'North':(['MP','DN South'].includes(st.wh)?'South':null)));
   const mx=wkMax(); const m={}; const g=c=>m[c]=m[c]||{sP:0,cP:0,cD:0,ys:0,yc:0};
   const pa=P.filter(r=>pBase(r)&&r.area!==''&&(!area||r.area===area)); pa.forEach(r=>{ const o=g(r.sku), v=V(r.box,r.amt); o.sP+=v; if(r.wi>=1&&r.wi<=mx) o.cP+=v; });
-  A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)).forEach(r=>{ if(r.wi>=1&&r.wi<=mx) g(r.sku).cD+=V(r.db,r.da); });
+  A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)).forEach(r=>{ if(r.bw>=1&&r.bw<=mx) g(r.sku).cD+=V(r.db,r.da); });
   Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)&&(!area||r.area===area)).forEach(r=>{ const o=g(r.sku), v=V(r.box,r.amt); o.ys+=v; if(r.wi>=1&&r.wi<=mx) o.yc+=v; });
-  const rows=Object.entries(m).map(([c,o])=>({code:c,brand:brandOf(c),name:(SKU[c]||{}).name||'(Y26 only SKU)',...o})).sort((a,b)=>((BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99))||SKU_ORDER.indexOf(a.code)-SKU_ORDER.indexOf(b.code));
+  const rows=Object.entries(m).map(([c,o])=>({code:c,brand:brandOf(c),name:(SKU[c]||{}).name||'(Y26 only)',...o})).sort((a,b)=>((BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99))||SKU_ORDER.indexOf(a.code)-SKU_ORDER.indexOf(b.code));
   const tot=rows.reduce((s,r)=>{ ['sP','cP','cD','ys','yc'].forEach(k=>s[k]+=r[k]); return s; },{code:'G.Total',brand:'',name:'',sP:0,cP:0,cD:0,ys:0,yc:0,_cls:'tot',_fixed:true,_top:true});
   const am={}; const ga=a=>am[a]=am[a]||{acc:a,ch:chOf(a),kam:(ACC.find(x=>x.acc===a)||{}).kam||'',sP:0,cP:0,cD:0,ys:0,yc:0};
   pa.forEach(r=>{ const o=ga(r.acc), v=V(r.box,r.amt); o.sP+=v; if(r.wi>=1&&r.wi<=mx) o.cP+=v; });
-  A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)).forEach(r=>{ if(r.wi>=1&&r.wi<=mx) ga(r.acc).cD+=V(r.db,r.da); });
+  A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)).forEach(r=>{ if(r.bw>=1&&r.bw<=mx) ga(r.acc).cD+=V(r.db,r.da); });
   Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)&&(!area||r.area===area)).forEach(r=>{ const o=ga(r.acc), v=V(r.box,r.amt); o.ys+=v; if(r.wi>=1&&r.wi<=mx) o.yc+=v; });
   const arows0=Object.values(am).filter(o=>o.acc&&!o.acc.startsWith('(')).sort((a,b)=>accIdx(a.acc)-accIdx(b.acc));
   const arows=[]; let lch=null; arows0.forEach(r=>{ if(!st.sort.yagacc&&r.ch!==lch){ arows.push({_ghdr:r.ch||'Other'}); lch=r.ch; } arows.push(r); });
@@ -666,15 +828,15 @@ function vYag(){ const area = st.sg==='MT North Center'?'North':(st.sg==='MT Sou
   const gcls=v=>v==null||!isFinite(v)?'':(v>=1?'ok':(v>=0.8?'hi':'lo'));
   const gC=(k,l,f,sep)=>({k,l,sep,f:r=>{ const v=f(r); return `<span class="pct ${gcls(v)}">${v==null||!isFinite(v)?'–':((v-1)>=0?'+':'')+Math.round((v-1)*100)+'%'}</span>`; },sort:f});
   const yw=W.map(w=>({lbl:w.w,sub:w.tet,hl:w.i<=mx,y:Y.filter(r=>!geoActive()&&kamOk(r)&&accOk(r)&&chOk(r)&&brOk(r.sku)&&skuQ(r.sku)&&(!area||r.area===area)&&r.wi===w.i).reduce((s,r)=>s+V(r.box,r.amt),0),
-    p:pa.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.box,r.amt),0), d:w.i>mx?0:A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)&&r.wi===w.i).reduce((s,r)=>s+V(r.db,r.da),0)}));
-  main.innerHTML=`<div class="card"><h2>Tết 2027 vs Tết 2026 by Tết week<span class="hint">${area||'MT Total'} · Y26 = IMK sell-in · ${uLbl()}</span></h2>${barChart(yw,[{k:'p',c:'var(--s-plan)',name:'Plan Y27'},{k:'d',c:'var(--s-deli)',name:'Deli Y27'},{k:'y',c:'var(--s-y26)',name:'Y26',line:true}],{w:1400,h:250,sub:true})}</div>
-  <div class="card mt"><h2>By SKU<span class="hint">PTD = same Tết weeks W14 → ${W[mx-1].tet} · Y26 SKUs are like-for-like codes</span></h2>
-  ${table('yag',[{k:'code',l:'Item name / code',cls:'sk',f:r=>r._cls?'<b>G.Total</b>':skuCell(r.code,r.name),sort:r=>SKU_ORDER.indexOf(r.code)},{k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99},
-    cN('sP','Plan Y27 season',true),cN('ys','Y26 season'),cP('pg','Plan vs Y26',r=>r.sP/r.ys),cN('cP','Plan Y27 PTD'),cN('yc','Y26 PTD'),cP('pgc','Plan PTD vs Y26',r=>r.cP/r.yc),
-    cN('cD','Deli Y27 PTD',true),cN('yc2','Y26 PTD'),cP('dg','Deli vs Y26',r=>r.cD/r.yc),cP('dp','Deli vs Plan',r=>r.cD/r.cP)].map(c=>c.k==='yc2'?{...c,f:r=>fmt(r.yc),sort:r=>r.yc}:c),[tot,...rows],{groups:[{l:'',n:2},{l:'Plan comparison',n:6,sep:1},{l:'Deli comparison',n:4,sep:1}],title:'YAG by SKU'})}</div>
-  <div class="card mt"><h2><span class="ico">🤝</span>By account<span class="hint">tăng trưởng = Y27 / Y26 − 1 · PTD = cùng tuần Tết W14 → ${W[mx-1].tet} · nhóm theo channel</span></h2>
-  ${table('yagacc',[{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc)},{k:'kam',l:'KAM',cls:'l'},cN('sP','Plan Y27 season',true),cN('ys','Y26 season'),gC('pg','Growth Plan vs Y26',r=>r.sP/r.ys),cN('cP','Plan Y27 PTD'),cN('yc','Y26 PTD'),gC('pgc','Growth Plan PTD',r=>r.cP/r.yc),
-    cN('cD','Deli Y27 PTD',true),gC('dg','Growth Deli vs Y26',r=>r.cD/r.yc),cP('dp','Deli vs Plan',r=>r.cD/r.cP)],[atot,...arows],{groups:[{l:'',n:2},{l:'Plan comparison',n:6,sep:1},{l:'Deli comparison',n:3,sep:1}],title:'YAG by account'})}</div>`;
+    p:pa.filter(r=>r.wi===w.i).reduce((s,r)=>s+V(r.box,r.amt),0), d:w.i>mx?0:A.filter(r=>aBase(r)&&r.area!==''&&(!area||r.area===area)&&r.bw===w.i).reduce((s,r)=>s+V(r.db,r.da),0)}));
+  main.innerHTML=`<div class="card">${h2('📈','Tết 2027 vs. Tết 2026 by Week','Y26 = IMK sell-in, so cùng tuần Tết. Deli theo ngày hóa đơn.')}${barChart(yw,[{k:'p',c:'var(--s-plan)',name:'Plan Y27'},{k:'d',c:'var(--s-deli)',name:'Deli Y27'},{k:'y',c:'var(--s-y26)',name:'Y26',line:true}],{w:1400,h:250,sub:true})}</div>
+  <div class="card mt">${h2('📦','By SKU','Growth = Y27 / Y26 − 1. PTD = cùng tuần Tết của 2 năm.')}
+  ${table('yag',[{k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99},{k:'code',l:'Item name / code',cls:'sk',f:r=>r._cls?'<b>G.Total</b>':skuCell(r.code,r.name),sort:r=>SKU_ORDER.indexOf(r.code)},
+    cN('sP','Y27 Season',true),cN('ys','Y26 Season'),gC('pg','Growth',r=>r.sP/r.ys),cN('cP','Y27 PTD'),cN('yc','Y26 PTD'),gC('pgc','Growth PTD',r=>r.cP/r.yc),
+    cN('cD','Y27 PTD',true),gC('dg','Growth',r=>r.cD/r.yc),cP('dp','% Deli',r=>r.cD/r.cP)],[tot,...rows],{groups:[{l:'',n:2},{l:'Plan',n:6,sep:1},{l:'Deli',n:3,sep:1}],title:'YAG by SKU'})}</div>
+  <div class="card mt">${h2('🤝','By Account')}
+  ${table('yagacc',[{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc)},{k:'kam',l:'KAM',cls:'l'},cN('sP','Y27 Season',true),cN('ys','Y26 Season'),gC('pg','Growth',r=>r.sP/r.ys),cN('cP','Y27 PTD'),cN('yc','Y26 PTD'),gC('pgc','Growth PTD',r=>r.cP/r.yc),
+    cN('cD','Y27 PTD',true),gC('dg','Growth',r=>r.cD/r.yc),cP('dp','% Deli',r=>r.cD/r.cP)],[atot,...arows],{groups:[{l:'',n:2},{l:'Plan',n:6,sep:1},{l:'Deli',n:3,sep:1}],title:'YAG by Account'})}</div>`;
 }
 // ---- inbound (b) ----
 let INB_CACHE=null;
@@ -716,28 +878,26 @@ function vInb(){ const all=inboundRows(); const late=all.filter(r=>r.late>0); co
   const pc=(n,d)=>d?n/d:null; const pcl=(v,bad)=>`<span class="pct ${v==null?'':(bad?(v>0.3?'lo':(v>0?'hi':'ok')):(v>=0.8?'ok':(v>=0.5?'hi':'lo')))}">${pct(v)}</span>`;
   const accCols=(first)=>[first,{k:'due',l:'Lines due'},{k:'no',l:'No Order',sep:true},{k:'pno',l:'% No Order',f:r=>pcl(pc(r.no,r.due),true),sort:r=>pc(r.no,r.due)},{k:'wo',l:'Ordered',sep:true},{k:'pwo',l:'% Ordered',f:r=>pcl(pc(r.wo,r.due),true),sort:r=>pc(r.wo,r.due)},{k:'done',l:'Delivered',sep:true},{k:'pdl',l:'% Delivered',f:r=>pcl(pc(r.done,r.due)),sort:r=>pc(r.done,r.due)}];
   const cm=accAgg(r=>r.ch||'Other'); const chr=[...CHANNELS,'Other'].filter(c=>cm[c]).map(c=>({...cm[c],ch:c,na:cm[c].accs.size}));
-  const ctot=chr.reduce((s,o)=>({ch:'Tổng',na:s.na+o.na,due:s.due+o.due,done:s.done+o.done,no:s.no+o.no,wo:s.wo+o.wo,_cls:'tot',_fixed:true,_top:true}),{na:0,due:0,done:0,no:0,wo:0});
+  const ctot=chr.reduce((s,o)=>({ch:'Total',na:s.na+o.na,due:s.due+o.due,done:s.done+o.done,no:s.no+o.no,wo:s.wo+o.wo,_cls:'tot',_fixed:true,_top:true}),{na:0,due:0,done:0,no:0,wo:0});
   const mxc=Math.max(1,...chr.map(o=>o.due));
-  const chBars=chr.map(o=>`<div class="hbar"><div class="nm"><b>${esc(o.ch)}</b> <span class="muted">${o.na} acc</span></div><div class="tr"><i style="width:${o.done/mxc*100}%;background:var(--good-bar)"></i><i style="width:${o.wo/mxc*100}%;background:var(--warn-bar)"></i><i style="width:${o.no/mxc*100}%;background:var(--bad-bar)"></i></div><div class="v"><b>${o.due}</b></div></div>`).join('');
+  const chBars=chr.map(o=>`<div class="hbar"><div class="nm"><b>${esc(o.ch)}</b> <span class="muted">${o.na} acc</span></div><div class="tr"><i style="width:${o.done/mxc*100}%;background:var(--good-bar)"></i><i style="width:${o.wo/mxc*100}%;background:var(--warn-bar)"></i><i style="width:${o.no/mxc*100}%;background:var(--bad-bar)"></i></div><div class="v"><b>${nf0.format(o.due)}</b></div></div>`).join('');
   let rows=late.sort((a,b)=>accIdx(a.acc)-accIdx(b.acc)||b.days-a.days);
   const out=[]; let lc=null; rows.forEach(r=>{ if(!st.sort.inb&&r.ch!==lc){ out.push({_ghdr:r.ch}); lc=r.ch; } out.push(r); });
-  main.innerHTML=kpiRow([['✅','Delivered on schedule',pct(done/due),`${nf0.format(done)} of ${nf0.format(due)} due lines`],
-     ['🛑','Late · no order yet',nf0.format(nNo),'lịch nhập đến hạn, chưa có order','var(--bad)'],['⏳','Late · ordered, not delivered',nf0.format(nWo),'đã có order, chưa có billing','var(--warn)'],
-     ['🤝','Accounts có dòng trễ',nf0.format(arows.filter(r=>r.no+r.wo>0).length),`trên ${arows.length} account có lịch nhập`],
-     ['📋','Lines due',nf0.format(due),`planned date ≤ ${dmy(DATA_DATE)} (plan &gt; 0)`]])+`
-   <div class="grid two mt" style="align-items:stretch"><div class="card" id="inbChCard" style="display:flex;flex-direction:column"><h2><span class="ico">🛒</span>Late by channel<span class="hint">số dòng lịch nhập đến hạn (account × SKU × kỳ)</span></h2>
-       <div class="legend"><span><i style="background:var(--good-bar)"></i>Delivered</span><span><i style="background:var(--warn-bar)"></i>Ordered, chưa giao</span><span><i style="background:var(--bad-bar)"></i>No Order</span></div>${chBars||'<div class="empty">Không có dữ liệu</div>'}
+  main.innerHTML=kpiRow([['✅','Delivered on Schedule',pct(done/due),`${nf0.format(done)} of ${nf0.format(due)} due lines`],
+     ['🛑','Late · No Order',nf0.format(nNo),`${pct1(due?nNo/due:null)} of due lines`,'var(--bad)'],['⏳','Late · Ordered',nf0.format(nWo),'Not delivered yet','var(--warn)'],
+     ['🤝','Late Accounts',nf0.format(arows.filter(r=>r.no+r.wo>0).length),`of ${arows.length} accounts`],
+     ['📋','Lines Due',nf0.format(due),`Planned by ${dmy(DATA_DATE)}`]])+`
+   <div class="grid two mt" style="align-items:start"><div class="card" id="inbChCard" style="display:flex;flex-direction:column">${h2('🛒','Late by Channel','Line = account × SKU × kỳ nhập đã đến hạn.')}
+       <div class="legend"><span><i style="background:var(--good-bar)"></i>Delivered</span><span><i style="background:var(--warn-bar)"></i>Ordered</span><span><i style="background:var(--bad-bar)"></i>No Order</span></div>${chBars||'<div class="empty">No data</div>'}
        <div class="mt">${table('inbch',accCols({k:'ch',l:'Channel',cls:'l'}).concat([{k:'na',l:'Accounts'}]),[ctot,...chr],{title:'Late by channel'})}</div></div>
-     <div class="card" id="inbAccCard" style="display:flex;flex-direction:column"><h2><span class="ico">🤝</span>Late by account<span class="hint">đủ danh sách account theo thứ tự chuẩn · % trên số dòng đến hạn</span></h2>${table('inbacc',accCols({k:'a',l:'Account',cls:'l',sort:r=>accIdx(r.acc)}).concat([{k:'ch',l:'Channel',cls:'l'}]),arows,{title:'Late by account',maxh:2000})}</div></div>
-   <div class="card mt"><h2><span class="ico">📋</span>Planned but not delivered<span class="hint">Order / Deli stores = store đã order / giao từ sau ngày dự kiến trước đó (cùng cửa sổ với trạng thái) · store qua DC tính theo DC cha · Total Stores = active store của account tại vùng</span></h2>
+     <div class="card" id="inbAccCard" style="display:flex;flex-direction:column">${h2('🤝','Late by Account')}${table('inbacc',accCols({k:'a',l:'Account',cls:'l',sort:r=>accIdx(r.acc)}).concat([{k:'ch',l:'Channel',cls:'l'}]),arows,{title:'Late by account',maxh:2000})}</div></div>
+   <div class="card mt">${h2('📋','Planned, Not Delivered','Order / Deli Stores: store đã order hoặc nhận hàng sau kỳ nhập trước. Store qua DC tính theo DC cha.')}
    ${table('inb',[{k:'account',l:'Account',cls:'l',sort:r=>accIdx(r.acc)},{k:'kam',l:'KAM',cls:'l'},SKC('sku','Item name / code',r=>SKU_ORDER.indexOf(r.sku)),
      {k:'firstLate',l:'Planned',cls:'l',f:r=>dmy(r.firstLate)},{k:'days',l:'Days late',f:r=>`<span class="pill ${r.days>7?'bad':'warn'}">${r.days}</span>`},
      {k:'nTot',l:'Total Stores',sep:true,f:r=>r.nTot?nf0.format(r.nTot):'–'},{k:'nOrd',l:'Order Stores',f:r=>`${r.nOrd}${r.noOrd?' <span class="pill bad">no order</span>':''}`},{k:'pO',l:'% Ordered Stores',f:r=>prog(r.pO),sort:r=>r.pO},
      {k:'nDel',l:'Deli Stores',sep:true},{k:'pD',l:'% Delivered Stores',f:r=>prog(r.pD),sort:r=>r.pD},
-     {k:'pr',l:'Delivered / due',sep:true,f:r=>prog(r.pr,`${r.done}/${r.due}`),sort:r=>r.pr},{k:'note',l:'Note (Deli / Total stores)',cls:'l'}],out,{groups:[{l:'',n:5},{l:'Stores',n:3,sep:1},{l:'',n:2,sep:1},{l:'',n:2,sep:1}],title:'Inbound late',maxh:720})}</div>`;
+     {k:'pr',l:'Delivered / due',sep:true,f:r=>prog(r.pr,`${r.done}/${r.due}`),sort:r=>r.pr},{k:'note',l:'Deli / Total Stores by Region',cls:'l'}],out,{groups:[{l:'',n:5},{l:'Stores',n:3,sep:1},{l:'',n:2,sep:1},{l:'',n:2,sep:1}],title:'Inbound late',maxh:720})}</div>`;
 }
-function fitInb(){ const L=document.getElementById('inbChCard'), R=document.getElementById('inbAccCard'); if(!L||!R) return; const t=R.querySelector('.tbl'); if(!t) return;
-  t.style.maxHeight='none'; const h=L.getBoundingClientRect().height; const other=R.getBoundingClientRect().height-t.getBoundingClientRect().height; t.style.maxHeight=Math.max(260,h-other)+'px'; }
 function vWarn(){ const ws=wkSet(), mx=wkMax(); const tol=0.5;
   const d1=[], d2=[], sw=[]; ['YP','MP','DN'].forEach(wh=>{ const m=agg(r=>r.sku,r=>r.sku,wh); Object.entries(m).forEach(([c,o])=>{ const s=stockOf(c,wh);
       if(o.wP>0&&o.wD+s<o.wP) d1.push({wh,code:c,name:(SKU[c]||{}).name||'',p:o.wP,d:o.wD,s,sh:o.wP-o.wD-s});
@@ -753,77 +913,60 @@ function vWarn(){ const ws=wkSet(), mx=wkMax(); const tol=0.5;
   const crow=Object.values(cm).map(o=>({...o,cb:o.xb+o.sb,base:o.ob+o.xb,rate:(o.ob+o.xb)>0?(o.xb+o.sb)/(o.ob+o.xb):null,accTxt:[...o.accs].join(', '),sP:(pmS[o.code]||{}).sP||0,cP:(pmS[o.code]||{}).cP||0})).filter(o=>o.cb>0).sort((a,b)=>b.cb-a.cb);
   const cs=cancelStats(ar);
   const skuWh=(id,list,cls,title)=>table(id,[SKC(),{k:'wh',l:'WH',cls:'l'},cN('p','Plan PTD'),cN('o','Order PTD'),{k:'gap',l:'Gap',f:r=>`<span class="pct ${cls}">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.o/r.p),cN('s','Stock')],list,{title,maxh:620});
-  main.innerHTML=kpiRow([['📉','Stock risk',nf0.format(d1.length),`SKU × WH Deli + Stock < Plan (${weekLbl()})`,d1.length?'var(--bad)':''],
-     ['⚠️','Warning Loss',nf0.format(d2.filter(r=>r.flag==='Warning Loss').length),'SKU × WH, PTD',d2.some(r=>r.flag==='Warning Loss')?'var(--warn)':''],
-     ['⬆️','Over plan',nf0.format(d2.length),'SKU × WH Order > Plan (PTD)'],
-     ['⬇️','Account under plan',nf0.format(aw.filter(r=>r.gap<=-tol).length),'account × WH Order < Plan (PTD)'],
-     ['✂️','Cancel / Loss',HAS_CANCEL?fmt(cs.cb):'n/a',HAS_CANCEL?`${pct1(cs.rate)} Order · ${crow.length} SKU`:'cần cập nhật VBA v4',cs.cb?'var(--bad)':''],
-     ['⏳','Waiting',fmt(ar.reduce((t,r)=>t+V(r.wb,r.wa),0)),'Invoice Status = Waiting + Remain']])+`
-   <div class="card mt"><h2><span class="ico">✂️</span>Cancel rate by SKU<span class="hint">sắp xếp theo lượng Loss giảm dần · ${uLbl()} · %Loss = Cancel / Order gốc · Cancel = Loss (Box / Amt) của file nguồn O2I; SAP Cancelled không tính</span></h2>${table('wc',[SKC(),{k:'brand',l:'Brand',cls:'l'},cN('sP','Season Plan',true),cN('cP','PTD Plan'),cN('base','Order',true),cN('cb','Loss'),{k:'rate',l:'%Loss',f:r=>`<span class="pct ${r.rate>=0.1?'lo':(r.rate>=0.03?'hi':'')}">${pct1(r.rate)}</span>`,sort:r=>r.rate},{k:'lines',l:'Dòng',sep:true},{k:'accTxt',l:'Accounts',cls:'wrap'}],crow,{groups:[{l:'',n:2},{l:'Plan',n:2,sep:1},{l:'Order & Loss',n:3,sep:1},{l:'',n:2,sep:1}],title:'Cancel by SKU',maxh:900})}</div>
-   <div class="grid two mt"><div class="card"><h2><span class="ico">📉</span>Stock risk – selected weeks<span class="hint">Deli + Stock &lt; Plan · ${weekLbl()}</span></h2>${table('w1',[{k:'wh',l:'WH',cls:'l'},SKC(),cN('p','Plan'),cN('d','Deli'),cN('s','Stock'),{k:'sh',l:'Shortfall',f:r=>`<b class="pct lo">${fmt(r.sh)}</b>`}],d1,{title:'Stock risk',maxh:620})}</div>
-   <div class="card"><h2><span class="ico">⚠️</span>Warning Loss / Over Plan – PTD<span class="hint">Order &gt; Plan; Warning Loss khi Deli + Stock &lt; Order</span></h2>${table('w2',[{k:'wh',l:'WH',cls:'l'},SKC(),cN('p','Plan'),cN('o','Order'),cN('d','Deli'),cN('s','Stock'),{k:'gap',l:'Gap',f:r=>sgn(r.gap)},{k:'flag',l:'Flag',cls:'l',f:r=>`<span class="pill ${r.flag==='Warning Loss'?'bad':'warn'}">${r.flag}</span>`}],d2,{title:'Warning Loss',maxh:620})}</div></div>
-   <div class="grid two mt"><div class="card"><h2><span class="ico">⬆️</span>SKU / WH over plan – PTD<span class="hint">toàn bộ danh sách</span></h2>${skuWh('w5',sOver,'hi','Top SKU over')}</div>
-   <div class="card"><h2><span class="ico">⬇️</span>SKU / WH under plan – PTD<span class="hint">toàn bộ danh sách</span></h2>${skuWh('w6',sUnder,'lo','Top SKU under')}</div></div>
-   <div class="grid two mt"><div class="card"><h2><span class="ico">🤝</span>Account / WH over plan – PTD</h2>${table('w3',[{k:'acc',l:'Account',cls:'l'},{k:'wh',l:'WH',cls:'l'},{k:'kam',l:'KAM',cls:'l'},cN('p','Plan'),cN('o','Order'),{k:'gap',l:'Gap',f:r=>`<span class="pct hi">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.o/r.p)],over,{title:'Top over'})}</div>
-   <div class="card"><h2><span class="ico">🤝</span>Account / WH under plan – PTD</h2>${table('w4',[{k:'acc',l:'Account',cls:'l'},{k:'wh',l:'WH',cls:'l'},{k:'kam',l:'KAM',cls:'l'},cN('p','Plan'),cN('o','Order'),{k:'gap',l:'Gap',f:r=>`<span class="pct lo">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.o/r.p)],under,{title:'Top under'})}</div></div>`;
+  main.innerHTML=kpiRow([['📉','Stock Risk',nf0.format(d1.length),`SKU × WH · ${weekLbl()}`,d1.length?'var(--bad)':''],
+     ['⚠️','Warning Loss',nf0.format(d2.filter(r=>r.flag==='Warning Loss').length),'SKU × WH · PTD',d2.some(r=>r.flag==='Warning Loss')?'var(--warn)':''],
+     ['⬆️','Over Plan',nf0.format(d2.length),'SKU × WH · PTD'],
+     ['⬇️','Under Plan',nf0.format(aw.filter(r=>r.gap<=-tol).length),'Account × WH · PTD'],
+     ['✂️','Cancel / Loss',fmt(cs.cb),`${pct1(cs.rate)} of Order · ${crow.length} SKUs`,cs.cb?'var(--bad)':''],
+     ['⏳','Pending',fmt(ar.reduce((t,r)=>t+V(r.wb,r.wa),0)),'Waiting + Remain']],6)+`
+   <div class="card mt">${h2('✂️','Cancel / Loss by SKU','Loss từ file O2I. Không gồm SAP Cancelled và Buyer Cancel.')}${table('wc',[SKC(),{k:'brand',l:'Brand',cls:'l'},cN('sP','Season Plan',true),cN('cP','PTD Plan'),cN('base','Order',true),cN('cb','Loss'),{k:'rate',l:'% Loss',f:r=>`<span class="pct ${r.rate>=0.1?'lo':(r.rate>=0.03?'hi':'')}">${pct1(r.rate)}</span>`,sort:r=>r.rate},{k:'lines',l:'Lines',sep:true},{k:'accTxt',l:'Accounts',cls:'wrap'}],crow,{groups:[{l:'',n:2},{l:'Plan',n:2,sep:1},{l:'Order & Loss',n:3,sep:1},{l:'',n:2,sep:1}],title:'Cancel by SKU',maxh:900})}</div>
+   <div class="grid two mt"><div class="card">${h2('📉','Stock Risk','Deli + Stock < Plan của tuần đang chọn.')}${table('w1',[{k:'wh',l:'WH',cls:'l'},SKC(),cN('p','Plan'),cN('d','Deli'),cN('s','Stock'),{k:'sh',l:'Shortfall',f:r=>`<b class="pct lo">${fmt(r.sh)}</b>`}],d1,{title:'Stock risk',maxh:620})}</div>
+   <div class="card">${h2('⚠️','Warning Loss / Over Plan','Warning Loss: Order > Plan và Deli + Stock < Order.')}${table('w2',[{k:'wh',l:'WH',cls:'l'},SKC(),cN('p','Plan'),cN('o','Order'),cN('d','Deli'),cN('s','Stock'),{k:'gap',l:'Gap',f:r=>sgn(r.gap)},{k:'flag',l:'Flag',cls:'l',f:r=>`<span class="pill ${r.flag==='Warning Loss'?'bad':'warn'}">${r.flag}</span>`}],d2,{title:'Warning Loss',maxh:620})}</div></div>
+   <div class="grid two mt"><div class="card">${h2('⬆️','SKU Over Plan')}${skuWh('w5',sOver,'hi','Top SKU over')}</div>
+   <div class="card">${h2('⬇️','SKU Under Plan')}${skuWh('w6',sUnder,'lo','Top SKU under')}</div></div>
+   <div class="grid two mt"><div class="card">${h2('🤝','Account Over Plan')}${table('w3',[{k:'acc',l:'Account',cls:'l'},{k:'wh',l:'WH',cls:'l'},{k:'kam',l:'KAM',cls:'l'},cN('p','Plan'),cN('o','Order'),{k:'gap',l:'Gap',f:r=>`<span class="pct hi">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.o/r.p)],over,{title:'Top over'})}</div>
+   <div class="card">${h2('🤝','Account Under Plan')}${table('w4',[{k:'acc',l:'Account',cls:'l'},{k:'wh',l:'WH',cls:'l'},{k:'kam',l:'KAM',cls:'l'},cN('p','Plan'),cN('o','Order'),{k:'gap',l:'Gap',f:r=>`<span class="pct lo">${sgn(r.gap)}</span>`},cP('po','%Order',r=>r.o/r.p)],under,{title:'Top under'})}</div></div>`;
 }
-const WHC_INFO={WH09:['MP','Nhà máy'],WH33:['MP','Kho MT'],WH10:['YP','Nhà máy'],WH34:['YP','Kho MT'],WH15:['DN','Kho MT']};
-const COMM=new Set(['WH15','WH33','WH34']);
-const PROD_DAYS=11; // today -> +10
-function vStock(){ const sv=r=>st.unit==='Box'?r.q:r.a/1e6;
-  const rows=SW.filter(r=>brOk(r.sku)&&skuQ(r.sku)&&(st.wh==='MT Total'||r.wh===(st.wh.startsWith('DN')?'DN':st.wh)));
-  const codes=[...new Set(SW.map(r=>r.code))].sort((a,b)=>(['MP','YP','DN'].indexOf((WHC_INFO[a]||[''])[0])-['MP','YP','DN'].indexOf((WHC_INFO[b]||[''])[0]))||a.localeCompare(b));
-  const tot=rows.reduce((s,r)=>s+sv(r),0), com=rows.filter(r=>COMM.has(r.code)).reduce((s,r)=>s+sv(r),0);
-  const m=agg(r=>r.sku,r=>r.sku); const scope=planScope();
-  const whsP=prodWh(); const twS=TODAY, twE=TW_END, nwS=NW?NW.start:null, nwE=NW?addDay(NW.start,6):null;
-  const bySku={}; rows.forEach(r=>{ const o=bySku[r.sku]=bySku[r.sku]||{code:r.sku,brand:brandOf(r.sku),name:(SKU[r.sku]||{}).name||'',t:0,MP:0,YP:0,DN:0}; const v=sv(r); o[r.wh]+=v; o.t+=v; });
-  SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)&&!bySku[c]&&(scope.has(c)||PROD.some(p=>p.sku===c))).forEach(c=>bySku[c]={code:c,brand:brandOf(c),name:SKU[c].name,t:0,MP:0,YP:0,DN:0});
-  let remT=0;
-  const srows=Object.values(bySku).map(o=>{ const g=m[o.code]||ZERO; const pr=w=>({r:whsP.includes(w)?VB(prodSum(o.code,[w],twS,twE),o.code):0,n:whsP.includes(w)&&NW?VB(prodSum(o.code,[w],nwS,nwE),o.code):0});
-    const a=pr('MP'), b=pr('YP'); const rem=a.r+b.r, nxt=a.n+b.n; const need=g.cP-g.cD, sup=o.t+rem+nxt, sp=need>0?sup/need:null; remT+=Math.max(0,g.sP-g.aD);
-    let stt=''; if(g.cP>0){ if(need<=0) stt='ok|Đã giao đủ PTD'; else if(sp>=1) stt='ok|Đủ hàng'; else if(sp>=0.8) stt='warn|Sát · thiếu '+fmt(need-sup); else stt='bad|Thiếu '+fmt(need-sup); } else stt='mute|Không có Plan PTD';
-    return {...o,rMP:a.r,rYP:b.r,rT:rem,nMP:a.n,nYP:b.n,nT:nxt,need,sp,stt}; })
-    .sort((a,b)=>((BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99))||SKU_ORDER.indexOf(a.code)-SKU_ORDER.indexOf(b.code));
-  const bm={}; srows.forEach(o=>{ const b=bm[o.brand]=bm[o.brand]||{brand:o.brand,MP:0,YP:0,DN:0,t:0,n:0}; ['MP','YP','DN','t'].forEach(k=>b[k]+=o[k]); b.n++; });
-  const brows=Object.values(bm).sort((a,b)=>(BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99)); const mxB=Math.max(1,...brows.flatMap(b=>[b.MP,b.YP,b.DN]));
-  const heat=(v)=>{ const a=Math.min(.55,v/mxB*.55+(v>0?.06:0)); return `<span style="display:block;margin:-5px -7px;padding:5px 7px;background:rgba(42,120,214,${a.toFixed(3)})">${fmt(v)}</span>`; };
-  const btot={brand:'G.Total',MP:0,YP:0,DN:0,t:0,_cls:'tot',_fixed:true,_top:true}; brows.forEach(b=>['MP','YP','DN','t'].forEach(k=>btot[k]+=b[k]));
-  const cm={}; rows.forEach(r=>{ const o=cm[r.code]=cm[r.code]||{code:r.code,wh:r.wh,type:(WHC_INFO[r.code]||['',''])[1]||(COMM.has(r.code)?'Kho MT':''),q:0,n:0}; o.q+=sv(r); if(r.q>0) o.n++; });
-  const crow=codes.filter(c=>cm[c]).map(c=>({...cm[c],sh:tot?cm[c].q/tot:null,_cls:COMM.has(c)?'com':''}));
-  // ---- production tables ----
-  const days=[...Array(PROD_DAYS)].map((_,i)=>addDay(TODAY,i)); const dW=days.map(d=>weekOfDate(d));
-  const wgr=[]; days.forEach((d,i)=>{ const w=dW[i]?dW[i].w:'—'; if(wgr.length&&wgr[wgr.length-1].w===w) wgr[wgr.length-1].n++; else wgr.push({w,n:1}); });
-  const stockWh=(c,w)=>SW.filter(r=>r.sku===c&&r.wh===w).reduce((s,r)=>s+sv(r),0);
-  const pskus=[]; ['MP','YP'].filter(w=>whsP.includes(w)).forEach(w=>{ const set=new Set(PROD.filter(p=>p.wh===w).map(p=>p.sku)); SKU_ORDER.filter(c=>set.has(c)&&brOk(c)&&skuQ(c)).sort((a,b)=>((BR_IDX[brandOf(a)]??99)-(BR_IDX[brandOf(b)]??99))||SKU_ORDER.indexOf(a)-SKU_ORDER.indexOf(b)).forEach(c=>pskus.push({w,c})); });
-  const open=!!st.open.shift; const t3=[], t4=[];
-  pskus.forEach(({w,c})=>{ const base={wh:w,brand:brandOf(c),code:c,name:(SKU[c]||{}).name||c,stk:stockWh(c,w)};
-    const cell=(d,sh,f)=>{ const x=(PMAP[c+'|'+w+'|'+d]||{})[sh]; return x?f(x):null; };
-    ['T','D','N'].forEach(sh=>{ if(sh!=='T'&&!open) return; const r={...base,_cls:'sh'+sh,shift:{T:'Total',D:'Day',N:'Night'}[sh],first:sh==='T'}; days.forEach((d,i)=>r['d'+i]=cell(d,sh,x=>VB(x.p,c))); t3.push(r); });
-    [['Plan',x=>VB(x.p,c)],['Actual',x=>VB(x.a,c)],['Gap',x=>VB(x.a-x.p,c)]].forEach(([lab,f],j)=>{ const r={...base,_cls:j===0?'shT':'shD',shift:lab,first:j===0}; days.forEach((d,i)=>{ const v=cell(d,'T',f); r['d'+i]=(lab!=='Plan'&&d>TODAY)?null:v; }); t4.push(r); }); });
-  const dayCols=(gap)=>days.map((d,i)=>({k:'d'+i,l:dmy(d),sep:i===0||(dW[i]&&dW[i-1]&&dW[i].i!==dW[i-1].i),f:r=>{ const v=r['d'+i]; if(v==null) return '<span class="muted">–</span>'; if(gap&&r.shift==='Gap') return `<span class="pct ${v<0?'lo':(v>0?'ok':'')}">${sgn(v)}</span>`; return fmt(v); },sort:r=>r['d'+i]||0}));
-  const fixC=[{k:'wh',l:'WH',cls:'l',f:r=>r.first?`<b>${r.wh}</b>`:''},{k:'brand',l:'Brand',cls:'l',f:r=>r.first?esc(r.brand):''},{k:'code',l:'Item name / code',cls:'sk',f:r=>r.first?skuCell(r.code,r.name):''},{k:'stk',l:'Current Stock',f:r=>r.first?fmt(r.stk):''},{k:'shift',l:'',cls:'l',f:r=>`<span class="${r.first?'':'muted'}">${r.shift}</span>`}];
-  const noFut=!PROD.some(p=>p.d>=TODAY&&p.p>0);
-  const sttPill2=s=>{ const [c,t]=s.split('|'); return `<span class="pill ${c}">${t}</span>`; };
-  main.innerHTML=kpiRow([['🏭','Tổng tồn SKU Tết',fmt(tot),`${uLbl()} · ${srows.filter(r=>r.t>0).length} SKU có tồn`],['🚚','Kho MT',fmt(com),`WH15 · WH33 · WH34 = ${pct(tot?com/tot:null)}`],
-     ['🏗️','Kho nhà máy',fmt(tot-com),`WH09 · WH10 = ${pct(tot?(tot-com)/tot:null)}`],['⚙️',`SX còn lại ${TW?TW.w:''}`,fmt(srows.reduce((s,r)=>s+r.rT,0)),`từ ${dmy(TODAY)} → ${dmy(TW_END)}`],
-     ['📅',`SX ${NW?NW.w:'tuần sau'}`,fmt(srows.reduce((s,r)=>s+r.nT,0)),NW?`${dmy(NW.start)} → ${dmy(addDay(NW.start,6))}`:'–'],['🎯','Plan còn lại',fmt(remT),'Plan cả kỳ − Deli lũy kế']])+`
-   ${geoActive()||st.kam!=='All'||st.acc!=='All'||st.ch!=='All'?'<div class="geo-note mt">ℹ️ Tồn kho và sản xuất không chia theo KAM / Account / Channel / Tỉnh / Office – các bộ lọc này chỉ ảnh hưởng phần nhu cầu (Plan).</div>':''}
-   ${noFut?`<div class="geo-note mt">ℹ️ Sheet Production hiện chỉ có dữ liệu đến ${dmy(PROD.reduce((m,p)=>p.d>m?p.d:m,''))}. Các cột sản xuất từ hôm nay trở đi đang để trống – dán kế hoạch các ngày tới vào sheet Production rồi bấm Update để web tự nhận.</div>`:''}
-   <div class="grid tw mt"><div class="card"><h2><span class="ico">🧱</span>Stock by Brand × WH<span class="hint">${uLbl()} · màu đậm = tồn nhiều</span></h2>
-     ${table('stb',[{k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99},{k:'MP',l:'MP',f:r=>r._cls?fmt(r.MP):heat(r.MP)},{k:'DN',l:'DN',f:r=>r._cls?fmt(r.DN):heat(r.DN)},{k:'YP',l:'YP',f:r=>r._cls?fmt(r.YP):heat(r.YP)},cN('t','Total',true)],[btot,...brows],{title:'Stock by brand x WH'})}</div>
-    <div class="card"><h2><span class="ico">🏬</span>Stock by warehouse<span class="hint">mapping Setting cột V (WH) → AD (WH2) · nền xanh = Kho MT</span></h2>
-     ${table('stw',[{k:'code',l:'Mã kho',cls:'l',f:r=>`<b>${esc(r.code)}</b>`},{k:'wh',l:'Kho',cls:'l'},{k:'type',l:'Loại',cls:'l',f:r=>`<span class="pill ${COMM.has(r.code)?'ok':'mute'}">${esc(r.type||'–')}</span>`},cN('q','Tồn'),{k:'sh',l:'Tỷ trọng',f:r=>prog(r.sh,pct(r.sh)),sort:r=>r.sh},{k:'n',l:'SKU có tồn'}],crow,{title:'Stock by warehouse'})}
-     <div class="foot">MP = WH09 (nhà máy) + WH33 · YP = WH10 (nhà máy) + WH34 · DN = WH15.</div></div></div>
-   <div class="card mt"><h2><span class="ico">📦</span>Stock by SKU<span class="hint">${uLbl()} · Fulfillment = (Stock + SX còn lại tuần này + SX tuần sau) / (Plan PTD − Deli PTD) · ≥100% Đủ · 80–100% Sát · &lt;80% Thiếu</span></h2>
-   ${table('sts',[{k:'brand',l:'Brand',cls:'l',sort:r=>BR_IDX[r.brand]??99},SKC(),cN('MP','MP',true),cN('YP','YP'),cN('DN','DN'),cN('t','Total'),
-     cN('rMP','MP',true),cN('rYP','YP'),cN('rT','Total'),cN('nMP','MP',true),cN('nYP','YP'),cN('nT','Total'),
-     cN('need','Nhu cầu PTD còn thiếu',true),{k:'sp',l:'Supply %',f:r=>r.sp==null?'<span class="muted">–</span>':`<span class="pct ${r.sp>=1?'ok':(r.sp>=0.8?'hi':'lo')}">${pct(r.sp)}</span>`,sort:r=>r.sp==null?9e9:r.sp},{k:'stt',l:'Fulfillment / Coverage Status',cls:'l',f:r=>sttPill2(r.stt),sort:r=>r.sp==null?9e9:r.sp}],
-     srows,{groups:[{l:'',n:2},{l:'Current Stock',n:4,sep:1},{l:`Rem. This Week Prod. (${dmy(TODAY)}→${dmy(TW_END)})`,n:3,sep:1},{l:`Next Week Prod. ${NW?'('+NW.w+')':''}`,n:3,sep:1},{l:'Fulfillment',n:3,sep:1}],title:'Stock by SKU',maxh:720})}</div>
-   <div class="card mt"><h2><span class="ico">🗓️</span>Production Schedule by SKU by Day<span class="hint">kế hoạch sản xuất (cột Plan) ${dmy(TODAY)} → ${dmy(days[days.length-1])} · ${uLbl()}</span> <button class="tbtn" id="shBtn" style="padding:3px 10px;font-size:12px">${open?'▾ Ẩn ca Day / Night':'▸ Hiện ca Day / Night'}</button></h2>
-   ${table('prs',[...fixC,...dayCols(false)],t3.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Production schedule',maxh:720,freeze:5})}</div>
-   <div class="card mt"><h2><span class="ico">📈</span>Actual Production Tracking by Day<span class="hint">dòng Total · Plan / Actual (cột Result) / Gap = Actual − Plan · ngày tương lai chỉ có Plan</span></h2>
-   ${table('pra',[...fixC,...dayCols(true)],t4.map(r=>({...r,_fixed:true})),{groups:[{l:'',n:5},...wgr.map((g,i)=>({l:g.w,n:g.n,sep:1}))],title:'Actual production',maxh:720,freeze:5})}</div>`;
-  const b=document.getElementById('shBtn'); if(b) b.onclick=()=>{ st.open.shift=!st.open.shift; render(); };
+function stockAgg(list){ const z={t:0,ag:0,ho:0,rs:0,wt:0,pk:0,rm:0,it:0,av:0,pos:0,neg:0,oos:0,low:0}; list.forEach(o=>{ SDK.forEach(k=>z[k]+=sU(o[k],o.sku)); const a=sU(o.av,o.sku); z.av+=a; if(o.av>0) z.pos+=a; else z.neg+=a; const s=stockStatus(o); if(s==='OOS') z.oos++; else if(s==='Low') z.low++; }); return z; }
+const stockStatus=o=>(o.av<-0.0005||(Math.abs(o.av)<=0.0005&&o.rm>0))?'OOS':(o.av-o.rm<-0.0005?'Low':'');
+const stPill=s=>s?`<span class="pill ${s==='OOS'?'bad':'warn'}">${s}</span>`:'';
+function vStock(){ if(!HAS_SD){ main.innerHTML='<div class="err"><h2>Available Stock is not in the data file yet</h2><p>Open <b>Tet_2027_Tracking.xlsm</b> (macro v9) and click <b>Update Data</b>.</p></div>'; return; }
+  const whs=whList(), rowsW=Object.values(SD).filter(o=>whs.includes(o.wh)&&brOk(o.sku)&&skuQ(o.sku)&&SKU[o.sku]); const T=stockAgg(rowsW);
+  // ---- by warehouse ----
+  const wr=[]; whs.forEach(w=>{ const L=rowsW.filter(o=>o.wh===w), z=stockAgg(L); wr.push({...z,w,_fixed:true}); if(st.open.whc){ const codes=[...new Set(SDW.filter(r=>r.wh===w).map(r=>r.code))].sort(); codes.forEach(c=>{ const y={}; SDK.forEach(k=>y[k]=0); SDW.filter(r=>r.code===c&&brOk(r.sku)&&skuQ(r.sku)).forEach(r=>SDK.forEach(k=>y[k]+=sU(r[k],r.sku))); wr.push({...y,w:c,sub:true,pos:null,neg:null,_cls:'sub',_fixed:true}); }); } });
+  wr.push({...T,w:'TOTAL',_cls:'tot',_fixed:true});
+  const neg=k=>({f:r=>r[k]?`<span class="pct lo">${fmt(r[k])}</span>`:'–'});
+  const whT=table('stw',[{k:'w',l:'WH',cls:'l',f:r=>r.sub?esc(r.w):`<b>${r.w}</b>`},cN('t','Total',true),cN('ag','− Aging',true),cN('ho','− Hold'),cN('rs','− Reserved'),cN('wt','− Waiting',true),cN('rm','Remain'),{...cN('pos','= Available',true),cls:'av'},{k:'neg',l:'Short',...neg('neg')},cN('it','In-transit',true),{k:'oos',l:'OOS',f:r=>r.sub?'':(r.oos||'–')},{k:'low',l:'Low',f:r=>r.sub?'':(r.low||'–')}],wr,
+    {groups:[{l:'',n:1},{l:'Stock',n:1,sep:1,c:'st'},{l:'Not Ready (−)',n:3,sep:1,c:'nr'},{l:'Pending Orders',n:2,sep:1,c:'pd'},{l:'Result',n:2,sep:1,c:'rs'},{l:'Moving',n:1,sep:1,c:'ot'},{l:'SKU × WH',n:2,c:'ot'}],title:'Stock by Warehouse',full:true});
+  // ---- bridge ----
+  const br=whs.map(w=>{ const z=stockAgg(rowsW.filter(o=>o.wh===w)); return `<div class="one"><h3>${w}</h3>${bridge([{l:'Total',v:z.t,c:'#1f3a5f',total:1},{l:'Aging/Hold',v:-(z.ag+z.ho),c:'#d98a98'},{l:'Reserved',v:-z.rs,c:'#b4485a'},{l:'Waiting',v:-z.wt,c:'#e08a2e'},{l:'Short',v:-z.neg,c:'#e0483d'},{l:'Available',v:z.pos,c:'#0f766e',total:1}],w+' stock bridge')}</div>`; }).join('');
+  // ---- short list ----
+  const mvOf=(sku,w)=>MOVE.filter(m=>m.sku===sku&&m.wh===w).sort((a,b)=>a.eta<b.eta?-1:1);
+  const sl=rowsW.filter(o=>o.av<0).map(o=>{ const mv=mvOf(o.sku,o.wh); const ot=['YP','DN','MP'].filter(w=>w!==o.wh).map(w=>[w,(SD[w+'|'+o.sku]||{av:0}).av]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]); return {wh:o.wh,code:o.sku,name:SKU[o.sku].name,av:sU(o.av,o.sku),it:sU(o.it,o.sku),eta:mv.length?mv[0].eta:'',net:sU(o.av+o.it,o.sku),ot:ot.map(x=>`${x[0]} ${fmt(sU(x[1],o.sku))}`).join(' · ')}; }).sort((a,b)=>a.av-b.av).slice(0,10);
+  const slT=table('short',[{k:'wh',l:'WH',cls:'l',f:r=>`<b>${r.wh}</b>`},SKC(),{k:'av',l:'Available',f:r=>negCell(r.av)},cN('it','In-transit'),{k:'eta',l:'ETA',cls:'l',f:r=>r.eta?dmy(r.eta):'–'},{k:'net',l:'After Transit',f:r=>negCell(r.net)},{k:'ot',l:'Available at Other WH',cls:'l',f:r=>r.ot||'<span class="muted">–</span>'}],sl,{title:'Short List',full:true,freeze:0});
+  // ---- by brand ----
+  const bm={}; rowsW.forEach(o=>{ const b=brandOf(o.sku), x=bm[b]=bm[b]||{brand:b,YP:0,DN:0,MP:0,pos:0,neg:0}; const a=sU(o.av,o.sku); if(a>0){ x[o.wh]+=a; x.pos+=a; } else x.neg+=a; });
+  const bl=Object.values(bm).sort((a,b)=>(BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99)); const mxB=Math.max(1,...bl.flatMap(b=>[b.YP,b.DN,b.MP]));
+  const bt={brand:'TOTAL',YP:0,DN:0,MP:0,pos:0,neg:0,_cls:'tot',_fixed:true,_top:true}; bl.forEach(b=>['YP','DN','MP','pos','neg'].forEach(k=>bt[k]+=b[k]));
+  const heat=v=>`<span style="background:rgba(15,118,110,${Math.min(.45,v/mxB*.42+(v>0?.05:0)).toFixed(3)})">${fmt(v)}</span>`;
+  const bT=table('stb',[BR_COL,...whs.map((w,i)=>({k:w,l:w,cls:'num ht',sep:i===0,f:r=>r._cls?`<span>${fmt(r[w])}</span>`:heat(r[w])})),{...cN('pos','Available',true),cls:'av'},{k:'neg',l:'Short',...neg('neg')}],[bt,...bl],{title:'Available by Brand',full:true});
+  // ---- by SKU ----
+  const sm={}; rowsW.forEach(o=>{ const x=sm[o.sku]=sm[o.sku]||{code:o.sku,name:SKU[o.sku].name,brand:brandOf(o.sku),t:0,nr:0,rs:0,wt:0,rm:0,it:0,av:0,YP:null,DN:null,MP:null,ss:[]}; const u=k=>sU(o[k],o.sku); x.t+=u('t'); x.nr+=u('ag')+u('ho'); x.rs+=u('rs'); x.wt+=u('wt'); x.rm+=u('rm'); x.it+=u('it'); x.av+=u('av'); x[o.wh]=u('av'); const s=stockStatus(o); if(s) x.ss.push([s,o.wh]); });
+  const sr=Object.values(sm).sort((a,b)=>((BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99))||SKU_ORDER.indexOf(a.code)-SKU_ORDER.indexOf(b.code));
+  const stTot={code:'',brand:'',name:'',t:T.t,nr:T.ag+T.ho,rs:T.rs,wt:T.wt,rm:T.rm,it:T.it,av:T.pos,YP:null,DN:null,MP:null,ss:[],_cls:'tot',_fixed:true,_top:true}; whs.forEach(w=>stTot[w]=stockAgg(rowsW.filter(o=>o.wh===w)).pos);
+  const stCell=r=>{ const g={}; r.ss.forEach(x=>(g[x[0]]=g[x[0]]||[]).push(x[1])); return ['OOS','Low'].filter(k=>g[k]).map(k=>`<span class="pill ${k==='OOS'?'bad':'warn'}">${k} ${whs.filter(w=>g[k].includes(w)).join(' ')}</span>`).join(''); };
+  const multi=whs.length>1;
+  const sT=table('sts',[BR_COL,SKC(),cN('t','Total',true),cN('nr','− Aging / Hold',true),cN('rs','− Reserved'),cN('wt','− Waiting',true),cN('rm','Remain'),AV_COL('= Available',true),...(multi?whs.map(w=>({k:w,l:w,f:r=>r[w]==null?'<span class="muted">–</span>':negCell(r[w]),sort:r=>r[w]==null?-9e9:r[w]})):[]),cN('it','In-transit',true),{k:'ss',l:'Status',cls:'l',f:stCell,sort:r=>r.ss.map(x=>x.join('')).sort().join()}],[stTot,...sr],
+    {groups:[{l:'',n:2},{l:'Stock',n:1,sep:1,c:'st'},{l:'Not Ready (−)',n:2,sep:1,c:'nr'},{l:'Pending Orders',n:2,sep:1,c:'pd'},{l:'Result',n:1+(multi?whs.length:0),sep:1,c:'rs'},{l:'Moving',n:1,sep:1,c:'ot'},{l:'',n:1,c:'ot'}],title:'Stock by SKU',maxh:760});
+  const stamp=D.stockSrc?`<span class="stamp">${esc((D.stockSrc.match(/\((.*)\)/)||[0,D.stockSrc])[1])} · W3119</span>`:'';
+  main.innerHTML=kpiRow([['🏭','Total Stock',fmt(T.t),`${sr.filter(r=>r.t>0).length} SKUs in stock`],['✅','Available',fmt(T.pos),`${pct(T.t?T.pos/T.t:null)} of Total`,'#0f766e'],['🔻','Short',fmt(T.neg),`${T.oos} SKU × WH OOS`,T.neg<0?'var(--bad)':''],
+     ['📦','Waiting',fmt(T.wt),'Scheduled orders'],['🕒','Remain',fmt(T.rm),'Unscheduled orders'],['🚚','In-transit',fmt(T.it),`${nf0.format(MOVE.filter(m=>whs.includes(m.wh)&&brOk(m.sku)&&skuQ(m.sku)).length)} lines`]],6)+`
+   ${geoActive()||st.kam!=='All'||st.acc!=='All'||st.ch!=='All'||st.sg!=='All'?'<div class="geo-note mt">Stock is not split by KAM, Account, Channel, Sales Group, Province or Office.</div>':''}
+   <div class="card mt">${h2('🏬','Stock by Warehouse','Available = Total − Aging − Hold − Reserved − Waiting, theo Daily Stock Report. Waiting và Remain gồm mọi kênh bán (All channels). Reserved: Giftset, ECOM, Rework. Dòng tổng Available chỉ cộng SKU × WH dương, phần âm nằm ở Short. In-transit chưa cộng vào Available.',`<button class="lnk" data-x="whc">${st.open.whc?'▾ Hide':'▸ Show'} WH codes</button>${stamp}`)}${whT}</div>
+   <div class="card mt">${h2('🌉','Stock Bridge','Từ Total trừ dần ra Available. Short = phần đơn Waiting vượt tồn, cộng lại để ra Available.')}<div class="wf"${whs.length===1?' style="grid-template-columns:minmax(0,520px)"':''}>${br}</div></div>
+   <div class="grid tw mt" style="align-items:start"><div class="card">${h2('🔻','Short List · Top 10','SKU × WH thiếu nhiều nhất. After Transit = Available + In-transit.')}${slT}</div><div class="card">${h2('🏷️','Available by Brand')}${bT}</div></div>
+   <div class="card mt">${h2('📦','Stock by SKU','OOS: Available < 0, hoặc = 0 mà còn Remain. Low: Available − Remain < 0. Từng SKU hiện số net của các kho.')}${sT}</div>`;
+  main.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ st.open[b.dataset.x]=!st.open[b.dataset.x]; render(); });
 }
 // ================= CONTROLS =================
 function fill(el,opts,cur){ el.innerHTML=opts.map(o=>{ const v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return `<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`; }).join(''); }
@@ -836,27 +979,27 @@ function syncControls(){
   const offs=OFFICES.filter(o=>st.sg==='All'||STORES.some(s=>s.office===o&&s.sg===st.sg)); if(st.office!=='All'&&!offs.includes(st.office)) st.office='All';
   const provs=PROVS.filter(p=>(st.sg==='All'&&st.office==='All')||STORES.some(s=>s.prov===p&&(st.sg==='All'||s.sg===st.sg)&&(st.office==='All'||s.office===st.office))); if(st.prov!=='All'&&!provs.includes(st.prov)) st.prov='All';
   fill($('#fOff'),['All',...offs],st.office); fill($('#fProv'),['All',...provs],st.prov);
-  fill($('#fStatus'),['All','Over Plan','Under Plan','Warning Loss','Low Stock','Late Inbound'],st.status);
   $('#wkBtn').textContent='▦ '+weekLbl()+(st.weeks.length>1?` (${st.weeks.length})`:'');
   $('#wkPop').innerHTML=`<div class="grid5">${W.map(w=>`<label><input type="checkbox" value="${w.i}" ${st.weeks.includes(w.i)?'checked':''}>${w.w} <span class="muted">${dmy(w.start)}</span></label>`).join('')}</div>
     <div class="acts"><button data-a="cur">Current week</button><button data-a="ptd">W44 → current</button><button data-a="all">All weeks</button><button data-a="close">Done</button></div>`;
   document.querySelectorAll('#fUnit button').forEach(b=>b.classList.toggle('on',b.dataset.u===st.unit));
   document.querySelectorAll('#tabs button').forEach(b=>{ const on=b.dataset.t===st.tab; b.classList.toggle('on',on); b.setAttribute('aria-current',on?'page':'false'); });
-  document.querySelectorAll('#filters .f[data-f]').forEach(f=>{ const k=f.dataset.f; const on=k==='weeks'?!(st.weeks.length===1&&st.weeks[0]===CUR):(k==='q'?st.q.trim()!=='':st[k]!==DEF[k]); f.classList.toggle('on',on); });
+  document.querySelectorAll('#filters .f[data-f],.sbox[data-f]').forEach(f=>{ const k=f.dataset.f; const on=k==='weeks'?!(st.weeks.length===1&&st.weeks[0]===CUR):(k==='q'?st.q.trim()!=='':st[k]!==DEF[k]); f.classList.toggle('on',on); });
   const t=geoActive()?null:totals('MT Total'); const p=t?paceOf(t):null, d=t?doneOf(t):null; const c=paceCls(d,p);
-  $('#subl').innerHTML=`<span class="pace-chip" title="Pacing = Plan W44 → ${W[CUR-1].w} / Plan cả kỳ (26/10/2026 → 07/02/2027), theo bộ lọc hiện tại">⏱ Pacing ${W[CUR-1].w}: <b>${pct1(p)}</b></span>`+
+  $('#subl').innerHTML=`<span class="pace-chip" title="Pacing = Plan W44 → ${W[CUR-1].w} / Season Plan">⏱ Pacing ${W[CUR-1].w}: <b>${pct1(p)}</b></span>`+
     (d!=null?`<span class="gp ${c}" style="border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:650">Deli ${pct1(d)} · ${(d-p)>=0?'+':''}${((d-p)*100).toFixed(1)}pt</span>`:'')+
-    `<span class="dot">•</span><span>Data <b>${dmy(DATA_DATE)}/${DATA_DATE.slice(0,4)}</b></span><span class="dot">•</span><span>Updated <b>${esc(D.updated)}</b></span><span class="dot">•</span><span>Tuần hiện tại <b>${W[CUR-1].w}</b> · Tết ${W[CUR-1].tet}</span>`;
+    `<span class="dot">•</span><span>Data <b>${dmy(DATA_DATE)}/${DATA_DATE.slice(0,4)}</b></span><span class="dot">•</span><span>Updated <b>${esc(D.updated)}</b></span><span class="dot">•</span><span>Week <b>${W[CUR-1].w}</b> · Tết ${W[CUR-1].tet}</span>`;
 }
 function placeFilters(){ $('#filters').style.top=document.querySelector('.topbar').offsetHeight+'px'; }
-function render(){ TABLES.length=0; binders.length=0; INB_CACHE=null; prepQ(); syncControls(); save();
+function bindInfo(){ main.querySelectorAll('.inf').forEach(n=>{ const sh=e=>{ const b=n.getBoundingClientRect(); tip.classList.add('txt'); showTip({clientX:b.left,clientY:b.bottom-6},esc(n.dataset.tip)); }; const hd=()=>{ hideTip(); tip.classList.remove('txt'); }; n.onmouseenter=sh; n.onfocus=sh; n.onmouseleave=hd; n.onblur=hd; }); }
+function render(){ hideTip(); tip.classList.remove('txt'); TABLES.length=0; binders.length=0; INB_CACHE=null; prepQ(); syncControls(); save();
   try{ ({overview:vOverview,sku:vSku,store:vStore,acc:vAcc,yag:vYag,inb:vInb,warn:vWarn,stock:vStock}[st.tab]||vOverview)();
-    if(geoActive()&&!['store','stock'].includes(st.tab)) main.insertAdjacentHTML('afterbegin',`<div class="geo-note">📍 Đang lọc ${geoTxt()}: Plan không có theo Account 2/Tỉnh/Office nên các cột Plan, %, thanh tiến độ hiển thị “–”; Order/Deli/Cancel/Waiting đã được lọc.</div>`);
+    if(geoActive()&&!['store','stock'].includes(st.tab)) main.insertAdjacentHTML('afterbegin',`<div class="geo-note">📍 ${geoTxt()} · Plan is not available at this level.</div>`);
   }catch(e){ main.innerHTML=`<div class="err"><h2>Something went wrong</h2><pre>${esc(e.stack||e)}</pre></div>`; console.error(e); }
-  binders.forEach(f=>f()); bindSort(); placeFilters(); if(st.tab==='inb') fitInb(); applyFreeze(); }
+  binders.forEach(f=>f()); bindSort(); bindPagers(); bindInfo(); placeFilters(); applyFreeze(); }
 const on=(id,ev,fn)=>$(id).addEventListener(ev,fn);
-[['#fKam','kam'],['#fCh','ch'],['#fAcc','acc'],['#fA2','a2'],['#fSg','sg'],['#fOff','office'],['#fProv','prov'],['#fWh','wh'],['#fBrand','brand'],['#fStatus','status']].forEach(([id,k])=>on(id,'change',e=>{ st[k]=e.target.value; st.dz=null; render(); }));
-let qt; on('#fQ','input',e=>{ clearTimeout(qt); qt=setTimeout(()=>{st.q=e.target.value;render();},250); });
+[['#fKam','kam'],['#fCh','ch'],['#fAcc','acc'],['#fA2','a2'],['#fSg','sg'],['#fOff','office'],['#fProv','prov'],['#fWh','wh'],['#fBrand','brand']].forEach(([id,k])=>on(id,'change',e=>{ st[k]=e.target.value; st.dz=null; st.page={}; render(); }));
+let qt; on('#fQ','input',e=>{ clearTimeout(qt); qt=setTimeout(()=>{st.q=e.target.value;st.page={};render();},250); });
 document.querySelectorAll('#fUnit button').forEach(b=>b.onclick=()=>{st.unit=b.dataset.u;render();});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;render();window.scrollTo(0,0);});
 on('#wkBtn','click',e=>{ const p=$('#wkPop'); p.style.display=p.style.display==='block'?'none':'block'; e.stopPropagation(); });
@@ -865,14 +1008,14 @@ on('#wkPop','click',e=>{ e.stopPropagation(); const a=e.target.dataset&&e.target
   else if(e.target.type==='checkbox'){ const v=+e.target.value; st.weeks=e.target.checked?[...new Set([...st.weeks,v])]:st.weeks.filter(x=>x!==v); if(!st.weeks.length) st.weeks=[v]; }
   else return; render(); $('#wkPop').style.display='block'; });
 document.addEventListener('click',()=>{ $('#wkPop').style.display='none'; });
-on('#resetBtn','click',()=>{ Object.assign(st,DEF,{weeks:[CUR],sort:{},dz:null}); $('#fQ').value=''; render(); });
+on('#resetBtn','click',()=>{ Object.assign(st,DEF,{weeks:[CUR],sort:{},page:{},dz:null}); $('#fQ').value=''; render(); });
 on('#themeBtn','click',()=>{ const r=document.documentElement; r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'; });
-const strip=h=>String(h==null?'':h).replace(/<div[^>]*>/g,' · ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+const strip=h=>String(h==null?'':h).replace(/<div[^>]*>/g,' · ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/[▲▼]/g,'').replace(/\s+/g,' ').trim();
 function cellVal(c,r){ const raw=r[c.k]; if(typeof raw==='number'&&!c.f) return raw; if(c.k==='pace'){ const d=doneOf(r), p=paceOf(r); return d==null?'':`${pct1(d)} (pacing ${pct1(p)}, ${((d-p)*100).toFixed(1)}pt)`; } const t=strip(c.f?c.f(r):raw); const n=Number(t.replace(/,/g,'')); return (t!==''&&!isNaN(n)&&!/%$/.test(t))?n:t; }
 function tablesAOA(t){ return [t.cols.map(c=>c.l)].concat(t.rows.map(r=>t.cols.map(c=>cellVal(c,r)))); }
 function fname(ext){ return `Tet2027_${st.tab}_${st.kam==='All'?'All':st.kam.replace(/\s+/g,'_')}_${weekLbl().replace(/[ ,]+/g,'_')}.${ext}`; }
 on('#csvBtn','click',()=>{ if(!TABLES.length) return;
-  const info=[['Tết 2027 MT Portal'],['Tab',st.tab],['Data date',DATA_DATE],['KAM',st.kam],['Channel',st.ch],['Account',st.acc],['Sales Group',st.sg],['Office',st.office],['Province',st.prov],['Warehouse',st.wh],['Brand',st.brand],['Status',st.status],['Weeks',weekLbl()],['Search',st.q],['Unit',uLbl()]];
+  const info=[['Tết 2027 MT Tracking'],['Tab',st.tab],['Data date',DATA_DATE],['KAM',st.kam],['Channel',st.ch],['Account',st.acc],['Sales Group',st.sg],['Office',st.office],['Province',st.prov],['Warehouse',st.wh],['Brand',st.brand],['Weeks',weekLbl()],['Search',st.q],['Unit',uLbl()]];
   const blocks=[info]; TABLES.forEach(t=>{ blocks.push([[],['## '+t.title]]); blocks.push(tablesAOA(t)); });
   const csv='﻿'+blocks.flat().map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=fname('csv'); a.click(); });
