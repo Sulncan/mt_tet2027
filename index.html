@@ -253,6 +253,53 @@ td .neg{display:inline-block;margin:-2px -5px;padding:2px 7px;border-radius:6px;
 .f{min-width:84px} .f select{max-width:146px} .wkbtn{min-width:118px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .reset{color:var(--fest)}
 main.wrap{padding-top:16px;padding-bottom:48px}
 @media (max-width:1480px){.f select{max-width:122px}.f{min-width:70px}.fr{gap:7px}.wkbtn{min-width:96px}}
+/* ===== v7: filter toggle, DN compare, mobile ===== */
+.filters.hide{border-bottom:0;box-shadow:none} .filters.hide .fr{display:none}
+#fltBtn b{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:var(--fest);color:#fff;font-size:10.5px;margin-left:4px;padding:0 4px}
+#fltBtn b:empty{display:none} #fltBtn[aria-expanded="true"]{background:var(--surface-2)}
+thead tr.grp th.g-a{background:#2a78d6;color:#fff} thead tr.grp th.g-b{background:#0f766e;color:#fff} thead tr.grp th.g-c{background:#8a63d2;color:#fff}
+th.h-a{background:#e8f0fc!important} th.h-b{background:#dcf1ee!important} th.h-c{background:#efe9fa!important}
+:root[data-theme="dark"] th.h-a{background:#1c2b44!important} :root[data-theme="dark"] th.h-b{background:#12322f!important} :root[data-theme="dark"] th.h-c{background:#2a2340!important}
+.cmp{display:inline-block;min-width:44px;padding:2px 6px;border-radius:6px;font-weight:650}
+.cmp.o{background:#fde7c4;color:#8a4b00} .cmp.u{background:#dbe8fb;color:#1d4ed8}
+:root[data-theme="dark"] .cmp.o{background:#4a3312;color:#f6c879} :root[data-theme="dark"] .cmp.u{background:#1c2b44;color:#9cc3ff}
+.cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);margin-top:8px;align-items:center}
+.dvh,.dvr{display:grid;grid-template-columns:minmax(150px,280px) minmax(0,1fr) 78px minmax(0,1fr) 78px;gap:8px;align-items:center}
+.dvh{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);font-weight:600;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.dvr{font-size:12px;padding:4px 0;border-bottom:1px solid var(--line)} .dvr:last-child{border-bottom:0}
+.dvr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dvr .nm span{display:block;font-size:10.5px;color:var(--text-3)}
+.dv{position:relative;height:14px;background:var(--surface-2);border-radius:4px}
+.dv::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-strong)}
+.dv i{position:absolute;top:0;bottom:0;border-radius:3px} .dv i.p{background:var(--warn-bar)} .dv i.n{background:var(--c1)}
+.dvr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.chart{overflow-x:auto}
+@media (max-width:760px){
+  .wrap{padding:0 10px} .fr{padding:8px 10px 10px;gap:6px}
+  .tb{gap:8px;padding:9px 0 6px} .mark{width:32px;height:32px;font-size:17px;border-radius:9px} .brandtxt > b{font-size:15px} .brandtxt .subl{font-size:11px;gap:4px}
+  .tools{gap:6px} .tools .tbtn{padding:6px 9px} .tools .seg button{padding:5px 9px}
+  nav.tabs button{padding:7px 9px 8px;font-size:12.5px}
+  .filters{position:static!important}
+  .f{flex:1 1 calc(50% - 6px);min-width:0} .f select{max-width:none;width:100%} .wkbtn{width:100%;max-width:none}
+  .grid.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;gap:8px}
+  .ow,.two,.tw,.three,.acc3,.wf{grid-template-columns:minmax(0,1fr)!important}
+  .card{padding:11px 12px;border-radius:12px} .card h2{font-size:13.5px}
+  .kpi .val,.ow .kpi .val{font-size:19px} .kpi .sub{font-size:11px} .kpi{padding:10px 11px}
+  .cd .big b{font-size:40px} .cd .clock{font-size:19px}
+  .exec li{flex-wrap:wrap} .exec li .k{width:auto}
+  table{font-size:11.5px} th,td{padding:4px 6px} .tbl{max-height:72vh;-webkit-overflow-scrolling:touch}
+  td.nm,td.nm .t{max-width:150px;min-width:110px} td.ms{min-width:120px} td.wrap{min-width:160px}
+  .chart svg{min-width:640px}
+  .dvh{display:none} .dvr{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr) 58px;row-gap:3px} .dvr .nm{grid-column:1/-1}
+  .dvr .dv::before{position:absolute;top:-1px;font-size:9.5px;color:var(--text-3)} .dvr .dv.n1::before{content:"N";left:2px} .dvr .dv.s1::before{content:"S";left:2px}
+  .hbar{grid-template-columns:minmax(80px,120px) 1fr 60px!important}
+  .pager button{padding:4px 8px;min-width:28px}
+  .acc3 .donutwrap{flex-wrap:wrap}
+}
+td.wrap .tso{font-size:11px;line-height:1.35}
+@media (max-width:760px){
+  .topbar{position:static} .mark{display:none} .brandtxt{flex:1 1 100%;min-width:0} .subl .hm{display:none}
+  .tools{width:100%} .sbox{flex:1;min-width:0} .sbox input{width:100%;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -279,6 +326,7 @@ main.wrap{padding-top:16px;padding-bottom:48px}
       <div class="tools">
         <div class="sbox" data-f="q"><input type="search" id="fQ" placeholder="Search SKU / Store" aria-label="Search SKU / Store"></div>
         <div class="seg" id="fUnit" role="group" aria-label="Unit"><button data-u="Box">Box</button><button data-u="Amount">M VND</button></div>
+        <button class="tbtn" id="fltBtn" aria-controls="filters" aria-expanded="true">☰ Filters<b id="fltN"></b></button>
         <button class="tbtn primary" id="csvBtn" title="Export tables">⬇ CSV</button>
         <button class="tbtn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button>
       </div>
@@ -363,6 +411,11 @@ const CHANNELS = [...new Set(ACC.map(a=>a.ch).filter(Boolean))];
 const chOf = acc => CH_OF[acc] || 'Other';
 const accIdx = acc => (acc in ACC_IDX)? ACC_IDX[acc] : 999;
 const P = D.plan.map(r=>{ const o={wh:r[0],whs:r[1],area:r[2],acc:r[3],kam:r[4],sku:r[5],wi:r[6],mi:r[7],box:r[8],amt:r[9]}; o.sg = o.acc==='ECOM'?'KAM Part':(o.area==='North'?'MT North Center':(o.area==='South'?'MT South Center':'')); return o; });
+// Month target without Account (Setting Month block): spread over the weeks of that month by the SKU's weekly plan at the same WH
+const MON_IDX={10:1,11:2,12:3,1:4,2:5};
+(D.unalloc||[]).forEach(u=>{ const [area,fac,sku,mon,box,amt]=u; const mi=MON_IDX[mon]; const wks=W.filter(w=>w.m===mi); if(!wks.length) return;
+  const isSub=fac==='DN North'||fac==='DN South', wt=wks.map(w=>P.filter(r=>r.sku===sku&&(isSub?r.whs===fac:r.wh===fac)&&r.wi===w.i).reduce((t,r)=>t+r.box,0)), tw=wt.reduce((a,b)=>a+b,0);
+  wks.forEach((w,j)=>{ const f=tw>0?wt[j]/tw:1/wks.length; if(f>0) P.push({wh:isSub?'':fac,whs:isSub?fac:'',area,acc:'Unallocated',kam:'',sku,wi:w.i,mi,box:box*f,amt:amt*f,ua:true,sg:area==='North'?'MT North Center':(area==='South'?'MT South Center':'')}); }); });
 // Deli week = invoice date week (returns without invoice date keep the PO week)
 const billWeek=(d,wi)=>{ if(!d) return wi; for(let i=W.length-1;i>=0;i--) if(d>=W[i].start) return W[i].i; return wi; };
 const EXCL_OFF=new Set(['','MT North Center','MT South Center']);
@@ -393,7 +446,7 @@ const WHS = ['MT Total','YP','MP','DN','DN North','DN South'];
 const DATA_DATE = D.dataDate;
 // ================= STATE =================
 const DEF = {kam:'All',ch:'All',acc:'All',a2:'All',sg:'All',office:'All',prov:'All',wh:'MT Total',brand:'All',q:''};
-const st = {...DEF,unit:'Box',weeks:[D.curWeek||1],tab:'overview',sort:{},open:{},page:{},dz:null};
+const st = {...DEF,fhide:window.innerWidth<760,unit:'Box',weeks:[D.curWeek||1],tab:'overview',sort:{},open:{},page:{},dz:null};
 try{ const s=JSON.parse(localStorage.getItem('tetPortal5')||'{}'); ['kam','tab','unit'].forEach(k=>{ if(s[k]) st[k]=s[k]; }); }catch(e){}
 const save=()=>{ try{ localStorage.setItem('tetPortal5',JSON.stringify({kam:st.kam,tab:st.tab,unit:st.unit})); }catch(e){} };
 const CUR = D.curWeek||1;
@@ -467,7 +520,7 @@ function stockOf(sku,wh){ const whs=whList(wh); let s=0; if(HAS_SD){ whs.forEach
 // ---- core aggregation: by key fn ----
 function agg(keyP,keyA,wh){ const ws=wkSet(), mx=wkMax(), m={};
   const g=k=>m[k]=m[k]||{...ZERO,accm:{}};
-  fP(wh).forEach(r=>{ const k=keyP(r); if(k==null) return; const o=g(k), v=V(r.box,r.amt); o.sP+=v; if(r.wi>=1&&r.wi<=CUR) o.pcP+=v; if(ws.has(r.wi)) o.wP+=v; if(r.wi>=1&&r.wi<=mx){ o.cP+=v; (o.accm[r.acc]=o.accm[r.acc]||[0,0])[0]+=v; } });
+  fP(wh).forEach(r=>{ const k=keyP(r); if(k==null) return; const o=g(k), v=V(r.box,r.amt); o.sP+=v; if(r.wi>=1&&r.wi<=CUR) o.pcP+=v; if(ws.has(r.wi)) o.wP+=v; if(r.wi>=1&&r.wi<=mx){ o.cP+=v; if(!r.ua) (o.accm[r.acc]=o.accm[r.acc]||[0,0])[0]+=v; } });
   fA(wh).forEach(r=>{ const k=keyA(r); if(k==null) return; const o=g(k), ov=V(r.ob,r.oa), dv=V(r.db,r.da), cv=V(r.cb,r.ca), wv=V(r.wb,r.wa), rv=V(r.rb,r.ra);
     if(r.bw>=1&&r.bw<=CUR) o.aD+=dv; if(ws.has(r.bw)) o.wD+=dv; if(r.bw>=1&&r.bw<=mx) o.cD+=dv;
     if(r.wi>=1&&r.wi<=CUR) o.aO+=ov; if(ws.has(r.wi)){ o.wO+=ov;o.wC+=cv;o.wWt+=wv;if(r.xc)o.wX+=cv; }
@@ -521,7 +574,7 @@ function barChart(rows,series,opts){ // rows:[{lbl,sub,hl,...}] series:[{k,c,nam
   series.filter(s=>s.line).forEach(s=>{ const pts=rows.map((r,i)=>[m.l+bw*i+bw/2,yy(r[s.k]||0)]); g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-dasharray="5 4"/>`; pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`); });
   const id='c'+Math.random().toString(36).slice(2);
   binders.push(()=>{ const el=document.getElementById(id); if(!el) return; el.querySelectorAll('.hit').forEach(n=>{ n.onmousemove=e=>{ const r=rows[+n.dataset.i]; showTip(e,`<b>${esc(r.lbl)}${r.sub?' · '+esc(r.sub):''}</b>`+series.map(s=>`<div class="row"><span>${s.name}</span><span>${fmt(r[s.k])}</span></div>`).join('')); }; n.onmouseleave=hideTip; }); });
-  return `<div class="legend">${series.map(s=>s.line?`<span><i class="line"></i>${s.name}</span>`:`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${g}</svg></div>`; }
+  return `<div class="legend">${series.map(s=>s.line?`<span><i class="line"></i>${s.name}</span>`:`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}" class="chart"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img">${g}</svg></div>`; }
 function lineChart(rows,series,opts){ // season curve: null = not yet
   const w=opts.w||760,h=opts.h||270,m={l:54,r:14,t:12,b:40},iw=w-m.l-m.r,ih=h-m.t-m.b; const mx=Math.max(1,...rows.flatMap(r=>series.map(s=>r[s.k]||0))),step=niceStep(mx/4),top=Math.ceil(mx/step)*step;
   const xx=i=>m.l+iw*(i+.5)/rows.length, yy=v=>m.t+ih-(v/top)*ih; let g='';
@@ -532,7 +585,7 @@ function lineChart(rows,series,opts){ // season curve: null = not yet
   rows.forEach((r,i)=>g+=`<rect class="hit" data-i="${i}" x="${m.l+iw*i/rows.length}" y="${m.t}" width="${iw/rows.length}" height="${ih}" fill="transparent"/>`);
   const id='l'+Math.random().toString(36).slice(2);
   binders.push(()=>{ const el=document.getElementById(id); if(!el) return; el.querySelectorAll('.hit').forEach(n=>{ n.onmousemove=e=>{ const r=rows[+n.dataset.i]; showTip(e,`<b>${esc(r.lbl)} · ${esc(r.sub||'')}</b>`+series.map(s=>`<div class="row"><span>${s.name}</span><span>${fmt(r[s.k])}</span></div>`).join('')); }; n.onmouseleave=hideTip; }); });
-  return `<div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Season curve">${g}</svg></div>`; }
+  return `<div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div><div id="${id}" class="chart"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Season curve">${g}</svg></div>`; }
 function bridge(steps,label){ // steps:[{l,v,c,total?}] running total, may go below zero
   const w=420,h=212,m={l:8,r:8,t:18,b:34},iw=w-m.l-m.r,ih=h-m.t-m.b; let run=0; const B=steps.map(x=>{ let a,b; if(x.total){ a=0;b=x.v;run=x.v; } else { a=run;b=run+x.v;run=b; } return {...x,a,b}; });
   const hi=Math.max(1,...B.flatMap(x=>[x.a,x.b])),lo=Math.min(0,...B.flatMap(x=>[x.a,x.b])),yy=v=>m.t+(hi-v)/(hi-lo)*ih,bw=iw/B.length; let g='';
@@ -606,7 +659,7 @@ function execNotes(){ const out=[]; const t=totals(); const d=doneOf(t), p=paceO
   else if(d!=null){ const c=paceCls(d,p); out.push([c==='g'?'🟢':(c==='o'?'🟠':'🔴'),'Season',`Deli <b>${pct1(d)}</b> vs. pacing <b>${pct1(p)}</b> (${d>=p?'+':'−'}${Math.abs((d-p)*100).toFixed(1)} pt)`]);
     const wr=['YP','MP','DN'].map(w=>({w,o:totals(w)})).filter(x=>x.o.sP>0).map(x=>({w:x.w,r:pbSort(x.o),d:doneOf(x.o),p:paceOf(x.o)})).sort((a,b)=>a.r-b.r);
     if(wr.length&&wr[0].r<0.9) out.push(['🏭','Slowest WH',`<b>${wr[0].w}</b> ${pct1(wr[0].d)} vs. pacing ${pct1(wr[0].p)}`]);
-    const short=(m,n)=>Object.entries(m).map(([k,o])=>({k,sh:o.pcP-o.aD,r:pbSort(o)})).filter(x=>x.k&&!x.k.startsWith('(')&&x.sh>0&&x.r<0.9).sort((a,b)=>b.sh-a.sh).slice(0,n);
+    const short=(m,n)=>Object.entries(m).map(([k,o])=>({k,sh:o.pcP-o.aD,r:pbSort(o)})).filter(x=>x.k&&!x.k.startsWith('(')&&x.k!=='Unallocated'&&x.sh>0&&x.r<0.9).sort((a,b)=>b.sh-a.sh).slice(0,n);
     const ss=short(agg(r=>r.sku,r=>r.sku),3); if(ss.length) out.push(['📦','SKU behind plan',ss.map(x=>`${nm(x.k)} −${fmt(x.sh)}`).join(' · ')]);
     const sa=short(agg(r=>r.acc,r=>r.acc),3); if(sa.length) out.push(['🤝','Account behind',sa.map(x=>`<b>${esc(x.k)}</b> −${fmt(x.sh)}`).join(' · ')]); }
   if(HAS_SD){ const L=[]; SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)).forEach(c=>whList().forEach(w=>{ const o=SD[w+'|'+c]; if(o&&o.av<0) L.push([c,w,sU(o.av,c)]); })); L.sort((a,b)=>a[2]-b[2]); if(L.length) out.push(['📉','Stock short',`<b>${L.length}</b> SKU × WH · ${L.slice(0,2).map(x=>`${nm(x[0])} ${x[1]} −${fmt(-x[2])}`).join(' · ')}`]); }
@@ -639,7 +692,7 @@ function vOverview(){
   const wt=table('weekly',[{k:'w',l:'Week',cls:'l',f:r=>`<b>${r.w}</b>`,sort:r=>r.i},{k:'tet',l:'Tết',cls:'l',sort:r=>-r.i},cN('pl','Plan',true),cN('or','Order'),{k:'wo',l:'% Order',f:r=>r.fut?pc(null):pc(r.pl?r.or/r.pl:null,pcls(r.or/r.pl)),sort:r=>r.or/r.pl},cN('de','Deli'),{k:'wd',l:'% Deli',f:r=>r.fut?pc(null):pc(r.pl?r.de/r.pl:null,dc(r.de/r.pl)),sort:r=>r.de/r.pl},cN('pn','Pending'),cN('cn','Cancel'),cN('y26','Y26'),
     cN('cp','Plan',true),cN('co','Order'),{k:'cpo',l:'% Order',f:r=>pc(r.co==null?null:r.co/r.cp,pcls(r.co/r.cp)),sort:r=>r.co/r.cp},cN('cd','Deli'),{k:'cpd',l:'% Deli',f:r=>pc(r.cd==null?null:r.cd/r.cp,dc(r.cd/r.cp)),sort:r=>r.cd/r.cp},{k:'pace',l:'Pacing',sep:true,f:r=>pct1(r.pace)},{k:'done',l:'Deli',f:r=>r.done==null?'<span class="muted">–</span>':`<span class="pct ${paceCls(r.done,r.pace)==='g'?'ok':(paceCls(r.done,r.pace)==='o'?'hi':'lo')}">${pct1(r.done)}</span>`}],
     list,{groups:[{l:'',n:2},{l:'Week',n:8,sep:1},{l:'PTD (cumulative)',n:5,sep:1},{l:'% of Season Plan',n:2,sep:1}],title:'Weekly Table',full:true});
-  const whRows=[]; WHS.forEach(w=>{ if(w.startsWith('DN ')&&!st.open.dn) return; const tt=totals(w); const sk=SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)); const s=sk.reduce((x,c)=>x+stockOf(c,w),0), q=availSum(sk,w); const sub=w.startsWith('DN '); whRows.push({w:w==='DN'?`DN <button class="xbtn" data-x="dn">${st.open.dn?'▾':'▸'} North / South</button>`:w,wn:w,s:sub?null:s,av:sub?null:q.pos,...tt,_cls:sub?'sub':(w==='MT Total'?'tot':''),_fixed:true,_top:w==='MT Total'}); });
+  const whRows=[]; WHS.forEach(w=>{ const tt=totals(w); const sk=SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)); const s=sk.reduce((x,c)=>x+stockOf(c,w),0), q=availSum(sk,w); const sub=w.startsWith('DN '); whRows.push({w,wn:w,s:sub?null:s,av:sub?null:q.pos,...tt,_cls:sub?'sub':(w==='MT Total'?'tot':''),_fixed:true,_top:w==='MT Total'}); });
   const progCols=[cN('sP','Season Plan',true),cN('pcP',`Plan → ${W[CUR-1].w}`),cN('aD','Deli'),PB_COL()];
   const ptdC=[cN('cO','Order',true),cP('po','% Order',r=>r.cO/r.cP),cP('ht','% Hit',r=>hit(r.cP,r.cD))];
   const wht=table('wh',[{k:'wn',l:'Warehouse',cls:'l',f:r=>r.w},cN('s','Current Stock',true),{...cN('av','Available'),cls:'av'},...progCols,...ptdC],whRows,{groups:[{l:'',n:1},{l:'Stock',n:2,sep:1},{l:'Season',n:4,sep:1},{l:'PTD',n:3,sep:1}],title:'Progress by Warehouse'});
@@ -723,7 +776,12 @@ function vSku(){ const cov=coverage(); const rows=skuRows(cov);
    <div class="card mt">${h2('🏷️','By Brand')}${table('brand',skuCols([BR_COL],false),brows,{groups:skuGroups(1,false),title:'By Brand',full:true})}</div>
    <div class="card mt">${h2('📦','By SKU','Available Stock = Total − Aging − Hold − Reserved − Waiting (mọi kênh bán), theo Daily Stock Report. % Hit = 1 − |Deli − Plan| / Plan.')}
    ${table('sku',skuCols([BR_COL,SKC()],true),rows,{groups:skuGroups(2,true),title:'By SKU'})}${PLEG()}</div>
-   <div class="card mt">${h2('🗓️','SKU by Week','Tuần mới nhất bên trái. Deli theo ngày hóa đơn. % Deli = Deli / Plan. Màu: đỏ < 50%, vàng 50–80%, xanh ≥ 80%.')}${skuByWeek(rows)}</div>`;
+   <div class="card mt">${h2('🗓️','SKU by Week','Tuần mới nhất bên trái. Deli theo ngày hóa đơn. % Deli = Deli / Plan. Màu: đỏ < 50%, vàng 50–80%, xanh ≥ 80%.')}${skuByWeek(rows)}</div>
+   <div class="card mt">${h2('⚖️','DN Balance','Deli − PTD Plan theo SKU ở từng miền của kho DN. Cam = lấy vượt plan, xanh = thiếu.')}${dnBalance()}</div>
+   <div class="card mt">${h2('🔀','DN North vs. DN South','DN Total = DN North + DN South. Plan theo Setting (DN North / DN South), thực tế theo Sales Group của kho DN.')}${cmpSkuTable('cmpdn',DN_G,'DN North vs DN South')}${CLEG()}</div>
+   <div class="card mt">${h2('🚨','DN Stock Alert','Stock for Orders = Total − Aging − Hold − Reserved của WH15. Fair Share chia theo tỷ trọng Season Plan của 2 miền. Over Share: Pending vượt phần của miền đó, làm miền kia thiếu hàng.')}${dnAlert()}</div>
+   <div class="card mt">${h2('🏭','YP vs. MP vs. DN','Total MT = YP + MP + DN.')}${cmpSkuTable('cmpwh',WH_G,'YP vs MP vs DN')}${CLEG()}</div>`;
+  main.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ st.open[b.dataset.x]=!st.open[b.dataset.x]; render(); });
 }
 function deliBy(keyFn){ const m={}; A.forEach(r=>{ if(!(r.db>0)||!brOk(r.sku)||!skuQ(r.sku)) return; const a={acc:r.acc,kam:r.kam}; if(!kamOk(a)||!accOk(a)||!chOk(a)) return; if(sgActive()&&r.sg!==st.sg) return; if(!geoOk(r)) return;
   const k=keyFn(r); if(!k) return; const o=m[k]=m[k]||{b:0,a:0}; o.b+=r.db; o.a+=r.da; }); return m; }
@@ -780,7 +838,7 @@ function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca=
   const ps={}, os={}; P.forEach(r=>{ if(r.box>0&&brOk(r.sku)&&skuQ(r.sku)&&(!sgActive()||r.sg===st.sg)) (ps[r.acc]=ps[r.acc]||new Set()).add(r.sku); });
   A.forEach(r=>{ if(r.ob>0&&brOk(r.sku)&&skuQ(r.sku)&&(!sgActive()||r.sg===st.sg)) (os[r.acc]=os[r.acc]||new Set()).add(r.sku); });
   let rows=Object.keys(m).filter(a=>a&&!a.startsWith('(')).map(a=>{ const o=m[a]; const pl=[...(ps[a]||[])], od=os[a]||new Set(); const miss=pl.filter(x=>!od.has(x)); const c=ca[a];
-    return {...o,acc:a,ch:chOf(a),kam:(ACC.find(x=>x.acc===a)||{}).kam||'',gap:o.cO-o.cP,cov:c&&c[0]?c[1]/c[0]:null,nPl:pl.length,nOd:pl.length-miss.length,miss,
+    return {...o,acc:a,ua:a==='Unallocated',ch:chOf(a),kam:a==='Unallocated'?'—':((ACC.find(x=>x.acc===a)||{}).kam||''),gap:o.cO-o.cP,cov:c&&c[0]?c[1]/c[0]:null,nPl:pl.length,nOd:pl.length-miss.length,miss,
       note:pl.length?`${pl.length} SKU · ${pl.length-miss.length} ordered${miss.length?` · ${miss.length} missing`:''}`:'',missTxt:miss.map(c=>(SKU[c]||{}).name||c).join(', ')}; });
   rows.sort((a,b)=>accIdx(a.acc)-accIdx(b.acc));
   const AK=['wP','wO','wD','wC','wWt','cP','cO','cD','cC','cX','cWt','cRm','sP','pcP','aD','aO'];
@@ -791,15 +849,15 @@ function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca=
   const chm={}; rows.forEach(r=>{ const o=chm[r.ch||'Other']=chm[r.ch||'Other']||{d:0,p:0}; o.d+=r.aD; o.p+=r.sP; });
   const chItems=[...CHANNELS,'Other'].filter(c=>chm[c]).map(c=>({l:c,v:chm[c].d}));
   const accItems=rows.slice().sort((a,b)=>b.aD-a.aD).map(r=>({l:r.acc,v:r.aD}));
-  const behind=rows.filter(r=>r.sP>0&&pbSort(r)<0.7);
+  const behind=rows.filter(r=>!r.ua&&r.sP>0&&pbSort(r)<0.7);
   const pend=rows.filter(r=>r.cWt>0).sort((x,y)=>y.cWt-x.cWt), pT=pend.reduce((s,r)=>s+r.cWt,0), top5=pend.slice(0,5).map(r=>({acc:r.acc,wt:r.cWt-r.cRm,rm:r.cRm,cWt:r.cWt,sh:pT?r.cWt/pT:null}));
   if(pend.length>5){ const o=pend.slice(5); const x=k=>o.reduce((s,r)=>s+r[k],0); top5.push({acc:`Others (${o.length})`,wt:x('cWt')-x('cRm'),rm:x('cRm'),cWt:x('cWt'),sh:x('cWt')/pT,_cls:'sub',_fixed:true}); }
   top5.push({acc:'Total',wt:tot.cWt-tot.cRm,rm:tot.cRm,cWt:tot.cWt,sh:pT?1:null,_cls:'tot',_fixed:true});
   const pdT=table('pend',[{k:'acc',l:'Account',cls:'l',f:r=>`<b>${esc(r.acc)}</b>`},...(HAS_SPLIT?[cN('wt','Waiting',true),cN('rm','Remain')]:[]),cN('cWt','Pending',true),{k:'sh',l:'% Total',f:r=>r._cls==='tot'?pct(r.sh):`<span class="prog"><span class="tr"><i style="background:#e08a2e;width:${Math.min(100,(r.sh||0)*100)}%"></i></span><span class="pct">${pct(r.sh)}</span></span>`,sort:r=>r.sh}],top5,{title:'Top 5 Pending',full:true});
   const arw=r=>r.pcP>0?(r.aD>=r.pcP?'<span class="arw u" title="Ahead of PTD Plan">▲</span>':'<span class="arw d" title="Behind PTD Plan">▼</span>'):'';
-  main.innerHTML=kpiRow([['🤝','Accounts',nf0.format(rows.length),`${Object.keys(chm).length} channels`],['🎯','Deli / Season Plan',pct1(doneOf(tot)),`Pacing ${pct1(paceOf(tot))}`],
+  main.innerHTML=kpiRow([['🤝','Accounts',nf0.format(rows.filter(r=>!r.ua).length),`${Object.keys(chm).length} channels`],['🎯','Deli / Season Plan',pct1(doneOf(tot)),`Pacing ${pct1(paceOf(tot))}`],
      ['🔴','Accounts Behind',nf0.format(behind.length),behind.slice(0,4).map(r=>esc(r.acc)).join(', ')||'–',behind.length?'var(--bad)':''],
-     ['⬆️','Over Plan (PTD)',nf0.format(rows.filter(r=>r.gap>0).length),'Order > Plan'],['🧾','Missing SKUs',nf0.format(rows.filter(r=>r.miss.length).length),'Accounts with planned SKU not ordered']],5)+`
+     ['⬆️','Over Plan (PTD)',nf0.format(rows.filter(r=>!r.ua&&r.gap>0).length),'Order > Plan'],['🧾','Missing SKUs',nf0.format(rows.filter(r=>r.miss.length).length),'Accounts with planned SKU not ordered']],5)+`
   <div class="grid acc3 mt"><div class="card">${h2('🛒','Contribution by Channel')}${donut(chItems,'Deli',null,128)}</div>
    <div class="card">${h2('🤝','Contribution by Account')}${donut(accItems,'Deli',null,128,8)}</div>
    <div class="card">${h2('⏳','Top 5 Pending','Waiting: đã có lịch giao. Remain: chưa có lịch giao.')}${pdT}</div></div>
@@ -809,7 +867,9 @@ function vAcc(){ const m=agg(r=>r.acc,r=>r.acc); const cov=coverage(); const ca=
     cN('cC','Cancel',true),{k:'pc',l:'% Cancel',f:r=>{ const v=cRate(r); return `<span class="pct ${v>=0.1?'lo':(v>=0.03?'hi':'')}">${pct1(v)}</span>`; },sort:r=>cRate(r)},cN('cWt','Pending',true),
     cN('sP','Season Plan',true),{k:'aD',l:'Deli',f:r=>fmt(r.aD)+arw(r)},PB_COL(),
     {k:'cov',l:'% Coverage',sep:true,f:r=>prog(r.cov),sort:r=>r.cov==null?-1:r.cov},{k:'note',l:'SKU Ordered / Planned',cls:'l',f:r=>r.note?`<span title="${esc(r.missTxt)}">${esc(r.note)}</span>`:'',sort:r=>r.miss?r.miss.length:-1}],[tot,...out],{groups:[{l:'',n:2},{l:weekLbl(),n:6,sep:1},{l:'PTD Order',n:4,sep:1},{l:'PTD Deli',n:3,sep:1},{l:'PTD Cancel',n:2,sep:1},{l:'PTD',n:1,sep:1},{l:'Season',n:3,sep:1},{l:'Store & SKU',n:2,sep:1}],title:'By Account',freeze:2,full:true})}
-  ${PLEG()}</div>`;
+  ${PLEG()}</div>
+  <div class="card mt">${h2('🔀','DN North vs. DN South by Account','DN Total = DN North + DN South. Top SKU Over: SKU account đang lấy vượt PTD Plan > 10% ở từng miền.')}${cmpAccTable('cmpdnacc',DN_G,'DN North vs DN South by Account')}${CLEG()}</div>
+  <div class="card mt">${h2('🏭','YP vs. MP vs. DN by Account','Total MT = YP + MP + DN. Top SKU Over: SKU account đang lấy vượt PTD Plan > 10% ở từng kho.')}${cmpAccTable('cmpwhacc',WH_G,'YP vs MP vs DN by Account')}${CLEG()}</div>`;
 }
 function vYag(){ const area = st.sg==='MT North Center'?'North':(st.sg==='MT South Center'?'South':(['YP','DN North'].includes(st.wh)?'North':(['MP','DN South'].includes(st.wh)?'South':null)));
   const mx=wkMax(); const m={}; const g=c=>m[c]=m[c]||{sP:0,cP:0,cD:0,ys:0,yc:0};
@@ -904,7 +964,7 @@ function vWarn(){ const ws=wkSet(), mx=wkMax(); const tol=0.5;
       if(o.cO>o.cP) d2.push({wh,code:c,name:(SKU[c]||{}).name||'',p:o.cP,o:o.cO,d:o.cD,s,gap:o.cO-o.cP,flag:o.cD+s<o.cO?'Warning Loss':'Over Plan'});
       sw.push({wh,code:c,name:(SKU[c]||{}).name||'',p:o.cP,o:o.cO,d:o.cD,s,gap:o.cO-o.cP}); }); });
   d1.sort((a,b)=>b.sh-a.sh); d2.sort((a,b)=>(a.flag===b.flag?0:(a.flag==='Warning Loss'?-1:1))||b.gap-a.gap);
-  const aw=[]; ['YP','MP','DN'].forEach(wh=>{ const m=agg(r=>r.acc,r=>r.acc,wh); Object.entries(m).forEach(([a,o])=>{ if(a) aw.push({acc:a,wh,kam:(ACC.find(x=>x.acc===a)||{}).kam||'',p:o.cP,o:o.cO,gap:o.cO-o.cP}); }); });
+  const aw=[]; ['YP','MP','DN'].forEach(wh=>{ const m=agg(r=>r.acc,r=>r.acc,wh); Object.entries(m).forEach(([a,o])=>{ if(a&&a!=='Unallocated') aw.push({acc:a,wh,kam:(ACC.find(x=>x.acc===a)||{}).kam||'',p:o.cP,o:o.cO,gap:o.cO-o.cP}); }); });
   const over=aw.filter(r=>r.gap>=tol).sort((a,b)=>b.gap-a.gap), under=aw.filter(r=>r.gap<=-tol).sort((a,b)=>a.gap-b.gap);
   const sOver=sw.filter(r=>r.gap>=tol).sort((a,b)=>b.gap-a.gap), sUnder=sw.filter(r=>r.gap<=-tol).sort((a,b)=>a.gap-b.gap);
   const pmS=agg(r=>r.sku,r=>r.sku);
@@ -968,6 +1028,64 @@ function vStock(){ if(!HAS_SD){ main.innerHTML='<div class="err"><h2>Available S
    <div class="card mt">${h2('📦','Stock by SKU','OOS: Available < 0, hoặc = 0 mà còn Remain. Low: Available − Remain < 0. Từng SKU hiện số net của các kho.')}${sT}</div>`;
   main.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ st.open[b.dataset.x]=!st.open[b.dataset.x]; render(); });
 }
+// ================= COMPARISON: DN North vs DN South, YP vs MP vs DN =================
+const CMP_TOL=0.10;
+const DN_G=[{k:'n',wh:'DN North',l:'DN North',c:'a'},{k:'s',wh:'DN South',l:'DN South',c:'b'},{k:'t',wh:'DN',l:'Total DN',c:'st',total:true}];
+const WH_G=[{k:'yp',wh:'YP',l:'YP',c:'a'},{k:'mp',wh:'MP',l:'MP',c:'b'},{k:'dn',wh:'DN',l:'DN',c:'c'},{k:'t',wh:'MT Total',l:'Total MT',c:'st',total:true}];
+const gv=(r,g,f)=>((r[g.k]||ZERO)[f]||0);
+const cmpSt=(p,d)=>p>0?(d/p>1+CMP_TOL?'o':(d/p<1-CMP_TOL?'u':'')):(d>=0.5?'o':'');
+const cmpPct=(p,d)=>{ const s=cmpSt(p,d); if(!(p>0)&&!s) return '<span class="muted">–</span>'; return `<span class="cmp ${s}">${p>0?(d/p>9.99?'>999%':pct(d/p)):'No plan'}</span>`; };
+const cmpSort=(r,g)=>{ const p=gv(r,g,'cP'),d=gv(r,g,'cD'); return p>0?d/p:(d>0?99:-1); };
+function cmpData(keyFn,G){ const out={}; G.forEach(g=>{ const m=agg(keyFn,keyFn,g.wh); Object.entries(m).forEach(([k,o])=>{ (out[k]=out[k]||{key:k})[g.k]=o; }); }); return out; }
+function cmpTot(G,base){ const t={...base,_cls:'tot',_fixed:true,_top:true}; G.forEach(g=>t[g.k]=totals(g.wh)); return t; }
+const cmpAny=(r,G)=>G.some(g=>['sP','cO','cD','cWt'].some(f=>Math.abs(gv(r,g,f))>=0.5));
+function cmpFlag(r,G){ const sub=G.filter(g=>!g.total); const o=sub.filter(g=>cmpSt(gv(r,g,'cP'),gv(r,g,'cD'))==='o').map(g=>g.l.replace('DN ','')), u=sub.filter(g=>cmpSt(gv(r,g,'cP'),gv(r,g,'cD'))==='u').map(g=>g.l.replace('DN ',''));
+  return {o,u,lvl:o.length&&u.length?3:(o.length?2:(u.length?1:0))}; }
+const flagCell=f=>f.lvl===3?`<span class="pill bad">Over ${f.o.join(', ')} · Under ${f.u.join(', ')}</span>`:(f.lvl===2?`<span class="pill warn">Over ${f.o.join(', ')}</span>`:(f.lvl===1?`<span class="pill info">Under ${f.u.join(', ')}</span>`:''));
+function cmpCols(G,first,extra){ const c=[...first];
+  G.forEach(g=>{ const T=!!g.total; if(T) c.push({k:g.k+'sP',l:'Season Plan',sep:true,f:r=>fmt(gv(r,g,'sP')),sort:r=>gv(r,g,'sP')});
+    [['cP','PTD Plan'],['cO','Order'],['cD','Deli']].forEach(([f,l],i)=>c.push({k:g.k+f,l,sep:!T&&i===0,f:r=>fmt(gv(r,g,f)),sort:r=>gv(r,g,f)}));
+    c.push({k:g.k+'pd',l:'% Deli',f:r=>cmpPct(gv(r,g,'cP'),gv(r,g,'cD')),sort:r=>cmpSort(r,g)});
+    [['cWt','Pending'],['cC','Cancel']].forEach(([f,l])=>c.push({k:g.k+f,l,f:r=>fmt(gv(r,g,f)),sort:r=>gv(r,g,f)})); });
+  c.push({k:'flag',l:'Flag',cls:'l',sep:true,f:r=>r._cls?'':flagCell(cmpFlag(r,G)),sort:r=>cmpFlag(r,G).lvl},...(extra||[]));
+  return c; }
+const cmpGroups=(G,n,ext)=>[{l:'',n},...G.map(g=>({l:g.l,n:g.total?7:6,sep:1,c:g.c})),{l:'',n:1+(ext||0),sep:1}];
+const CLEG=()=>`<div class="cleg"><span>% Deli = Deli / PTD Plan</span><span><span class="cmp o">&gt; 110%</span> Over</span><span><span class="cmp u">&lt; 90%</span> Under</span><span><span class="pill bad">Over · Under</span> one side over, the other under</span></div>`;
+function cmpSkuTable(id,G,title){ const D0=cmpData(r=>r.sku,G);
+  const rows=Object.values(D0).filter(r=>SKU[r.key]&&cmpAny(r,G)).map(r=>({...r,code:r.key,name:SKU[r.key].name,brand:brandOf(r.key)}))
+    .sort((a,b)=>((BR_IDX[a.brand]??99)-(BR_IDX[b.brand]??99))||SKU_ORDER.indexOf(a.code)-SKU_ORDER.indexOf(b.code));
+  return table(id,cmpCols(G,[BR_COL,SKC()]),[cmpTot(G,{brand:'',code:'',name:''}),...rows],{groups:cmpGroups(G,2),title,maxh:720}); }
+function topOver(G){ const m={}; G.filter(g=>!g.total).forEach(g=>{ const a=agg(r=>r.acc+'\u0001'+r.sku,r=>r.acc+'\u0001'+r.sku,g.wh);
+    Object.entries(a).forEach(([k,o])=>{ const [acc,sku]=k.split('\u0001'); const gap=o.cD-o.cP; if(gap>=0.5&&cmpSt(o.cP,o.cD)==='o') (m[acc]=m[acc]||[]).push({sku,g:g.l.replace('DN ',''),gap}); }); });
+  Object.values(m).forEach(L=>L.sort((x,y)=>y.gap-x.gap)); return m; }
+function cmpAccTable(id,G,title){ const D0=cmpData(r=>r.acc,G), TO=topOver(G);
+  const rows=Object.values(D0).filter(r=>r.key&&!r.key.startsWith('(')&&cmpAny(r,G)).map(r=>({...r,acc:r.key,kam:(ACC.find(x=>x.acc===r.key)||{}).kam||'',top:TO[r.key]||[]})).sort((a,b)=>accIdx(a.acc)-accIdx(b.acc));
+  const ext=[{k:'top',l:'Top SKU Over',cls:'wrap',f:r=>r._cls?'':'<span class="tso">'+r.top.slice(0,2).map(x=>`<b>${esc((SKU[x.sku]||{}).name||x.sku)}</b> <span class="muted">${x.g}</span> +${fmt(x.gap)}`).join('<br>')+'</span>',sort:r=>r.top.length?r.top[0].gap:0}];
+  return table(id,cmpCols(G,[{k:'acc',l:'Account',cls:'l',sort:r=>accIdx(r.acc),f:r=>r._cls?'<b>G.Total</b>':esc(r.acc)},{k:'kam',l:'KAM',cls:'l'}],ext),[cmpTot(G,{acc:'G.Total',kam:''}),...rows],{groups:cmpGroups(G,2,1),title,maxh:720,freeze:1}); }
+function dnBalance(){ const D0=cmpData(r=>r.sku,DN_G.slice(0,2)); const N=DN_G[0],S=DN_G[1];
+  const L=Object.values(D0).filter(r=>SKU[r.key]).map(r=>({code:r.key,name:SKU[r.key].name,gn:gv(r,N,'cD')-gv(r,N,'cP'),gs:gv(r,S,'cD')-gv(r,S,'cP')})).filter(x=>Math.abs(x.gn)>=0.5||Math.abs(x.gs)>=0.5)
+    .sort((a,b)=>(Math.abs(b.gn)+Math.abs(b.gs))-(Math.abs(a.gn)+Math.abs(a.gs)));
+  if(!L.length) return '<div class="empty">No gap for the current filters.</div>';
+  const show=st.open.bal?L:L.slice(0,15), mx=Math.max(1,...L.flatMap(x=>[Math.abs(x.gn),Math.abs(x.gs)]));
+  const bar=(v,c)=>`<div class="dv ${c}"><i class="${v>=0?'p':'n'}" style="${v>=0?'left':'right'}:50%;width:${Math.abs(v)/mx*50}%"></i></div>`;
+  const val=v=>`<span class="v" style="color:${v>=0.5?'var(--warn)':(v<=-0.5?'var(--accent-ink)':'var(--text-3)')}">${sgn(v)}</span>`;
+  return `<div class="legend"><span><i style="background:var(--c1)"></i>Under PTD Plan</span><span><i style="background:var(--warn-bar)"></i>Over PTD Plan</span><span class="muted">Bar = Deli − PTD Plan</span></div>
+   <div class="dvh"><span>SKU</span><span style="text-align:center">DN North</span><span></span><span style="text-align:center">DN South</span><span></span></div>
+   ${show.map(x=>`<div class="dvr"><div class="nm" title="${esc(x.name)}"><b>${esc(x.name)}</b><span>${esc(x.code)}</span></div>${bar(x.gn,'n1')}${val(x.gn)}${bar(x.gs,'s1')}${val(x.gs)}</div>`).join('')}
+   ${L.length>15?`<div style="margin-top:8px"><button class="lnk" data-x="bal">${st.open.bal?'Show top 15':'Show all '+L.length+' SKUs'}</button></div>`:''}`; }
+function dnAlert(){ if(!HAS_SD) return '<div class="empty">Available Stock is not in the data file yet.</div>';
+  const D0=cmpData(r=>r.sku,DN_G.slice(0,2)), N=DN_G[0], S=DN_G[1]; const pend={};
+  ['DN North','DN South'].forEach((w,i)=>fA(w).forEach(r=>{ const o=pend[r.sku]=pend[r.sku]||[0,0]; o[i]+=V(r.wb,r.wa); }));
+  const rows=SKU_ORDER.filter(c=>brOk(c)&&skuQ(c)).map(c=>{ const o=SD['DN|'+c]||{t:0,ag:0,ho:0,rs:0}; const so=sU(o.t-o.ag-o.ho-o.rs,c); const r=D0[c]||{}; const pn=gv(r,N,'sP'), ps=gv(r,S,'sP'); const sh=pn+ps>0?pn/(pn+ps):0.5;
+      const [qn,qs]=pend[c]||[0,0]; const fn=so*sh, fs=so-fn; let stt='ok|OK', lvl=0;
+      if(qn+qs>so+0.5){ if(qn>fn+0.5&&qs<=fs+0.5&&qs>=0.5){ stt='bad|North over share'; lvl=3; } else if(qs>fs+0.5&&qn<=fn+0.5&&qn>=0.5){ stt='bad|South over share'; lvl=3; } else { stt='warn|Short'; lvl=2; } }
+      return {code:c,name:SKU[c].name,brand:brandOf(c),so,sh,fn,qn,gn:qn-fn,fs,qs,gs:qs-fs,lvl,stt}; }).filter(x=>Math.abs(x.so)>=0.5||x.qn+x.qs>=0.5)
+    .sort((a,b)=>b.lvl-a.lvl||(Math.max(b.gn,b.gs)-Math.max(a.gn,a.gs)));
+  const gap=v=>v>=0.5?`<span class="pct lo">+${fmt(v)}</span>`:fmt(v);
+  return table('dnalert',[BR_COL,SKC(),cN('so','Stock for Orders',true),{k:'sh',l:'North Share',f:r=>pct(r.sh),sort:r=>r.sh},
+    cN('fn','Fair Share',true),cN('qn','Pending'),{k:'gn',l:'Over Share',f:r=>gap(r.gn),sort:r=>r.gn},cN('fs','Fair Share',true),cN('qs','Pending'),{k:'gs',l:'Over Share',f:r=>gap(r.gs),sort:r=>r.gs},
+    {k:'stt',l:'Status',cls:'l',sep:true,f:r=>sttPill(r.stt),sort:r=>r.lvl}],rows,{groups:[{l:'',n:2},{l:'WH15',n:2,sep:1,c:'st'},{l:'DN North',n:3,sep:1,c:'a'},{l:'DN South',n:3,sep:1,c:'b'},{l:'',n:1,sep:1}],title:'DN Stock Alert',maxh:620}); }
+const sttPill=s=>{ if(!s) return ''; const [c,t]=s.split('|'); return `<span class="pill ${c}">${t}</span>`; };
 // ================= CONTROLS =================
 function fill(el,opts,cur){ el.innerHTML=opts.map(o=>{ const v=Array.isArray(o)?o[0]:o, l=Array.isArray(o)?o[1]:o; return `<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`; }).join(''); }
 function syncControls(){
@@ -985,10 +1103,12 @@ function syncControls(){
   document.querySelectorAll('#fUnit button').forEach(b=>b.classList.toggle('on',b.dataset.u===st.unit));
   document.querySelectorAll('#tabs button').forEach(b=>{ const on=b.dataset.t===st.tab; b.classList.toggle('on',on); b.setAttribute('aria-current',on?'page':'false'); });
   document.querySelectorAll('#filters .f[data-f],.sbox[data-f]').forEach(f=>{ const k=f.dataset.f; const on=k==='weeks'?!(st.weeks.length===1&&st.weeks[0]===CUR):(k==='q'?st.q.trim()!=='':st[k]!==DEF[k]); f.classList.toggle('on',on); });
+  const nf=Object.keys(DEF).filter(k=>k!=='q'&&st[k]!==DEF[k]).length+(st.weeks.length===1&&st.weeks[0]===CUR?0:1);
+  $('#fltN').textContent=nf||''; $('#filters').classList.toggle('hide',st.fhide); $('#fltBtn').setAttribute('aria-expanded',String(!st.fhide));
   const t=geoActive()?null:totals('MT Total'); const p=t?paceOf(t):null, d=t?doneOf(t):null; const c=paceCls(d,p);
   $('#subl').innerHTML=`<span class="pace-chip" title="Pacing = Plan W44 → ${W[CUR-1].w} / Season Plan">⏱ Pacing ${W[CUR-1].w}: <b>${pct1(p)}</b></span>`+
     (d!=null?`<span class="gp ${c}" style="border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:650">Deli ${pct1(d)} · ${(d-p)>=0?'+':''}${((d-p)*100).toFixed(1)}pt</span>`:'')+
-    `<span class="dot">•</span><span>Data <b>${dmy(DATA_DATE)}/${DATA_DATE.slice(0,4)}</b></span><span class="dot">•</span><span>Updated <b>${esc(D.updated)}</b></span><span class="dot">•</span><span>Week <b>${W[CUR-1].w}</b> · Tết ${W[CUR-1].tet}</span>`;
+    `<span class="dot">•</span><span>Data <b>${dmy(DATA_DATE)}/${DATA_DATE.slice(0,4)}</b></span><span class="dot hm">•</span><span class="hm">Updated <b>${esc(D.updated)}</b></span><span class="dot hm">•</span><span class="hm">Week <b>${W[CUR-1].w}</b> · Tết ${W[CUR-1].tet}</span>`;
 }
 function placeFilters(){ $('#filters').style.top=document.querySelector('.topbar').offsetHeight+'px'; }
 function bindInfo(){ main.querySelectorAll('.inf').forEach(n=>{ const sh=e=>{ const b=n.getBoundingClientRect(); tip.classList.add('txt'); showTip({clientX:b.left,clientY:b.bottom-6},esc(n.dataset.tip)); }; const hd=()=>{ hideTip(); tip.classList.remove('txt'); }; n.onmouseenter=sh; n.onfocus=sh; n.onmouseleave=hd; n.onblur=hd; }); }
@@ -1009,8 +1129,9 @@ on('#wkPop','click',e=>{ e.stopPropagation(); const a=e.target.dataset&&e.target
   else return; render(); $('#wkPop').style.display='block'; });
 document.addEventListener('click',()=>{ $('#wkPop').style.display='none'; });
 on('#resetBtn','click',()=>{ Object.assign(st,DEF,{weeks:[CUR],sort:{},page:{},dz:null}); $('#fQ').value=''; render(); });
+on('#fltBtn','click',()=>{ st.fhide=!st.fhide; $('#filters').classList.toggle('hide',st.fhide); $('#fltBtn').setAttribute('aria-expanded',String(!st.fhide)); placeFilters(); });
 on('#themeBtn','click',()=>{ const r=document.documentElement; r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'; });
-const strip=h=>String(h==null?'':h).replace(/<div[^>]*>/g,' · ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/[▲▼]/g,'').replace(/\s+/g,' ').trim();
+const strip=h=>String(h==null?'':h).replace(/<br>/g,' · ').replace(/<div[^>]*>/g,' · ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/[▲▼]/g,'').replace(/\s+/g,' ').trim();
 function cellVal(c,r){ const raw=r[c.k]; if(typeof raw==='number'&&!c.f) return raw; if(c.k==='pace'){ const d=doneOf(r), p=paceOf(r); return d==null?'':`${pct1(d)} (pacing ${pct1(p)}, ${((d-p)*100).toFixed(1)}pt)`; } const t=strip(c.f?c.f(r):raw); const n=Number(t.replace(/,/g,'')); return (t!==''&&!isNaN(n)&&!/%$/.test(t))?n:t; }
 function tablesAOA(t){ return [t.cols.map(c=>c.l)].concat(t.rows.map(r=>t.cols.map(c=>cellVal(c,r)))); }
 function fname(ext){ return `Tet2027_${st.tab}_${st.kam==='All'?'All':st.kam.replace(/\s+/g,'_')}_${weekLbl().replace(/[ ,]+/g,'_')}.${ext}`; }
